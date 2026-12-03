@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">数据库不停服迁移流程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">先同步、再双写、灰度切、留后路 —— 用户全程无感知</text>
+
+  <!-- 阶段1 -->
+  <rect x="60" y="96" width="250" height="120" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="185" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">① 全量迁移</text>
+  <text x="185" y="152" text-anchor="middle" font-size="12" fill="#d7e8fa">mysqldump 全量快照</text>
+  <text x="185" y="172" text-anchor="middle" font-size="12" fill="#d7e8fa">导入新库打底</text>
+  <text x="185" y="196" text-anchor="middle" font-size="12" fill="#d7e8fa">记录 binlog 位点</text>
+
+  <!-- 阶段2 -->
+  <rect x="355" y="96" width="250" height="120" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">② 增量追平</text>
+  <text x="480" y="152" text-anchor="middle" font-size="12" fill="#d7e8fa">binlog 持续同步</text>
+  <text x="480" y="172" text-anchor="middle" font-size="12" fill="#d7e8fa">(Canal / DTS / 从库)</text>
+  <text x="480" y="196" text-anchor="middle" font-size="12" fill="#d7e8fa">新库逐渐追平旧库</text>
+
+  <!-- 阶段3 -->
+  <rect x="650" y="96" width="250" height="120" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="775" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">③ 双写</text>
+  <text x="775" y="152" text-anchor="middle" font-size="12" fill="#fdecd8">应用同时写旧库+新库</text>
+  <text x="775" y="172" text-anchor="middle" font-size="12" fill="#fdecd8">保证新库实时更新</text>
+  <text x="775" y="196" text-anchor="middle" font-size="12" fill="#fdecd8">切流不丢数据</text>
+
+  <!-- 箭头1 -->
+  <line x1="310" y1="156" x2="352" y2="156" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="605" y1="156" x2="647" y2="156" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 阶段4 -->
+  <rect x="60" y="250" width="250" height="120" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="185" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">④ 数据校验</text>
+  <text x="185" y="306" text-anchor="middle" font-size="12" fill="#dff3e7">行数 / 抽样 / 校验和</text>
+  <text x="185" y="326" text-anchor="middle" font-size="12" fill="#dff3e7">新旧库比对</text>
+  <text x="185" y="350" text-anchor="middle" font-size="12" fill="#dff3e7">一致后才切流</text>
+
+  <!-- 阶段5 -->
+  <rect x="355" y="250" width="250" height="120" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">⑤ 灰度切流</text>
+  <text x="480" y="306" text-anchor="middle" font-size="12" fill="#dff3e7">1% → 10% → 100%</text>
+  <text x="480" y="326" text-anchor="middle" font-size="12" fill="#dff3e7">先切读、再切写</text>
+  <text x="480" y="350" text-anchor="middle" font-size="12" fill="#dff3e7">按用户 ID 取模</text>
+
+  <!-- 阶段6 -->
+  <rect x="650" y="250" width="250" height="120" rx="14" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="775" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">⑥ 观察 + 下线</text>
+  <text x="775" y="306" text-anchor="middle" font-size="12" fill="#e6ebf1">新库稳定运行</text>
+  <text x="775" y="326" text-anchor="middle" font-size="12" fill="#e6ebf1">旧库留回退窗口</text>
+  <text x="775" y="350" text-anchor="middle" font-size="12" fill="#e6ebf1">确认后下线旧库</text>
+
+  <!-- 箭头2 -->
+  <line x1="310" y1="310" x2="352" y2="310" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="605" y1="310" x2="647" y2="310" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="255" y1="216" x2="255" y2="247" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <text x="480" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">贯穿全程：以「旧库」为权威源，新库只是副本，随时可回退</text>
+  <text x="480" y="438" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">关键点：双写保证切换瞬间不丢数据；旧库保留观察期作为回退后路</text>
+</svg>

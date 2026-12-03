@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">生产环境选 RR 还是 RC？</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">默认 RR 保守稳定；互联网高并发常降为 RC 提升吞吐</text>
+
+  <rect x="70" y="96" width="400" height="220" rx="16" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="270" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">REPEATABLE READ（默认）</text>
+  <text x="270" y="158" text-anchor="middle" font-size="12.5" fill="#e6ebf1">适合「先读后写」的一致快照场景</text>
+  <text x="270" y="194" text-anchor="middle" font-size="13" fill="#ffffff">✓ 事务内多次读结果一致</text>
+  <text x="270" y="220" text-anchor="middle" font-size="13" fill="#ffffff">✓ MVCC + 间隙锁基本解决幻读</text>
+  <text x="270" y="246" text-anchor="middle" font-size="13" fill="#ffffff">✗ 间隙锁多 → 死锁/锁等待多</text>
+  <text x="270" y="272" text-anchor="middle" font-size="13" fill="#ffffff">✗ 并发吞吐相对低</text>
+  <text x="270" y="298" text-anchor="middle" font-size="12.5" fill="#e6ebf1">选它：强依赖一致快照的业务</text>
+
+  <rect x="490" y="96" width="400" height="220" rx="16" fill="url(#green)" filter="url(#sh)"/>
+  <text x="690" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">READ COMMITTED（降级）</text>
+  <text x="690" y="158" text-anchor="middle" font-size="12.5" fill="#dff3e7">互联网高并发、写多的主流选择</text>
+  <text x="690" y="194" text-anchor="middle" font-size="13" fill="#ffffff">✓ 无间隙锁 → 死锁少、并发高</text>
+  <text x="690" y="220" text-anchor="middle" font-size="13" fill="#ffffff">✓ 读到最新已提交数据</text>
+  <text x="690" y="246" text-anchor="middle" font-size="13" fill="#ffffff">✓ 配合 row 格式 binlog 主从一致</text>
+  <text x="690" y="272" text-anchor="middle" font-size="13" fill="#ffffff">✗ 会出现不可重复读/幻读</text>
+  <text x="690" y="298" text-anchor="middle" font-size="12.5" fill="#dff3e7">选它：高并发、不依赖一致快照</text>
+
+  <rect x="70" y="332" width="820" height="72" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="360" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">典型答案：生产用 RC + row 格式 binlog</text>
+  <text x="480" y="386" text-anchor="middle" font-size="12.5" fill="#45688c">理由：无间隙锁、死锁少、并发高；row binlog 保证主从一致；业务不强依赖一致快照</text>
+</svg>

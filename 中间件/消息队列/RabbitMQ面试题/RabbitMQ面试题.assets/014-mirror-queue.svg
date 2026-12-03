@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">镜像队列：一主多镜像，同步与故障转移</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">主副本对外服务，镜像副本冗余同步；主节点宕机自动切新主</text>
+
+  <!-- 生产者 -->
+  <rect x="40" y="150" width="150" height="90" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="115" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">生产者</text>
+  <text x="115" y="216" text-anchor="middle" font-size="11.5" fill="#dff3e7">写消息到主副本</text>
+
+  <!-- 主副本 -->
+  <rect x="280" y="130" width="200" height="130" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="380" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">主副本 Master</text>
+  <text x="380" y="194" text-anchor="middle" font-size="11.5" fill="#d7e8fa">对外提供服务</text>
+  <text x="380" y="218" text-anchor="middle" font-size="11.5" fill="#d7e8fa">负责写入</text>
+
+  <!-- 镜像副本1 -->
+  <rect x="560" y="130" width="200" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="660" y="168" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">镜像副本 1</text>
+  <text x="660" y="194" text-anchor="middle" font-size="11.5" fill="#45688c">冗余数据</text>
+
+  <!-- 镜像副本2 -->
+  <rect x="560" y="290" width="200" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="660" y="328" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">镜像副本 2</text>
+  <text x="660" y="354" text-anchor="middle" font-size="11.5" fill="#45688c">冗余数据</text>
+
+  <line x1="190" y1="195" x2="278" y2="195" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="180" x2="558" y2="180" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="210" x2="558" y2="330" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="520" y="172" text-anchor="middle" font-size="11.5" fill="#1a5ca8">同步复制</text>
+  <text x="510" y="285" text-anchor="middle" font-size="11.5" fill="#1a5ca8">同步复制</text>
+
+  <!-- 故障转移 -->
+  <rect x="40" y="300" width="200" height="120" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="140" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">主节点宕机</text>
+  <text x="140" y="368" text-anchor="middle" font-size="11.5" fill="#fdecdd">选最老镜像副本</text>
+  <text x="140" y="392" text-anchor="middle" font-size="11.5" fill="#fdecdd">提升为新主副本</text>
+
+  <line x1="240" y1="360" x2="558" y2="360" stroke="#c76f23" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+
+  <!-- 配置 -->
+  <rect x="40" y="435" width="880" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="480" y="465" text-anchor="middle" font-size="12.5" fill="#33475c">配置（策略 Policy）：ha-mode=all（全节点）/ exactly + N / nodes（指定节点）</text>
+
+  <text x="480" y="495" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">高可用不丢数据，但读不提升、写有开销、弱一致；官方新推荐仲裁队列</text>
+</svg>

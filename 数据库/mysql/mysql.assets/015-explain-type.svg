@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">EXPLAIN 的 type 访问类型（从好到差）</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">type 越靠左越高效，出现 ALL 通常需要优化</text>
+
+  <!-- 左箭头标注 -->
+  <text x="100" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#2c7d4d">好 ▲</text>
+  <text x="100" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">差 ▼</text>
+
+  <!-- const -->
+  <rect x="150" y="110" width="110" height="52" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="205" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">const</text>
+  <text x="205" y="152" text-anchor="middle" font-size="11" fill="#dff3e7">主键/唯一等值</text>
+
+  <!-- eq_ref -->
+  <rect x="275" y="110" width="110" height="52" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="330" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">eq_ref</text>
+  <text x="330" y="152" text-anchor="middle" font-size="11" fill="#dff3e7">联表唯一关联</text>
+
+  <!-- ref -->
+  <rect x="400" y="110" width="110" height="52" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="455" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">ref</text>
+  <text x="455" y="152" text-anchor="middle" font-size="11" fill="#45688c">普通索引等值</text>
+
+  <!-- range -->
+  <rect x="525" y="110" width="110" height="52" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="580" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">range</text>
+  <text x="580" y="152" text-anchor="middle" font-size="11" fill="#45688c">索引范围扫描</text>
+
+  <!-- index -->
+  <rect x="650" y="110" width="110" height="52" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="705" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">index</text>
+  <text x="705" y="152" text-anchor="middle" font-size="11" fill="#fdeede">全索引扫描</text>
+
+  <!-- ALL -->
+  <rect x="775" y="110" width="110" height="52" rx="12" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="830" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">ALL</text>
+  <text x="830" y="152" text-anchor="middle" font-size="11" fill="#e6ebf1">全表扫描</text>
+
+  <!-- 说明区 -->
+  <text x="480" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#14314f">配合 key / rows / Extra 一起看</text>
+
+  <rect x="60" y="230" width="840" height="88" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="258" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">key = NULL → 没用上索引</text>
+  <text x="480" y="284" text-anchor="middle" font-size="13.5" fill="#33475c">rows 越大越差，且是"估算值"，需结合 Extra 判断是否回表/排序</text>
+
+  <!-- Extra 说明 -->
+  <rect x="60" y="336" width="840" height="92" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="362" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Extra 三个高频标志</text>
+  <text x="480" y="388" text-anchor="middle" font-size="12.5" fill="#d7e8fa">Using index = 覆盖索引（好）</text>
+  <text x="480" y="408" text-anchor="middle" font-size="12.5" fill="#d7e8fa">Using index condition = 索引下推（好）</text>
+  <text x="480" y="428" text-anchor="middle" font-size="12.5" fill="#d7e8fa">Using filesort / temporary = 排序/临时表（需警惕）</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#1a5ca8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">redo log 与 binlog 的两阶段提交</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">用一个 prepare 中间状态协调两者，保证主从数据一致（要么都成功，要么都回滚）</text>
+
+  <!-- 步骤1 -->
+  <rect x="90" y="100" width="240" height="72" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="210" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">① 写 redo log：prepare</text>
+  <text x="210" y="152" text-anchor="middle" font-size="12" fill="#dff3e7">标记为 prepare（准备）状态</text>
+
+  <line x1="330" y1="136" x2="390" y2="136" stroke="#1a5ca8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 步骤2 -->
+  <rect x="390" y="100" width="240" height="72" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="510" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">② 写 binlog</text>
+  <text x="510" y="152" text-anchor="middle" font-size="12" fill="#d7e8fa">写入并刷盘</text>
+
+  <line x1="630" y1="136" x2="690" y2="136" stroke="#1a5ca8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 步骤3 -->
+  <rect x="690" y="100" width="240" height="72" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="810" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">③ redo log：commit</text>
+  <text x="810" y="152" text-anchor="middle" font-size="12" fill="#dff3e7">事务真正提交</text>
+
+  <!-- 宕机分支 -->
+  <text x="480" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#14314f">宕机后如何恢复？</text>
+
+  <rect x="90" y="232" width="360" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="270" y="262" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">redo 是 prepare，但没写 binlog</text>
+  <text x="270" y="290" text-anchor="middle" font-size="12.5" fill="#33475c">说明 binlog 缺失 → 从库没有这笔数据</text>
+  <text x="270" y="312" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">→ 回滚该事务，保持主从一致</text>
+
+  <rect x="510" y="232" width="360" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="690" y="262" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c7d4d">binlog 已写，但 redo 未 commit</text>
+  <text x="690" y="290" text-anchor="middle" font-size="12.5" fill="#33475c">binlog 完整 → 从库将来能同步到</text>
+  <text x="690" y="312" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">→ 提交该事务，保证不丢</text>
+
+  <rect x="140" y="366" width="680" height="62" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="394" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">核心原则：以「binlog 是否写完」为准决定回滚还是提交</text>
+  <text x="480" y="418" text-anchor="middle" font-size="12" fill="#fdeede">这样主库（redo 保证）和从库（binlog 保证）的数据就永远一致</text>
+</svg>

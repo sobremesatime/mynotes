@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Producer 发送流程与批量机制</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">拦截器 → 序列化 → 分区 → 攒批 → 异步批量发送 → 确认/重试</text>
+
+  <!-- 主链路盒子 -->
+  <rect x="55" y="100" width="150" height="64" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="130" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">拦截器</text>
+  <text x="130" y="146" text-anchor="middle" font-size="10.5" fill="#dff3e7">Interceptor</text>
+
+  <rect x="230" y="100" width="150" height="64" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="305" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">序列化</text>
+  <text x="305" y="146" text-anchor="middle" font-size="10.5" fill="#dff3e7">Serializer</text>
+
+  <rect x="405" y="100" width="150" height="64" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">分区器</text>
+  <text x="480" y="146" text-anchor="middle" font-size="10.5" fill="#dff3e7">Partitioner</text>
+
+  <rect x="580" y="100" width="180" height="64" rx="10" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="670" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">内存缓冲（攒批）</text>
+  <text x="670" y="146" text-anchor="middle" font-size="10.5" fill="#d7e8fa">RecordAccumulator</text>
+
+  <rect x="785" y="100" width="120" height="64" rx="10" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="845" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Broker</text>
+  <text x="845" y="146" text-anchor="middle" font-size="10.5" fill="#fdecdd">Leader 分区</text>
+
+  <line x1="205" y1="132" x2="228" y2="132" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="380" y1="132" x2="403" y2="132" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="555" y1="132" x2="578" y2="132" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="760" y1="132" x2="783" y2="132" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 攒批细节 -->
+  <rect x="230" y="200" width="500" height="130" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">RecordAccumulator：每个分区一条队列，攒批后再发</text>
+  <rect x="260" y="244" width="160" height="30" rx="6" fill="#eef4fb"/>
+  <text x="340" y="264" text-anchor="middle" font-size="11.5" fill="#33475c">Partition 0：msg·msg·msg</text>
+  <rect x="260" y="284" width="160" height="30" rx="6" fill="#eef4fb"/>
+  <text x="340" y="304" text-anchor="middle" font-size="11.5" fill="#33475c">Partition 1：msg·msg</text>
+  <rect x="460" y="244" width="240" height="70" rx="6" fill="#eaf4ec"/>
+  <text x="580" y="266" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c7d4d">两个发送阈值（谁先满足谁发）</text>
+  <text x="580" y="290" text-anchor="middle" font-size="11" fill="#33475c">batch.size（默认 16KB）→ 空间阈值</text>
+  <text x="580" y="308" text-anchor="middle" font-size="11" fill="#33475c">linger.ms（默认 0ms）→ 时间阈值</text>
+
+  <!-- Sender 线程 -->
+  <rect x="230" y="352" width="500" height="44" rx="10" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="378" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Sender 线程：把攒好的批次异步批量发送给 Leader</text>
+  <line x1="480" y1="330" x2="480" y2="350" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="55" y="200" width="140" height="196" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="125" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#33475c">关键参数</text>
+  <text x="125" y="252" text-anchor="middle" font-size="11" fill="#45688c">buffer.memory</text>
+  <text x="125" y="270" text-anchor="middle" font-size="10.5" fill="#7d8ba0">默认 32MB 总缓冲</text>
+  <text x="125" y="300" text-anchor="middle" font-size="11" fill="#45688c">compression.type</text>
+  <text x="125" y="318" text-anchor="middle" font-size="10.5" fill="#7d8ba0">整批压缩</text>
+  <text x="125" y="348" text-anchor="middle" font-size="11" fill="#45688c">acks / retries</text>
+  <text x="125" y="366" text-anchor="middle" font-size="10.5" fill="#7d8ba0">确认 + 重试</text>
+
+  <text x="480" y="446" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">批量是吞吐关键：一次请求带多条消息，摊薄网络 RTT 与磁盘 IO 开销</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 470" width="740" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="740" height="470" rx="18" fill="url(#bg)"/>
+  <text x="370" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">服务注册 + 租约（TTL）续约</text>
+  <text x="370" y="72" text-anchor="middle" font-size="14" fill="#45688c">Provider 绑定 TTL 租约；宕机不再续约 → 租约过期自动下线</text>
+
+  <!-- 顶部实体 -->
+  <rect x="70" y="110" width="150" height="70" rx="13" fill="url(#green)" filter="url(#sh)"/>
+  <text x="145" y="143" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Provider</text>
+  <text x="145" y="166" text-anchor="middle" font-size="12" fill="#d7f0e0">服务实例</text>
+
+  <rect x="520" y="110" width="150" height="70" rx="13" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="595" y="143" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Etcd</text>
+  <text x="595" y="166" text-anchor="middle" font-size="12" fill="#d7e8fa">注册中心</text>
+
+  <!-- 生命线 -->
+  <line x1="145" y1="180" x2="145" y2="420" stroke="#9db8a9" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="595" y1="180" x2="595" y2="420" stroke="#9db8a9" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- 1 Put + Lease -->
+  <path d="M145,205 C370,205 370,230 590,230" fill="none" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="370" y="198" text-anchor="middle" font-size="12.5" fill="#33475c">① Put(key=ip:port, Lease TTL=10s)</text>
+
+  <!-- 返回 -->
+  <path d="M590,250 C370,250 370,268 155,268" fill="none" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="370" y="294" text-anchor="middle" font-size="12.5" fill="#45688c">注册成功，返回 LeaseID</text>
+
+  <!-- keepalive loop -->
+  <path d="M145,318 C370,318 370,340 590,340" fill="none" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="370" y="362" text-anchor="middle" font-size="12.5" fill="#2c7d4d">② 周期 KeepAlive 续约（如每 3s）</text>
+
+  <!-- 宕机 -->
+  <rect x="90" y="378" width="110" height="28" rx="8" fill="#fdecea" stroke="#f0b4b0"/>
+  <text x="145" y="397" text-anchor="middle" font-size="12" fill="#c0392b">宕机，停止续约</text>
+
+  <!-- TTL 过期删除 -->
+  <rect x="520" y="398" width="150" height="30" rx="8" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="595" y="418" text-anchor="middle" font-size="12" fill="#1a5ca8">TTL 到期 → 自动删除 key</text>
+
+  <text x="370" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">无需网络「拔线探测」即可实现实例自动下线 → 故障发现更简单可靠</text>
+</svg>

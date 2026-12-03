@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">多线程并发同步到数仓：注意点</text>
+  <text x="480" y="68" text-anchor="middle" font-size="14" fill="#45688c">并发提升吞吐，但引入顺序、重复、一致三类风险</text>
+
+  <!-- 源 -->
+  <rect x="40" y="100" width="150" height="78" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="115" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">源数据库</text>
+  <text x="115" y="150" text-anchor="middle" font-size="12" fill="#d7e8fa">binlog / CDC</text>
+  <text x="115" y="170" text-anchor="middle" font-size="11.5" fill="#d7e8fa">变更事件流</text>
+
+  <!-- 4 分区 -->
+  <rect x="250" y="100" width="76" height="78" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="288" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">分区 1</text>
+  <text x="288" y="148" text-anchor="middle" font-size="11" fill="#45688c">按 key</text>
+  <text x="288" y="166" text-anchor="middle" font-size="11" fill="#45688c">哈希分片</text>
+
+  <rect x="340" y="100" width="76" height="78" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="378" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">分区 2</text>
+  <text x="378" y="148" text-anchor="middle" font-size="11" fill="#45688c">按 key</text>
+  <text x="378" y="166" text-anchor="middle" font-size="11" fill="#45688c">哈希分片</text>
+
+  <rect x="430" y="100" width="76" height="78" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="468" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">分区 3</text>
+  <text x="468" y="148" text-anchor="middle" font-size="11" fill="#45688c">按 key</text>
+  <text x="468" y="166" text-anchor="middle" font-size="11" fill="#45688c">哈希分片</text>
+
+  <rect x="520" y="100" width="76" height="78" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="558" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">分区 4</text>
+  <text x="558" y="148" text-anchor="middle" font-size="11" fill="#45688c">按 key</text>
+  <text x="558" y="166" text-anchor="middle" font-size="11" fill="#45688c">哈希分片</text>
+
+  <line x1="190" y1="139" x2="246" y2="139" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="596" y1="139" x2="676" y2="139" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- 数仓 -->
+  <rect x="680" y="100" width="150" height="78" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="755" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">数仓 DW</text>
+  <text x="755" y="150" text-anchor="middle" font-size="12" fill="#dff3e7">并发写入</text>
+  <text x="755" y="170" text-anchor="middle" font-size="11.5" fill="#dff3e7">upsert / 唯一键</text>
+
+  <!-- 注意点 6 项 -->
+  <rect x="40" y="210" width="280" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="60" y="236" font-size="13" font-weight="700" fill="#c76f23">① 顺序性</text>
+  <text x="60" y="258" font-size="12" fill="#33475c">同 key 哈希分片，保证有序</text>
+
+  <rect x="340" y="210" width="280" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="360" y="236" font-size="13" font-weight="700" fill="#c76f23">② 幂等</text>
+  <text x="360" y="258" font-size="12" fill="#33475c">upsert / 唯一键，防重复写</text>
+
+  <rect x="640" y="210" width="280" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="660" y="236" font-size="13" font-weight="700" fill="#c76f23">③ 事务边界</text>
+  <text x="660" y="258" font-size="12" fill="#33475c">按事务 id 路由，不拆散</text>
+
+  <rect x="40" y="290" width="280" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="60" y="316" font-size="13" font-weight="700" fill="#c76f23">④ 断点续传</text>
+  <text x="60" y="338" font-size="12" fill="#33475c">记录位点 / GTID，不重不漏</text>
+
+  <rect x="340" y="290" width="280" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="360" y="316" font-size="13" font-weight="700" fill="#c76f23">⑤ 数据校验</text>
+  <text x="360" y="338" font-size="12" fill="#33475c">对账 / checksum 比对</text>
+
+  <rect x="640" y="290" width="280" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="660" y="316" font-size="13" font-weight="700" fill="#c76f23">⑥ 背压限流</text>
+  <text x="660" y="338" font-size="12" fill="#33475c">批量提交 / 控制并发</text>
+
+  <text x="480" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">并发换吞吐，先守三件事：同 key 保序、重复防错、事务不拆</text>
+</svg>

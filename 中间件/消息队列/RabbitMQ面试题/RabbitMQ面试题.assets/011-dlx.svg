@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">死信队列 DLX 流转</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">四种死信来源汇聚到死信交换机 DLX，再路由到死信队列兜底</text>
+
+  <!-- 来源 -->
+  <rect x="50" y="100" width="200" height="80" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="150" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">① 消息被拒绝</text>
+  <text x="150" y="158" text-anchor="middle" font-size="11" fill="#fdecdd">nack/reject requeue=false</text>
+
+  <rect x="270" y="100" width="200" height="80" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="370" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">② 消息过期</text>
+  <text x="370" y="158" text-anchor="middle" font-size="11" fill="#d7e8fa">TTL 到期未消费</text>
+
+  <rect x="490" y="100" width="200" height="80" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="590" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">③ 队列满溢出</text>
+  <text x="590" y="158" text-anchor="middle" font-size="11" fill="#dff3e7">x-max-length 溢出</text>
+
+  <rect x="710" y="100" width="200" height="80" rx="12" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="810" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">④ 超最大投递</text>
+  <text x="810" y="158" text-anchor="middle" font-size="11" fill="#e8edf4">投递次数超限</text>
+
+  <!-- 原队列 -->
+  <rect x="350" y="220" width="260" height="70" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">原队列（配置了 DLX）</text>
+  <text x="480" y="274" text-anchor="middle" font-size="11.5" fill="#45688c">x-dead-letter-exchange</text>
+
+  <line x1="150" y1="180" x2="400" y2="218" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="370" y1="180" x2="455" y2="218" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="590" y1="180" x2="510" y2="218" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="810" y1="180" x2="560" y2="218" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- DLX -->
+  <rect x="350" y="320" width="260" height="66" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="350" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">死信交换机 DLX</text>
+  <text x="480" y="373" text-anchor="middle" font-size="11.5" fill="#d7e8fa">按路由键重新路由</text>
+
+  <!-- 死信队列 -->
+  <rect x="350" y="415" width="260" height="60" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="443" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">死信队列 DLQ（普通队列）</text>
+  <text x="480" y="463" text-anchor="middle" font-size="11.5" fill="#fdecdd">兜底消费 / 人工排查 / 重放</text>
+
+  <line x1="480" y1="290" x2="480" y2="318" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="386" x2="480" y2="413" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <text x="480" y="488" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">不配 DLX → 死信直接被丢弃；死信消息 header 里带 x-death 记录死因</text>
+</svg>

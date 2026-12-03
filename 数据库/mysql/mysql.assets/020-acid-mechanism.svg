@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">事务 ACID 与实现机制</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">没有单一机制实现事务，而是多套机制各司其职、共同支撑</text>
+
+  <!-- A -->
+  <rect x="60" y="96" width="200" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="60" y="96" width="200" height="50" rx="16" fill="url(#orange)"/>
+  <text x="160" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">原子性 Atomicity</text>
+  <text x="160" y="176" text-anchor="middle" font-size="12.5" fill="#33475c">要么全做、要么全不做</text>
+  <text x="160" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">→ undo log</text>
+  <text x="160" y="232" text-anchor="middle" font-size="11.5" fill="#45688c">记录旧值，失败回滚</text>
+
+  <!-- C -->
+  <rect x="280" y="96" width="200" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="280" y="96" width="200" height="50" rx="16" fill="url(#blue)"/>
+  <text x="380" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">一致性 Consistency</text>
+  <text x="380" y="176" text-anchor="middle" font-size="12.5" fill="#33475c">前后都满足约束</text>
+  <text x="380" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">→ A + I + D 共同保证</text>
+  <text x="380" y="232" text-anchor="middle" font-size="11.5" fill="#45688c">加约束/触发器兜底</text>
+
+  <!-- I -->
+  <rect x="500" y="96" width="200" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="500" y="96" width="200" height="50" rx="16" fill="url(#green)"/>
+  <text x="600" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">隔离性 Isolation</text>
+  <text x="600" y="176" text-anchor="middle" font-size="12.5" fill="#33475c">并发互不干扰</text>
+  <text x="600" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">→ 锁 + MVCC</text>
+  <text x="600" y="232" text-anchor="middle" font-size="11.5" fill="#45688c">写用锁，读用快照</text>
+
+  <!-- D -->
+  <rect x="720" y="96" width="200" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="720" y="96" width="200" height="50" rx="16" fill="url(#gray)"/>
+  <text x="820" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">持久性 Durability</text>
+  <text x="820" y="176" text-anchor="middle" font-size="12.5" fill="#33475c">提交后不丢失</text>
+  <text x="820" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6a82">→ redo log</text>
+  <text x="820" y="232" text-anchor="middle" font-size="11.5" fill="#45688c">WAL，崩溃重放</text>
+
+  <!-- 机制说明 -->
+  <rect x="60" y="270" width="840" height="96" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="298" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">三种核心机制各司其职</text>
+  <text x="480" y="326" text-anchor="middle" font-size="12.5" fill="#d7e8fa">undo log：记旧值 → 回滚（往后撤）</text>
+  <text x="480" y="348" text-anchor="middle" font-size="12.5" fill="#d7e8fa">redo log：记新值 → 崩溃重放（往前补）</text>
+
+  <!-- 隔离级别 -->
+  <rect x="60" y="386" width="840" height="88" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">隔离级别：READ UNCOMMITTED → READ COMMITTED → REPEATABLE READ（默认） → SERIALIZABLE</text>
+  <text x="480" y="440" text-anchor="middle" font-size="12.5" fill="#45688c">级别越高隔离越严：脏读、不可重复读、幻读逐级被解决，并发性能也逐级下降</text>
+  <text x="480" y="462" text-anchor="middle" font-size="12.5" fill="#45688c">MySQL 默认可重复读，靠 MVCC 快照 + 间隙锁基本解决幻读</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">CDC（变更数据捕获）数据流转</text>
+  <text x="480" y="68" text-anchor="middle" font-size="14" fill="#45688c">从源库捕获变更，经 CDC 引擎解析，经消息队列解耦后写入下游</text>
+
+  <!-- 源库 -->
+  <rect x="40" y="150" width="160" height="100" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="120" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">源数据库</text>
+  <text x="120" y="204" text-anchor="middle" font-size="12.5" fill="#d7e8fa">MySQL / PG</text>
+  <text x="120" y="226" text-anchor="middle" font-size="11.5" fill="#d7e8fa">insert/update/delete</text>
+
+  <line x1="200" y1="200" x2="256" y2="200" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- CDC 引擎 -->
+  <rect x="260" y="150" width="160" height="100" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="340" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">CDC 引擎</text>
+  <text x="340" y="204" text-anchor="middle" font-size="12.5" fill="#fbe8d8">Canal / Flink CDC</text>
+  <text x="340" y="226" text-anchor="middle" font-size="11.5" fill="#fbe8d8">解析 binlog</text>
+
+  <line x1="420" y1="200" x2="476" y2="200" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- 消息队列 -->
+  <rect x="480" y="150" width="160" height="100" rx="14" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="560" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">消息队列</text>
+  <text x="560" y="204" text-anchor="middle" font-size="12.5" fill="#e6ebf1">Kafka / RocketMQ</text>
+  <text x="560" y="226" text-anchor="middle" font-size="11.5" fill="#e6ebf1">缓冲 / 解耦</text>
+
+  <line x1="640" y1="200" x2="696" y2="200" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- 下游 -->
+  <rect x="700" y="150" width="160" height="100" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="780" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">下游系统</text>
+  <text x="780" y="204" text-anchor="middle" font-size="12.5" fill="#dff3e7">数仓 / 缓存 / ES</text>
+  <text x="780" y="226" text-anchor="middle" font-size="11.5" fill="#dff3e7">准实时消费</text>
+
+  <!-- 工具 -->
+  <text x="480" y="306" text-anchor="middle" font-size="16" font-weight="700" fill="#33475c">常见 CDC 工具</text>
+  <text x="480" y="336" text-anchor="middle" font-size="13" fill="#33475c">开源：Canal、Debezium、Flink CDC、Maxwell</text>
+  <text x="480" y="362" text-anchor="middle" font-size="13" fill="#33475c">云厂商：阿里云 DTS、腾讯云 DTS</text>
+  <text x="480" y="388" text-anchor="middle" font-size="13" fill="#33475c">商业：Oracle GoldenGate、Qlik Replicate、HVR</text>
+
+  <text x="480" y="434" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">基于查询简单但感知不到删除；基于日志实时完整、对源库压力小</text>
+</svg>

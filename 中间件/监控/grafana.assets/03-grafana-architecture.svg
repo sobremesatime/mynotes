@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Grafana 整体架构</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">多数据源接入 → 查询 → 面板 → 仪表盘 → 告警与通知（Grafana 不存储数据）</text>
+
+  <!-- 左：数据源 -->
+  <rect x="40" y="130" width="230" height="260" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="130" width="230" height="44" rx="16" fill="url(#gray)"/>
+  <rect x="40" y="154" width="230" height="20" fill="url(#gray)"/>
+  <text x="155" y="158" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">数据源 Datasource</text>
+  <rect x="62" y="190" width="186" height="38" rx="8" fill="#eef3f9"/>
+  <text x="155" y="214" text-anchor="middle" font-size="12.5" fill="#1a5ca8">Prometheus（指标）</text>
+  <rect x="62" y="238" width="186" height="38" rx="8" fill="#eef3f9"/>
+  <text x="155" y="262" text-anchor="middle" font-size="12.5" fill="#1a5ca8">Loki（日志）</text>
+  <rect x="62" y="286" width="186" height="38" rx="8" fill="#eef3f9"/>
+  <text x="155" y="310" text-anchor="middle" font-size="12.5" fill="#1a5ca8">MySQL / PostgreSQL</text>
+  <rect x="62" y="334" width="186" height="38" rx="8" fill="#eef3f9"/>
+  <text x="155" y="358" text-anchor="middle" font-size="12.5" fill="#1a5ca8">Elasticsearch</text>
+
+  <!-- 中：Grafana 核心 -->
+  <rect x="330" y="120" width="300" height="280" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="330" y="120" width="300" height="46" rx="16" fill="url(#blue)"/>
+  <rect x="330" y="144" width="300" height="22" fill="url(#blue)"/>
+  <text x="480" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Grafana 核心</text>
+  <rect x="352" y="188" width="256" height="42" rx="10" fill="#dbeafe"/>
+  <text x="480" y="214" text-anchor="middle" font-size="12.5" fill="#1a5ca8">查询 Query → PromQL / SQL</text>
+  <rect x="352" y="240" width="256" height="42" rx="10" fill="#dbeafe"/>
+  <text x="480" y="266" text-anchor="middle" font-size="12.5" fill="#1a5ca8">面板 Panel → 折线 / 柱状 / 表格</text>
+  <rect x="352" y="292" width="256" height="42" rx="10" fill="#dbeafe"/>
+  <text x="480" y="318" text-anchor="middle" font-size="12.5" fill="#1a5ca8">仪表盘 Dashboard → 多面板</text>
+  <rect x="352" y="344" width="256" height="42" rx="10" fill="#dbeafe"/>
+  <text x="480" y="370" text-anchor="middle" font-size="12.5" fill="#1a5ca8">时间范围 + 模板变量</text>
+
+  <!-- 右：告警与通知 -->
+  <rect x="690" y="130" width="230" height="260" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="690" y="130" width="230" height="44" rx="16" fill="url(#orange)"/>
+  <rect x="690" y="154" width="230" height="20" fill="url(#orange)"/>
+  <text x="805" y="158" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">告警与通知 Alerting</text>
+  <rect x="712" y="190" width="186" height="42" rx="10" fill="#fdf0e2"/>
+  <text x="805" y="216" text-anchor="middle" font-size="12.5" fill="#b9722e">Alert Rule 告警规则</text>
+  <rect x="712" y="240" width="186" height="42" rx="10" fill="#fdf0e2"/>
+  <text x="805" y="266" text-anchor="middle" font-size="12.5" fill="#b9722e">Contact Point 渠道</text>
+  <rect x="712" y="290" width="186" height="42" rx="10" fill="#fdf0e2"/>
+  <text x="805" y="316" text-anchor="middle" font-size="12.5" fill="#b9722e">分组 / 静默</text>
+  <rect x="712" y="340" width="186" height="42" rx="10" fill="#fdf0e2"/>
+  <text x="805" y="366" text-anchor="middle" font-size="12.5" fill="#b9722e">钉钉 / 企微 / 邮件</text>
+
+  <!-- 连线 -->
+  <line x1="270" y1="256" x2="326" y2="256" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="298" y="244" text-anchor="middle" font-size="11.5" fill="#2b7fd4">查询</text>
+  <line x1="630" y1="256" x2="686" y2="256" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="658" y="244" text-anchor="middle" font-size="11.5" fill="#2b7fd4">告警</text>
+
+  <text x="480" y="470" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">数据源只被「查询」而不被「存储」：删掉 Grafana，Prometheus 里的数据依然存在</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="ard" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5a6a82"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">MySQL 高可用架构（避免单点故障）</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">应用通过 VIP / 中间件连主库，HA 工具监控主库并自动切换</text>
+
+  <!-- 应用 -->
+  <rect x="380" y="96" width="200" height="60" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">应用 / 中间件</text>
+  <text x="480" y="144" text-anchor="middle" font-size="12" fill="#d7e8fa">通过 VIP 连接，无感切换</text>
+
+  <!-- HA 工具 -->
+  <rect x="80" y="190" width="150" height="60" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="155" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">HA 工具</text>
+  <text x="155" y="238" text-anchor="middle" font-size="11.5" fill="#fbe9d7">MHA / Orchestrator / MGR</text>
+
+  <!-- 主库 -->
+  <rect x="330" y="190" width="170" height="90" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="415" y="228" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">主库 Master</text>
+  <text x="415" y="254" text-anchor="middle" font-size="12" fill="#dff3e7">唯一写入口</text>
+
+  <!-- 从库1 -->
+  <rect x="620" y="190" width="170" height="90" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="705" y="228" text-anchor="middle" font-size="14.5" font-weight="700" fill="#33475c">从库 Slave 1</text>
+  <text x="705" y="254" text-anchor="middle" font-size="12" fill="#45688c">候选新主</text>
+
+  <!-- 从库2 -->
+  <rect x="620" y="320" width="170" height="90" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="705" y="358" text-anchor="middle" font-size="14.5" font-weight="700" fill="#33475c">从库 Slave 2</text>
+  <text x="705" y="384" text-anchor="middle" font-size="12" fill="#45688c">只读 / 备机</text>
+
+  <!-- 应用->主 -->
+  <line x1="440" y1="156" x2="416" y2="190" stroke="#c76f23" stroke-width="3" marker-end="url(#aro)"/>
+  <text x="408" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">写</text>
+
+  <!-- HA -> 主/从 监控 -->
+  <line x1="230" y1="220" x2="328" y2="220" stroke="#5a6a82" stroke-width="2.5" marker-end="url(#ard)"/>
+  <line x1="230" y1="238" x2="618" y2="238" stroke="#5a6a82" stroke-width="2.5" marker-end="url(#ard)"/>
+  <line x1="230" y1="256" x2="618" y2="350" stroke="#5a6a82" stroke-width="2.5" marker-end="url(#ard)"/>
+  <text x="270" y="210" text-anchor="middle" font-size="11.5" fill="#5a6a82">监控/选主</text>
+
+  <!-- 主->从 复制 -->
+  <line x1="500" y1="232" x2="618" y2="232" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <text x="560" y="222" text-anchor="middle" font-size="12" fill="#1a5ca8">复制</text>
+  <line x1="500" y1="252" x2="618" y2="342" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <text x="530" y="306" text-anchor="middle" font-size="12" fill="#1a5ca8">复制</text>
+
+  <text x="480" y="440" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">主库宕机 → HA 选最新从库提升为新主 → VIP 漂移，应用无感；半同步 + 备份兜底减少数据丢失</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">集群节点数据同步：两类数据两种方式</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">元数据全节点同步（Mnesia）；消息默认只在所在节点，副本靠镜像/仲裁队列</text>
+
+  <!-- 元数据 -->
+  <rect x="50" y="100" width="860" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="860" height="42" rx="14" fill="url(#blue)"/>
+  <rect x="50" y="120" width="860" height="22" fill="url(#blue)"/>
+  <text x="480" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">① 元数据（交换机/队列/绑定/vhost/用户）—— Mnesia 全节点同步</text>
+  <text x="90" y="176" font-size="12.5" fill="#33475c">在任意节点建队列，其他节点都能"看到"元数据（知道队列在哪）</text>
+  <text x="90" y="202" font-size="12.5" fill="#33475c">Mnesia 是 Erlang 分布式数据库，只存结构信息，不存消息内容</text>
+
+  <!-- 消息数据 -->
+  <rect x="50" y="250" width="860" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="250" width="860" height="42" rx="14" fill="url(#orange)"/>
+  <rect x="50" y="270" width="860" height="22" fill="url(#orange)"/>
+  <text x="480" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">② 消息数据 —— 默认只在队列所在节点（不自动复制）</text>
+
+  <rect x="90" y="300" width="230" height="80" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="205" y="334" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">节点 A（队列所在）</text>
+  <text x="205" y="358" text-anchor="middle" font-size="11.5" fill="#dff3e7">消息在这里</text>
+
+  <rect x="365" y="300" width="230" height="80" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="334" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">节点 B</text>
+  <text x="480" y="358" text-anchor="middle" font-size="11.5" fill="#45688c">只有元数据，无消息</text>
+
+  <rect x="640" y="300" width="230" height="80" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="755" y="334" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">节点 C</text>
+  <text x="755" y="358" text-anchor="middle" font-size="11.5" fill="#45688c">只有元数据，无消息</text>
+
+  <line x1="320" y1="340" x2="363" y2="340" stroke="#4a7ba8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <text x="342" y="330" text-anchor="middle" font-size="11" fill="#1a5ca8">转发</text>
+
+  <!-- 副本 -->
+  <rect x="50" y="420" width="860" height="70" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="448" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">③ 要消息多副本：镜像队列（异步复制）或 仲裁队列（Raft 强一致）</text>
+  <text x="480" y="472" text-anchor="middle" font-size="11.5" fill="#d7e8fa">普通队列无副本 → 所在节点宕机，消息不可用/丢失</text>
+
+  <text x="480" y="504" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">跨节点消费有转发开销，消费者最好连到队列所在节点</text>
+</svg>

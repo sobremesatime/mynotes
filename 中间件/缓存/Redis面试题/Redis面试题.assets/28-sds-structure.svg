@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">SDS（简单动态字符串）结构</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">len 记录实际长度，alloc 记录分配空间，buf 存字节，末尾保留 '\0' 兼容 C 函数</text>
+
+  <!-- SDS 结构 -->
+  <text x="120" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#14314f">SDS 结构（例：存 "redis"）</text>
+
+  <rect x="80" y="124" width="110" height="70" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="135" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">len</text>
+  <text x="135" y="174" text-anchor="middle" font-size="12" fill="#d7e8fa">= 5</text>
+
+  <rect x="200" y="124" width="110" height="70" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="255" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">alloc</text>
+  <text x="255" y="174" text-anchor="middle" font-size="12" fill="#dff3e7">= 10（预分配）</text>
+
+  <rect x="320" y="124" width="110" height="70" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="375" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">flags</text>
+  <text x="375" y="174" text-anchor="middle" font-size="12" fill="#fdeeda">= sdshdr8</text>
+
+  <rect x="440" y="124" width="440" height="70" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="660" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">buf[]</text>
+  <text x="660" y="176" text-anchor="middle" font-size="13" fill="#33475c">r  e  d  i  s  \0 （结尾 \0 不参与长度）</text>
+
+  <text x="700" y="216" text-anchor="middle" font-size="12" fill="#45688c">alloc - len = 5（剩余空闲，可复用）</text>
+
+  <!-- C 字符串对比 -->
+  <line x1="80" y1="250" x2="880" y2="250" stroke="#c8dcf2" stroke-width="2"/>
+  <text x="120" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#14314f">对比：C 字符串（char*）</text>
+
+  <rect x="80" y="300" width="520" height="56" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="340" y="334" text-anchor="middle" font-size="13" fill="#33475c">r  e  d  i  s  \0 （靠 \0 判断结束，长度要遍历 O(n)）</text>
+
+  <rect x="640" y="300" width="240" height="56" rx="12" fill="#fdeee8" stroke="#e0b09a" filter="url(#sh)"/>
+  <text x="760" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">遇 \0 截断</text>
+  <text x="760" y="348" text-anchor="middle" font-size="12" fill="#c0392b">不能存二进制</text>
+
+  <!-- 优势 -->
+  <text x="480" y="390" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">SDS 五大优势：O(1) 长度 · 防溢出 · 减少重分配 · 二进制安全 · 兼容 C 函数</text>
+  <text x="480" y="414" text-anchor="middle" font-size="13" fill="#45688c">编码：int（整数）/ embstr（≤44 字节，连续内存）/ raw（&gt;44 字节，分开分配）</text>
+</svg>

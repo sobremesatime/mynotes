@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">布隆过滤器原理</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">bit 数组 + k 个哈希函数：全 1 → 可能存在；有 0 → 一定不存在</text>
+
+  <!-- 元素卡片 -->
+  <rect x="340" y="88" width="280" height="52" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">检查元素：user:123</text>
+
+  <!-- 三个哈希 -->
+  <rect x="150" y="170" width="180" height="60" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="240" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">hash1(x) = 3</text>
+  <text x="240" y="217" text-anchor="middle" font-size="12" fill="#45688c">哈希函数 1</text>
+
+  <rect x="390" y="170" width="180" height="60" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">hash2(x) = 7</text>
+  <text x="480" y="217" text-anchor="middle" font-size="12" fill="#45688c">哈希函数 2</text>
+
+  <rect x="630" y="170" width="180" height="60" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="720" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">hash3(x) = 12</text>
+  <text x="720" y="217" text-anchor="middle" font-size="12" fill="#45688c">哈希函数 3</text>
+
+  <!-- 连接线 元素到哈希 -->
+  <line x1="480" y1="140" x2="480" y2="168" stroke="#4a7ba8" stroke-width="2" marker-end="url(#arb)"/>
+
+  <!-- 哈希到 bit 数组 -->
+  <line x1="240" y1="230" x2="290" y2="288" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <line x1="480" y1="230" x2="450" y2="288" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <line x1="720" y1="230" x2="650" y2="288" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- bit 数组：16 位 -->
+  <text x="140" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">bit 数组</text>
+  <g font-size="12" fill="#45688c">
+    <rect x="180" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="220" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="260" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="300" y="290" width="36" height="44" rx="6" fill="url(#green)"/>
+    <rect x="340" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="380" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="420" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="460" y="290" width="36" height="44" rx="6" fill="url(#green)"/>
+    <rect x="500" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="540" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="580" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="620" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="660" y="290" width="36" height="44" rx="6" fill="url(#green)"/>
+    <rect x="700" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="740" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="780" y="290" width="36" height="44" rx="6" fill="#ffffff" stroke="#c8dcf2"/>
+  </g>
+  <text x="198" y="320" text-anchor="middle" font-size="12" fill="#45688c">0</text>
+  <text x="238" y="320" text-anchor="middle" font-size="12" fill="#45688c">1</text>
+  <text x="278" y="320" text-anchor="middle" font-size="12" fill="#45688c">2</text>
+  <text x="318" y="320" text-anchor="middle" font-size="12" fill="#ffffff">3</text>
+  <text x="358" y="320" text-anchor="middle" font-size="12" fill="#45688c">4</text>
+  <text x="398" y="320" text-anchor="middle" font-size="12" fill="#45688c">5</text>
+  <text x="438" y="320" text-anchor="middle" font-size="12" fill="#45688c">6</text>
+  <text x="478" y="320" text-anchor="middle" font-size="12" fill="#ffffff">7</text>
+  <text x="518" y="320" text-anchor="middle" font-size="12" fill="#45688c">8</text>
+  <text x="558" y="320" text-anchor="middle" font-size="12" fill="#45688c">9</text>
+  <text x="598" y="320" text-anchor="middle" font-size="12" fill="#45688c">10</text>
+  <text x="638" y="320" text-anchor="middle" font-size="12" fill="#45688c">11</text>
+  <text x="678" y="320" text-anchor="middle" font-size="12" fill="#ffffff">12</text>
+  <text x="718" y="320" text-anchor="middle" font-size="12" fill="#45688c">13</text>
+  <text x="758" y="320" text-anchor="middle" font-size="12" fill="#45688c">14</text>
+  <text x="798" y="320" text-anchor="middle" font-size="12" fill="#45688c">15</text>
+
+  <!-- 结果卡片 -->
+  <rect x="120" y="370" width="340" height="58" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="290" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">三个位置全为 1</text>
+  <text x="290" y="416" text-anchor="middle" font-size="12" fill="#dff3e7">判定：可能存在（可能误判）</text>
+
+  <rect x="500" y="370" width="340" height="58" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="670" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">任一位置为 0</text>
+  <text x="670" y="416" text-anchor="middle" font-size="12" fill="#fbead6">判定：一定不存在（不会漏）</text>
+
+  <text x="480" y="447" text-anchor="middle" font-size="12" fill="#45688c">误判率取决于 bit 位数 m 与哈希个数 k：m = -n·ln(p)/(ln2)²，k ≈ 0.7·m/n</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="490" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Kafka 数据倾斜与解决</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">分区倾斜 / 消费倾斜 / Leader 倾斜，三类的根因与对策</text>
+
+  <rect x="40" y="100" width="280" height="220" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="180" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">分区倾斜</text>
+  <text x="62" y="152" font-size="11.5" fill="#33475c">现象：某分区消息特别多</text>
+  <text x="62" y="176" font-size="11.5" fill="#33475c">根因：热点 key 集中</text>
+  <text x="62" y="200" font-size="11.5" fill="#33475c">hash(key)%分区 失效</text>
+  <text x="62" y="228" font-size="11.5" fill="#2c7d4d">对策：</text>
+  <text x="62" y="250" font-size="11.5" fill="#2c7d4d">加盐 / 换 key / 自定义分区器</text>
+  <text x="62" y="272" font-size="11.5" fill="#2c7d4d">热点 key 单独隔离</text>
+  <text x="62" y="296" font-size="10.5" fill="#7d8ba0">增加分区数</text>
+
+  <rect x="340" y="100" width="280" height="220" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">消费倾斜</text>
+  <text x="362" y="152" font-size="11.5" fill="#33475c">现象：某消费者 lag 特别大</text>
+  <text x="362" y="176" font-size="11.5" fill="#33475c">根因：Range 分配不均</text>
+  <text x="362" y="200" font-size="11.5" fill="#33475c">分区数非消费者整数倍</text>
+  <text x="362" y="228" font-size="11.5" fill="#2c7d4d">对策：</text>
+  <text x="362" y="250" font-size="11.5" fill="#2c7d4d">换 RoundRobin/Coop-Sticky</text>
+  <text x="362" y="272" font-size="11.5" fill="#2c7d4d">分区数成倍数、扩容消费者</text>
+  <text x="362" y="296" font-size="10.5" fill="#7d8ba0">优化慢消费逻辑</text>
+
+  <rect x="640" y="100" width="280" height="220" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="780" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Leader 倾斜</text>
+  <text x="662" y="152" font-size="11.5" fill="#33475c">现象：某 Broker Leader 特别多</text>
+  <text x="662" y="176" font-size="11.5" fill="#33475c">根因：故障后 Leader 不回迁</text>
+  <text x="662" y="200" font-size="11.5" fill="#33475c">Leader 集中在少数 Broker</text>
+  <text x="662" y="228" font-size="11.5" fill="#2c7d4d">对策：</text>
+  <text x="662" y="250" font-size="11.5" fill="#2c7d4d">优先副本选举归位</text>
+  <text x="662" y="272" font-size="11.5" fill="#2c7d4d">auto.leader.rebalance</text>
+  <text x="662" y="296" font-size="10.5" fill="#7d8ba0">副本跨 Broker/机架分布</text>
+
+  <rect x="40" y="348" width="880" height="92" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="70" y="374" font-size="12.5" font-weight="700" fill="#33475c">排查要点</text>
+  <text x="70" y="398" font-size="12" fill="#45688c">监控：各分区写入速率（分区倾斜）· 各消费者 lag（消费倾斜）· 各 Broker Leader 数（Leader 倾斜）</text>
+  <text x="70" y="420" font-size="12" fill="#45688c">主线：均匀 key + 合理分配策略 + 优先副本选举 + 按需扩容</text>
+
+  <text x="480" y="464" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">先定位倾斜根因，再对症下药，别盲目加分区分区</text>
+</svg>

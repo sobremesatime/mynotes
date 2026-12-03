@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">用户态 / 内核态 与系统调用</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">应用要访问资源，必须通过系统调用陷入内核态</text>
+
+  <!-- 用户态 -->
+  <rect x="40" y="95" width="880" height="150" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="70" y="122" font-size="14" font-weight="700" fill="#1a5ca8">用户态（权限受限）</text>
+  <rect x="70" y="140" width="300" height="60" rx="10" fill="url(#blue)"/>
+  <text x="220" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">应用程序（如后端服务）</text>
+  <text x="220" y="188" text-anchor="middle" font-size="10.5" fill="#dcebfa">调用 read/write/open/fork ...</text>
+  <rect x="430" y="140" width="200" height="60" rx="10" fill="url(#orange)"/>
+  <text x="530" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">系统调用入口</text>
+  <text x="530" y="188" text-anchor="middle" font-size="10.5" fill="#fbe6d1">软中断/陷阱（syscall）</text>
+  <text x="680" y="166" font-size="11" fill="#7d8ba0">不能直接碰硬件、</text>
+  <text x="680" y="188" font-size="11" fill="#7d8ba0">只能访问自己的地址空间</text>
+
+  <!-- 箭头 下行 -->
+  <line x1="530" y1="200" x2="530" y2="258" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="560" y="234" font-size="10.5" fill="#c0392b">切换到内核态</text>
+
+  <!-- 内核态 -->
+  <rect x="40" y="262" width="880" height="150" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="70" y="289" font-size="14" font-weight="700" fill="#2c7d4d">内核态（最高权限）</text>
+  <rect x="70" y="307" width="300" height="60" rx="10" fill="url(#green)"/>
+  <text x="220" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">内核处理（系统调用实现）</text>
+  <text x="220" y="355" text-anchor="middle" font-size="10.5" fill="#dff3e7">操作文件/网络/内存/进程</text>
+  <rect x="430" y="307" width="200" height="60" rx="10" fill="url(#orange)"/>
+  <text x="530" y="333" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">硬件设备</text>
+  <text x="530" y="355" text-anchor="middle" font-size="10.5" fill="#fbe6d1">磁盘 / 网卡 / 内存</text>
+  <line x1="370" y1="337" x2="428" y2="337" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="680" y="333" font-size="11" fill="#7d8ba0">统一由内核代理，</text>
+  <text x="680" y="355" font-size="11" fill="#7d8ba0">保证安全与隔离</text>
+
+  <!-- 返回 -->
+  <line x1="600" y1="307" x2="600" y2="200" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="612" y="258" font-size="10.5" fill="#45688c">返回结果，切回用户态</text>
+
+  <text x="480" y="434" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">进入内核态三种方式：系统调用（主动）· 异常（如缺页）· 中断（硬件异步）</text>
+</svg>

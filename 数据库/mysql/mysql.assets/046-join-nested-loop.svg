@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Nested Loop Join 嵌套循环关联</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">驱动表外层循环，被驱动表内层匹配，开销 = 外层行数 × 内层单次查找成本</text>
+
+  <!-- 驱动表 -->
+  <rect x="110" y="110" width="230" height="150" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="225" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">驱动表（外层循环）</text>
+  <text x="225" y="176" text-anchor="middle" font-size="12.5" fill="#d7e8fa">行 1</text>
+  <text x="225" y="198" text-anchor="middle" font-size="12.5" fill="#d7e8fa">行 2</text>
+  <text x="225" y="220" text-anchor="middle" font-size="12.5" fill="#d7e8fa">行 3 ... 行 N</text>
+  <text x="225" y="248" text-anchor="middle" font-size="12" fill="#a9cdf0">建议用小表做驱动表</text>
+
+  <!-- 被驱动表 -->
+  <rect x="620" y="110" width="230" height="150" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="735" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">被驱动表（内层匹配）</text>
+  <text x="735" y="176" text-anchor="middle" font-size="12.5" fill="#fbe6d2">对驱动表每一行</text>
+  <text x="735" y="198" text-anchor="middle" font-size="12.5" fill="#fbe6d2">按关联键去匹配</text>
+  <text x="735" y="220" text-anchor="middle" font-size="12.5" fill="#fbe6d2">走索引 / 全表扫描</text>
+  <text x="735" y="248" text-anchor="middle" font-size="12" fill="#f7d3b2">关联键必须有索引</text>
+
+  <!-- 循环箭头 -->
+  <line x1="340" y1="150" x2="618" y2="150" stroke="#c76f23" stroke-width="3" marker-end="url(#aro)"/>
+  <text x="480" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">取一行 → 去匹配</text>
+  <line x1="618" y1="176" x2="342" y2="176" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <text x="480" y="196" text-anchor="middle" font-size="12" fill="#4a7ba8">循环 N 次</text>
+
+  <!-- 代价 -->
+  <rect x="110" y="290" width="740" height="60" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">总代价 ≈ 驱动表行数 × 单次内层查找成本</text>
+  <text x="480" y="338" text-anchor="middle" font-size="12.5" fill="#45688c">表越多 / 中间结果越大，行数放大越明显 → 这就是多表 JOIN 变慢的根源</text>
+
+  <text x="480" y="386" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">无索引的被驱动表会退化成全表扫描（BNLJ），性能急剧下降</text>
+  <text x="480" y="440" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">对策：小表驱动大表 + 关联键建索引 + 控制 JOIN 表数量 + 大数据量考虑应用层拆分</text>
+</svg>

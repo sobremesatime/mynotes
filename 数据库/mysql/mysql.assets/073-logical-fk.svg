@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">物理外键 vs 逻辑外键</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">物理外键靠数据库强约束；逻辑外键不建约束、靠应用层维护关联</text>
+
+  <!-- 左：物理外键 -->
+  <rect x="60" y="96" width="400" height="52" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="260" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">物理外键 FOREIGN KEY</text>
+
+  <rect x="60" y="160" width="400" height="250" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="80" y="190" font-size="13.5" fill="#33475c">CONSTRAINT fk FOREIGN KEY(user_id)</text>
+  <text x="92" y="210" font-size="13.5" fill="#33475c">REFERENCES user(id)</text>
+  <text x="80" y="244" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 数据库强保证一致性</text>
+  <text x="80" y="270" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 级联删除/更新省心</text>
+  <text x="80" y="304" font-size="13.5" font-weight="700" fill="#c0392b">✗ 增删改要检查+加锁，拖慢性能</text>
+  <text x="80" y="330" font-size="13.5" font-weight="700" fill="#c0392b">✗ 跨库/分库分表无法建外键</text>
+  <text x="80" y="356" font-size="13.5" font-weight="700" fill="#c0392b">✗ 迁移/导数据处处被卡</text>
+  <text x="80" y="390" font-size="12.5" fill="#45688c">适用：金融/ERP 等强一致、单库场景</text>
+
+  <!-- 右：逻辑外键 -->
+  <rect x="500" y="96" width="400" height="52" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="700" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">逻辑外键（普通字段）</text>
+
+  <rect x="500" y="160" width="400" height="250" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="520" y="190" font-size="13.5" fill="#33475c">user_id BIGINT NOT NULL  -- 无约束</text>
+  <text x="532" y="210" font-size="13.5" fill="#33475c">关联关系由应用层代码维护</text>
+  <text x="520" y="244" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 性能好，无额外锁开销</text>
+  <text x="520" y="270" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 灵活，便于分库分表扩展</text>
+  <text x="520" y="296" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 迁移方便</text>
+  <text x="520" y="330" font-size="13.5" font-weight="700" fill="#c0392b">✗ 完整性靠应用保证</text>
+  <text x="520" y="356" font-size="13.5" font-weight="700" fill="#c0392b">✗ 可能产生脏数据/孤儿数据</text>
+  <text x="520" y="390" font-size="12.5" fill="#45688c">适用：互联网高并发、分库分表场景</text>
+
+  <text x="480" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">本质取舍：数据库保证「一致性」 vs 应用层保证「性能与扩展性」</text>
+</svg>

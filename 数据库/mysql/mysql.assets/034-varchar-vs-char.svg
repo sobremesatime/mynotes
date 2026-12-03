@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">CHAR 与 VARCHAR 存储对比</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">同样存 "ab" 两个字符：CHAR(10) 定长占满，VARCHAR(10) 只占实际长度 + 1 字节前缀</text>
+
+  <!-- CHAR 卡 -->
+  <rect x="60" y="96" width="400" height="210" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="60" y="96" width="400" height="46" rx="16" fill="url(#blue)"/>
+  <rect x="60" y="126" width="400" height="16" fill="url(#blue)"/>
+  <text x="260" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">CHAR(10) — 定长</text>
+
+  <text x="80" y="166" font-size="13" fill="#33475c">存储 "ab"：不足 10 位用空格补满</text>
+
+  <!-- 10 个格子 -->
+  <rect x="80" y="182" width="34" height="34" rx="6" fill="url(#green)"/>
+  <text x="97" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">a</text>
+  <rect x="120" y="182" width="34" height="34" rx="6" fill="url(#green)"/>
+  <text x="137" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">b</text>
+  <rect x="160" y="182" width="34" height="34" rx="6" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="177" y="205" text-anchor="middle" font-size="12" fill="#7d8ba0">空</text>
+  <rect x="200" y="182" width="34" height="34" rx="6" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="217" y="205" text-anchor="middle" font-size="12" fill="#7d8ba0">空</text>
+  <rect x="240" y="182" width="34" height="34" rx="6" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="257" y="205" text-anchor="middle" font-size="12" fill="#7d8ba0">空</text>
+  <rect x="280" y="182" width="34" height="34" rx="6" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="297" y="205" text-anchor="middle" font-size="12" fill="#7d8ba0">空</text>
+  <rect x="320" y="182" width="34" height="34" rx="6" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="337" y="205" text-anchor="middle" font-size="12" fill="#7d8ba0">空</text>
+  <rect x="360" y="182" width="34" height="34" rx="6" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="377" y="205" text-anchor="middle" font-size="12" fill="#7d8ba0">空</text>
+  <rect x="400" y="182" width="34" height="34" rx="6" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="417" y="205" text-anchor="middle" font-size="12" fill="#7d8ba0">空</text>
+
+  <text x="260" y="246" text-anchor="middle" font-size="12.5" fill="#45688c">固定占 10 个字符空间，空格补齐</text>
+  <text x="260" y="270" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">空间浪费，但定位快</text>
+
+  <!-- VARCHAR 卡 -->
+  <rect x="500" y="96" width="400" height="210" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="500" y="96" width="400" height="46" rx="16" fill="url(#green)"/>
+  <rect x="500" y="126" width="400" height="16" fill="url(#green)"/>
+  <text x="700" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">VARCHAR(10) — 变长</text>
+
+  <text x="520" y="166" font-size="13" fill="#33475c">存储 "ab"：长度前缀 + 实际字符</text>
+
+  <rect x="520" y="182" width="52" height="34" rx="6" fill="url(#orange)"/>
+  <text x="546" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">长度=2</text>
+  <rect x="578" y="182" width="34" height="34" rx="6" fill="url(#green)"/>
+  <text x="595" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">a</text>
+  <rect x="618" y="182" width="34" height="34" rx="6" fill="url(#green)"/>
+  <text x="635" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">b</text>
+
+  <text x="700" y="246" text-anchor="middle" font-size="12.5" fill="#45688c">只占 1 字节前缀 + 2 字符，共 3 字节</text>
+  <text x="700" y="270" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">省空间，但变长易产生碎片</text>
+
+  <text x="480" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#14314f">结论</text>
+  <text x="480" y="366" text-anchor="middle" font-size="13" fill="#33475c">CHAR 用空间换时间（定长、快），VARCHAR 用时间换空间（变长、省），按字段长度是否固定来选择</text>
+
+  <text x="480" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">定长字段（手机号 / MD5 / 状态码）用 CHAR，变长字段（昵称 / 地址）用 VARCHAR</text>
+</svg>

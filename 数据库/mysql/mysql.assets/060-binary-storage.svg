@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ard" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5a6a82"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">大文件存哪里：直接存库 vs 存对象存储</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">上传的文件内容不要进 MySQL，只把 URL 存进库</text>
+
+  <rect x="380" y="92" width="200" height="70" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">客户端上传文件</text>
+  <text x="480" y="146" text-anchor="middle" font-size="12" fill="#d7e8fa">图片 / 音视频</text>
+
+  <line x1="420" y1="162" x2="270" y2="206" stroke="#5a6a82" stroke-width="2.5" marker-end="url(#ard)"/>
+  <line x1="540" y1="162" x2="690" y2="206" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+
+  <rect x="60" y="206" width="420" height="182" rx="16" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="270" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">直接存数据库 ✗</text>
+  <text x="270" y="266" text-anchor="middle" font-size="12.5" fill="#e6ebf1">BLOB/TEXT 存文件内容</text>
+  <text x="270" y="292" text-anchor="middle" font-size="12.5" fill="#e6ebf1">库体积膨胀，备份/迁移慢</text>
+  <text x="270" y="318" text-anchor="middle" font-size="12.5" fill="#e6ebf1">大字段污染 Buffer Pool</text>
+  <text x="270" y="344" text-anchor="middle" font-size="12.5" fill="#e6ebf1">每次查询拖出大字段，网络/IO 大</text>
+  <text x="270" y="370" text-anchor="middle" font-size="12.5" fill="#e6ebf1">难用 CDN / 图片裁剪等能力</text>
+
+  <rect x="480" y="206" width="420" height="182" rx="16" fill="url(#green)" filter="url(#sh)"/>
+  <text x="690" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">存对象存储 + 库存 URL ✓</text>
+  <text x="690" y="266" text-anchor="middle" font-size="12.5" fill="#dff3e7">文件上传 OSS / S3 / MinIO</text>
+  <text x="690" y="292" text-anchor="middle" font-size="12.5" fill="#dff3e7">访问走 CDN，快速且可裁剪</text>
+  <text x="690" y="318" text-anchor="middle" font-size="12.5" fill="#dff3e7">数据库只存 URL/大小/MD5 等元数据</text>
+  <text x="690" y="344" text-anchor="middle" font-size="12.5" fill="#dff3e7">库轻量，备份快、易扩展</text>
+
+  <text x="480" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">BLOB/TEXT 类型上能存，不代表应该存 —— 大文件交给对象存储，库里只放 URL</text>
+</svg>

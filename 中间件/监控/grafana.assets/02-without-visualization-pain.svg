@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e26d6d"/><stop offset="1" stop-color="#c0392b"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">没有统一可视化平台的四大痛点</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">数字看不懂、工具来回切、经验传不开、告警管不住</text>
+
+  <!-- 痛点一 -->
+  <rect x="40" y="115" width="420" height="160" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="115" width="420" height="44" rx="14" fill="url(#red)"/>
+  <rect x="40" y="145" width="420" height="14" fill="url(#red)"/>
+  <text x="60" y="143" font-size="15.5" font-weight="700" fill="#ffffff">① 趋势与异常看不见</text>
+  <text x="60" y="190" font-size="12.5" fill="#33475c">裸 JSON / 命令行只有瞬时快照</text>
+  <text x="60" y="216" font-size="12.5" fill="#33475c">趋势、突刺、拐点全靠人脑判断</text>
+  <text x="60" y="242" font-size="12.5" fill="#33475c">故障往往「事后才发现」</text>
+
+  <!-- 痛点二 -->
+  <rect x="500" y="115" width="420" height="160" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="500" y="115" width="420" height="44" rx="14" fill="url(#orange)"/>
+  <rect x="500" y="145" width="420" height="14" fill="url(#orange)"/>
+  <text x="520" y="143" font-size="15.5" font-weight="700" fill="#ffffff">② 工具割裂、切换成本高</text>
+  <text x="520" y="190" font-size="12.5" fill="#33475c">指标看 Prometheus，日志看 Kibana</text>
+  <text x="520" y="216" font-size="12.5" fill="#33475c">查库又是另一个客户端，来回切换</text>
+  <text x="520" y="242" font-size="12.5" fill="#33475c">同一时刻的关联信息拼不到一起</text>
+
+  <!-- 痛点三 -->
+  <rect x="40" y="300" width="420" height="160" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="300" width="420" height="44" rx="14" fill="url(#red)"/>
+  <rect x="40" y="330" width="420" height="14" fill="url(#red)"/>
+  <text x="60" y="328" font-size="15.5" font-weight="700" fill="#ffffff">③ 无法共享与协作</text>
+  <text x="60" y="375" font-size="12.5" fill="#33475c">查询语句散落在各人的电脑上</text>
+  <text x="60" y="401" font-size="12.5" fill="#33475c">团队没有统一的「大屏语言」</text>
+  <text x="60" y="427" font-size="12.5" fill="#33475c">新人上手全靠口口相传</text>
+
+  <!-- 痛点四 -->
+  <rect x="500" y="300" width="420" height="160" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="500" y="300" width="420" height="44" rx="14" fill="url(#orange)"/>
+  <rect x="500" y="330" width="420" height="14" fill="url(#orange)"/>
+  <text x="520" y="328" font-size="15.5" font-weight="700" fill="#ffffff">④ 告警无法统一</text>
+  <text x="520" y="375" font-size="12.5" fill="#33475c">没有统一入口来配置告警规则</text>
+  <text x="520" y="401" font-size="12.5" fill="#33475c">触发历史、静默、分组无处查看</text>
+  <text x="520" y="427" font-size="12.5" fill="#33475c">要么没告警，要么风暴式刷屏</text>
+
+  <text x="480" y="487" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">痛点 = 不直观 + 割裂 + 不可协作 + 不可值守 → 正是统一可视化平台要解决的</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">慢 SQL 监控与优化流程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">发现 → 定位 → 优化 → 预防，形成闭环</text>
+
+  <!-- 步骤1 -->
+  <rect x="70" y="100" width="185" height="130" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="162" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">① 开启监控</text>
+  <text x="162" y="158" text-anchor="middle" font-size="12" fill="#d7e8fa">slow_query_log</text>
+  <text x="162" y="178" text-anchor="middle" font-size="12" fill="#d7e8fa">long_query_time</text>
+  <text x="162" y="198" text-anchor="middle" font-size="12" fill="#a9cdf0">pt-query-digest</text>
+
+  <!-- 步骤2 -->
+  <rect x="295" y="100" width="185" height="130" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="387" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">② EXPLAIN 定位</text>
+  <text x="387" y="158" text-anchor="middle" font-size="12" fill="#fbe6d2">看 type / key</text>
+  <text x="387" y="178" text-anchor="middle" font-size="12" fill="#fbe6d2">看 rows / Extra</text>
+  <text x="387" y="198" text-anchor="middle" font-size="12" fill="#f7d3b2">找扫描行数异常</text>
+
+  <!-- 步骤3 -->
+  <rect x="520" y="100" width="185" height="130" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="612" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">③ 针对性优化</text>
+  <text x="612" y="158" text-anchor="middle" font-size="12" fill="#dff3e7">加索引 / 覆盖索引</text>
+  <text x="612" y="178" text-anchor="middle" font-size="12" fill="#dff3e7">改写 SQL / 拆事务</text>
+  <text x="612" y="198" text-anchor="middle" font-size="12" fill="#bfe6cd">避免索引失效</text>
+
+  <!-- 步骤4 -->
+  <rect x="745" y="100" width="185" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="837" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">④ 上线前预防</text>
+  <text x="837" y="158" text-anchor="middle" font-size="12" fill="#45688c">新 SQL 先跑</text>
+  <text x="837" y="178" text-anchor="middle" font-size="12" fill="#45688c">EXPLAIN 把关</text>
+  <text x="837" y="198" text-anchor="middle" font-size="12" fill="#45688c">沉淀到 CR 流程</text>
+
+  <!-- 箭头 -->
+  <line x1="255" y1="165" x2="293" y2="165" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="165" x2="518" y2="165" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="705" y1="165" x2="743" y2="165" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- EXPLAIN 字段 -->
+  <rect x="110" y="260" width="740" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="290" text-anchor="middle" font-size="15" font-weight="700" fill="#33475c">EXPLAIN 重点看这四个字段</text>
+
+  <text x="190" y="322" font-size="13.5" font-weight="700" fill="#1a5ca8">type</text>
+  <text x="332" y="322" font-size="13.5" font-weight="700" fill="#1a5ca8">key</text>
+  <text x="450" y="322" font-size="13.5" font-weight="700" fill="#1a5ca8">rows</text>
+  <text x="588" y="322" font-size="13.5" font-weight="700" fill="#1a5ca8">Extra</text>
+
+  <text x="190" y="346" font-size="12" fill="#45688c">访问类型，出现 ALL 要处理</text>
+  <text x="332" y="346" font-size="12" fill="#45688c">实际用的索引，空 = 没走索引</text>
+  <text x="450" y="346" font-size="12" fill="#45688c">预估扫描行数</text>
+  <text x="588" y="346" font-size="12" fill="#45688c">Using filesort / temporary</text>
+
+  <text x="480" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Rows_examined ≫ Rows_sent 是慢 SQL 的典型特征：扫了很多行却只返回一点点</text>
+</svg>

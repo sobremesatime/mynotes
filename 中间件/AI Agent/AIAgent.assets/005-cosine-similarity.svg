@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .title { font-size: 16px; font-weight: bold; fill: #2b3a55; }
+      .cap { font-size: 13px; fill: #5b6472; }
+      .vec { stroke: #3b82f6; stroke-width: 3; }
+      .vec2 { stroke: #ef4444; stroke-width: 3; }
+      .vec3 { stroke: #10b981; stroke-width: 3; }
+    </style>
+  </defs>
+
+  <text x="380" y="30" text-anchor="middle" class="title">COSINE 余弦相似度：看「方向」，不看「长度」</text>
+
+  <!-- 左：夹角小 = 相似 -->
+  <text x="190" y="60" text-anchor="middle" class="cap">夹角小 → 余弦值接近 1 → 语义相似</text>
+  <line x1="60" y1="250" x2="330" y2="250" stroke="#d0d5dd" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="60" y1="250" x2="60" y2="90" stroke="#d0d5dd" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="60" y1="250" x2="300" y2="100" class="vec"/>
+  <line x1="60" y1="250" x2="280" y2="130" class="vec2"/>
+  <path d="M 205 173 A 92 92 0 0 1 210 160" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="150" y="205" class="cap" fill="#f59e0b">θ 小</text>
+
+  <!-- 右：夹角大 = 不相似 -->
+  <text x="570" y="60" text-anchor="middle" class="cap">夹角大 → 余弦值接近 0 → 语义无关</text>
+  <line x1="440" y1="250" x2="710" y2="250" stroke="#d0d5dd" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="440" y1="250" x2="440" y2="90" stroke="#d0d5dd" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="440" y1="250" x2="700" y2="110" class="vec"/>
+  <line x1="440" y1="250" x2="460" y2="110" class="vec3"/>
+  <path d="M 457 152 A 100 100 0 0 1 596 122" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="560" y="205" class="cap" fill="#f59e0b">θ 大</text>
+
+  <text x="380" y="285" text-anchor="middle" class="cap">cos(θ) = (A·B) / (|A||B|)　——　只看方向夹角，长度不影响结果（文本语义更关心方向）</text>
+</svg>

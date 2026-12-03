@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">注册中心：微服务的「公共电话簿」</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">服务注册、服务发现、心跳续约、变更通知 —— 四件事环环相扣</text>
+
+  <!-- 注册中心 -->
+  <rect x="330" y="170" width="300" height="180" rx="16" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="212" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Etcd 注册中心</text>
+  <text x="480" y="238" text-anchor="middle" font-size="12.5" fill="#d7e8fa">服务注册表（键值存储）</text>
+  <rect x="352" y="256" width="256" height="32" rx="8" fill="#ffffff" fill-opacity="0.93"/>
+  <text x="480" y="277" text-anchor="middle" font-size="13" fill="#1a5ca8">service/order → 3 个实例</text>
+  <rect x="352" y="294" width="256" height="32" rx="8" fill="#ffffff" fill-opacity="0.93"/>
+  <text x="480" y="315" text-anchor="middle" font-size="13" fill="#1a5ca8">service/user → 2 个实例</text>
+
+  <!-- 服务提供者 -->
+  <rect x="40" y="120" width="210" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="120" width="210" height="44" rx="14" fill="url(#green)"/>
+  <rect x="40" y="150" width="210" height="14" fill="url(#green)"/>
+  <text x="145" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">服务提供者 Provider</text>
+  <text x="145" y="198" text-anchor="middle" font-size="12.5" fill="#33475c">① 启动时注册地址</text>
+  <text x="145" y="224" text-anchor="middle" font-size="12.5" fill="#33475c">② 周期心跳续约</text>
+
+  <!-- 服务消费者 -->
+  <rect x="710" y="120" width="210" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="710" y="120" width="210" height="44" rx="14" fill="url(#blue)"/>
+  <rect x="710" y="150" width="210" height="14" fill="url(#blue)"/>
+  <text x="815" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">服务消费者 Consumer</text>
+  <text x="815" y="198" text-anchor="middle" font-size="12.5" fill="#33475c">③ 查询可用实例</text>
+  <text x="815" y="224" text-anchor="middle" font-size="12.5" fill="#33475c">④ Watch 订阅变更</text>
+
+  <!-- 连线 -->
+  <line x1="250" y1="185" x2="326" y2="225" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arw)"/>
+  <text x="262" y="180" font-size="12" fill="#2c7d4d">注册</text>
+  <line x1="250" y1="220" x2="328" y2="275" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arw)"/>
+  <text x="248" y="262" font-size="12" fill="#2c7d4d">心跳续约</text>
+
+  <line x1="634" y1="225" x2="708" y2="185" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="700" y="180" font-size="12" fill="#2b7fd4">查询</text>
+  <line x1="634" y1="275" x2="712" y2="220" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="700" y="262" font-size="12" fill="#2b7fd4">变更推送</text>
+
+  <text x="480" y="404" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5a41">Consumer 无需关心 Provider 真实地址 → 服务上下线对调用方透明，实现无感扩缩容</text>
+</svg>

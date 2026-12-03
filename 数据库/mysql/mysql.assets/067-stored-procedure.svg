@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">存储过程 vs 应用层逻辑</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">把业务逻辑放数据库还是放应用层？现代互联网架构选择后者</text>
+
+  <!-- 左：存储过程 -->
+  <rect x="60" y="96" width="400" height="52" rx="14" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="260" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">存储过程（逻辑写在数据库）</text>
+
+  <rect x="60" y="160" width="400" height="240" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="80" y="190" font-size="13.5" font-weight="700" fill="#c0392b">✗ 难调试：无断点/单测/IDE 支持差</text>
+  <text x="80" y="218" font-size="13.5" font-weight="700" fill="#c0392b">✗ 难迁移：SQL 方言，换库要重写</text>
+  <text x="80" y="246" font-size="13.5" font-weight="700" fill="#c0392b">✗ 难扩展：绑定单库，分库分表失效</text>
+  <text x="80" y="274" font-size="13.5" font-weight="700" fill="#c0392b">✗ 压垮数据库：计算占最贵的资源</text>
+  <text x="80" y="302" font-size="13.5" font-weight="700" fill="#c0392b">✗ 难维护：逻辑散落在 SQL 里，评审难</text>
+  <text x="80" y="338" font-size="12.5" fill="#45688c">适用：报表 / ETL / 简单原子操作等少数场景</text>
+  <text x="80" y="366" font-size="12.5" fill="#45688c">结论：互联网项目基本不用</text>
+
+  <!-- 右：应用层逻辑 -->
+  <rect x="500" y="96" width="400" height="52" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="700" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">应用层逻辑（写在服务里）</text>
+
+  <rect x="500" y="160" width="400" height="240" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="520" y="190" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 好调试：断点/单测/日志/静态检查</text>
+  <text x="520" y="218" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 好迁移：Java 代码跨数据库通用</text>
+  <text x="520" y="246" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 好扩展：无状态服务，加机器扩容</text>
+  <text x="520" y="274" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 数据库只做存储，专注 I/O</text>
+  <text x="520" y="302" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 好维护：git 版本管理、代码评审</text>
+  <text x="520" y="338" font-size="12.5" fill="#45688c">配合：事务 / 缓存 / 消息队列 / 分库分表</text>
+  <text x="520" y="366" font-size="12.5" fill="#45688c">结论：现代互联网架构的主流选择</text>
+
+  <text x="480" y="436" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">核心原则：数据库只负责「存储」，业务逻辑放在应用层，解耦才能扩展</text>
+</svg>

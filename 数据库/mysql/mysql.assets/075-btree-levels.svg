@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">三层 B+ 树能存多少数据</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">页 16KB · 主键 bigint 8B · 指针 6B → 每索引项 14B → 16384/14 ≈ 1170</text>
+
+  <!-- 第1层 -->
+  <rect x="280" y="96" width="400" height="62" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">根节点（第 1 层）</text>
+  <text x="480" y="145" text-anchor="middle" font-size="12.5" fill="#dff3e7">1 页 · 约 1170 个索引项（指向第 2 层）</text>
+
+  <line x1="480" y1="158" x2="480" y2="186" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 第2层 -->
+  <rect x="280" y="186" width="400" height="62" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="214" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">第 2 层（非叶子节点）</text>
+  <text x="480" y="235" text-anchor="middle" font-size="12.5" fill="#d7e8fa">1170 页 · 每页 1170 个索引项</text>
+
+  <line x1="480" y1="248" x2="480" y2="276" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 第3层 -->
+  <rect x="200" y="276" width="560" height="62" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="304" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">叶子层（第 3 层 · 存完整行数据）</text>
+  <text x="480" y="325" text-anchor="middle" font-size="12.5" fill="#fdecd8">1170 × 1170 ≈ 136.9万 页 · 每页约 16 行（按行长 1KB 估算）</text>
+
+  <!-- 结果 -->
+  <rect x="200" y="370" width="560" height="70" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="400" text-anchor="middle" font-size="15" font-weight="700" fill="#1a5ca8">总行数 = 1170 × 1170 × 16 ≈ 2190 万行</text>
+  <text x="480" y="424" text-anchor="middle" font-size="13" fill="#33475c">即「三层 B+ 树大约能存 2000 万行」</text>
+
+  <text x="480" y="470" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">查找任意一行最多只需 3 次磁盘 I/O（根 → 第 2 层 → 叶子）</text>
+</svg>

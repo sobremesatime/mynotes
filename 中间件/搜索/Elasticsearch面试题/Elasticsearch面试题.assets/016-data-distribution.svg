@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">ES 分布式数据分布</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">路由 hash(routing)%主分片数 → 主分片 → 同步副本</text>
+
+  <!-- 写入 -->
+  <rect x="40" y="100" width="150" height="56" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="115" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">写入文档</text>
+  <text x="115" y="144" text-anchor="middle" font-size="9.5" fill="#dff3e7">_id / routing</text>
+
+  <!-- 路由 -->
+  <rect x="240" y="100" width="160" height="56" rx="10" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="320" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">路由</text>
+  <text x="320" y="144" text-anchor="middle" font-size="9.5" fill="#fdecdd">hash % 分片数</text>
+
+  <line x1="190" y1="128" x2="238" y2="128" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 分片分布 -->
+  <rect x="460" y="96" width="220" height="90" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="570" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a5ca8">Node1：Shard0（主）</text>
+  <text x="570" y="142" text-anchor="middle" font-size="10.5" fill="#45688c">Shard1（副本）</text>
+  <rect x="700" y="96" width="220" height="90" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="810" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a5ca8">Node2：Shard1（主）</text>
+  <text x="810" y="142" text-anchor="middle" font-size="10.5" fill="#45688c">Shard0（副本）</text>
+
+  <line x1="400" y1="128" x2="458" y2="128" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="520" y="206" font-size="10.5" fill="#7d8ba0">主分片与副本分在不同节点</text>
+
+  <!-- 说明 -->
+  <rect x="40" y="250" width="880" height="130" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="70" y="276" font-size="12.5" font-weight="700" fill="#33475c">数据分布带来的能力与约束</text>
+  <text x="70" y="302" font-size="12" fill="#45688c">① 水平扩展：加节点/加分片分散数据与负载</text>
+  <text x="70" y="324" font-size="12" fill="#45688c">② 读写并行：多分片并行，吞吐随分片/节点提升</text>
+  <text x="70" y="346" font-size="12" fill="#45688c">③ 高可用：主分片挂了副本顶上</text>
+  <text x="70" y="368" font-size="12" fill="#c0392b">约束：主分片数创建后不可改（路由依赖分片数），副本数可动态调</text>
+
+  <text x="480" y="420" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">新增节点不自动均衡，需手动 rebalance/reroute</text>
+</svg>

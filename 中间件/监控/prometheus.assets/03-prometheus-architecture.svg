@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="530" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Prometheus 整体架构</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">Server 主动 Pull 各 Target 的 /metrics，写入 TSDB，再由 PromQL 查询与告警</text>
+
+  <text x="328" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">① 每 15s Pull /metrics</text>
+
+  <!-- 左侧：被监控目标 -->
+  <rect x="40" y="150" width="225" height="56" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="152" y="184" text-anchor="middle" font-size="12.5" fill="#33475c">业务服务 expose /metrics</text>
+  <rect x="40" y="222" width="225" height="56" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="152" y="256" text-anchor="middle" font-size="12.5" fill="#33475c">node_exporter（主机）</text>
+  <rect x="40" y="294" width="225" height="56" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="152" y="328" text-anchor="middle" font-size="12.5" fill="#33475c">mysqld_exporter（MySQL）</text>
+
+  <!-- 拉取箭头 -->
+  <line x1="267" y1="178" x2="341" y2="210" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="267" y1="250" x2="341" y2="245" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="267" y1="322" x2="341" y2="285" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+
+  <!-- 中间：Prometheus Server -->
+  <rect x="345" y="140" width="270" height="200" rx="16" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="182" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Prometheus Server</text>
+  <rect x="367" y="204" width="226" height="34" rx="8" fill="#ffffff" fill-opacity="0.93"/>
+  <text x="480" y="226" text-anchor="middle" font-size="13" fill="#1a5ca8">抓取 Retrieval（Pull）</text>
+  <rect x="367" y="246" width="226" height="34" rx="8" fill="#ffffff" fill-opacity="0.93"/>
+  <text x="480" y="268" text-anchor="middle" font-size="13" fill="#1a5ca8">存储 TSDB（时序库）</text>
+  <rect x="367" y="288" width="226" height="34" rx="8" fill="#ffffff" fill-opacity="0.93"/>
+  <text x="480" y="310" text-anchor="middle" font-size="13" fill="#1a5ca8">查询 PromQL</text>
+
+  <!-- 右侧：Grafana -->
+  <rect x="690" y="140" width="230" height="88" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="805" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#14314f">Grafana</text>
+  <text x="805" y="206" text-anchor="middle" font-size="12.5" fill="#45688c">可视化看板（数据源）</text>
+  <line x1="619" y1="196" x2="686" y2="180" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="622" y="168" font-size="12" fill="#2b7fd4">① 查询</text>
+
+  <!-- 右侧：Alertmanager -->
+  <rect x="690" y="262" width="230" height="88" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="805" y="300" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Alertmanager</text>
+  <text x="805" y="328" text-anchor="middle" font-size="12.5" fill="#fdeedd">分组 / 抑制 / 静默 → 通知</text>
+  <line x1="619" y1="300" x2="686" y2="306" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="622" y="286" font-size="12" fill="#c76f23">② 告警</text>
+
+  <!-- 下方：Pushgateway -->
+  <rect x="345" y="398" width="270" height="72" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="428" text-anchor="middle" font-size="15" font-weight="700" fill="#14314f">Pushgateway</text>
+  <text x="480" y="454" text-anchor="middle" font-size="12" fill="#45688c">短生命周期任务先 Push，再被拉取</text>
+  <line x1="480" y1="395" x2="480" y2="345" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="496" y="375" font-size="12" fill="#2b7fd4">短任务</text>
+
+  <text x="480" y="508" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5a41">核心是「Pull + TSDB + PromQL」：Exporter / Pushgateway 补采集，Grafana 展示，Alertmanager 告警</text>
+</svg>

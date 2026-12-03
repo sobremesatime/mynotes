@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">redo / undo / binlog 三种日志对比</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">所属层级、记录内容、用途各不相同，共同支撑事务与复制</text>
+
+  <!-- redo log -->
+  <rect x="60" y="96" width="260" height="300" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="60" y="96" width="260" height="56" rx="16" fill="url(#green)"/>
+  <text x="190" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">redo log 重做日志</text>
+  <text x="190" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">InnoDB 引擎层 · 物理日志</text>
+  <text x="190" y="200" text-anchor="middle" font-size="12.5" fill="#33475c">记录：改了哪个数据页、改成什么</text>
+  <text x="190" y="228" text-anchor="middle" font-size="12.5" fill="#33475c">写方式：循环写（写满覆盖）</text>
+  <text x="190" y="260" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">作用：崩溃恢复（持久性）</text>
+  <text x="190" y="288" text-anchor="middle" font-size="12" fill="#45688c">WAL：先写日志再刷脏页</text>
+  <text x="190" y="312" text-anchor="middle" font-size="12" fill="#45688c">宕机后重放，恢复已提交数据</text>
+  <text x="190" y="340" text-anchor="middle" font-size="12" fill="#45688c">关键参数：</text>
+  <text x="190" y="362" text-anchor="middle" font-size="12" fill="#45688c">innodb_flush_log_at_trx_commit</text>
+
+  <!-- undo log -->
+  <rect x="350" y="96" width="260" height="300" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="350" y="96" width="260" height="56" rx="16" fill="url(#orange)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">undo log 回滚日志</text>
+  <text x="480" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">InnoDB 引擎层 · 逻辑日志</text>
+  <text x="480" y="200" text-anchor="middle" font-size="12.5" fill="#33475c">记录：修改前的旧值 / 反向操作</text>
+  <text x="480" y="228" text-anchor="middle" font-size="12.5" fill="#33475c">写方式：随事务生成</text>
+  <text x="480" y="260" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">作用：回滚 + MVCC</text>
+  <text x="480" y="288" text-anchor="middle" font-size="12" fill="#45688c">回滚：失败时把数据改回去</text>
+  <text x="480" y="312" text-anchor="middle" font-size="12" fill="#45688c">MVCC：提供旧版本，快照读不加锁</text>
+  <text x="480" y="340" text-anchor="middle" font-size="12" fill="#45688c">保证：原子性 + 隔离性</text>
+
+  <!-- binlog -->
+  <rect x="640" y="96" width="260" height="300" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="640" y="96" width="260" height="56" rx="16" fill="url(#blue)"/>
+  <text x="770" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">binlog 归档日志</text>
+  <text x="770" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">Server 层 · 逻辑日志</text>
+  <text x="770" y="200" text-anchor="middle" font-size="12.5" fill="#33475c">记录：SQL 语句 / 行变更</text>
+  <text x="770" y="228" text-anchor="middle" font-size="12.5" fill="#33475c">写方式：追加写（顺序追加）</text>
+  <text x="770" y="260" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">作用：主从复制 + 归档恢复</text>
+  <text x="770" y="288" text-anchor="middle" font-size="12" fill="#45688c">从库读取重放，实现数据同步</text>
+  <text x="770" y="312" text-anchor="middle" font-size="12" fill="#45688c">配合全量备份做 PITR 恢复</text>
+  <text x="770" y="340" text-anchor="middle" font-size="12" fill="#45688c">格式：STATEMENT / ROW / MIXED</text>
+
+  <text x="480" y="424" text-anchor="middle" font-size="13" fill="#33475c">其他日志：错误日志、慢查询日志、通用查询日志、relay log（从库中继）</text>
+  <rect x="140" y="440" width="680" height="46" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="469" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">redo 管崩溃恢复 · undo 管回滚与旧版本 · binlog 管复制与归档</text>
+</svg>

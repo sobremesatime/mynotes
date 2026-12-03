@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">生产者与消费者工作流程</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">生产者：发交换机 + confirm 保送达；消费者：取队列 + ACK 保处理</text>
+
+  <!-- 生产者流程 -->
+  <rect x="50" y="100" width="400" height="200" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="400" height="42" rx="14" fill="url(#green)"/>
+  <rect x="50" y="120" width="400" height="22" fill="url(#green)"/>
+  <text x="250" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">生产者 Producer</text>
+  <text x="80" y="168" font-size="12.5" fill="#33475c">① 建立 Connection + Channel</text>
+  <text x="80" y="196" font-size="12.5" fill="#33475c">② 声明 Exchange，basicPublish 发消息</text>
+  <text x="80" y="224" font-size="12.5" fill="#33475c">③ 带路由键 Routing Key（不指定队列）</text>
+  <text x="80" y="252" font-size="12.5" fill="#33475c">④ 开启 publisher confirm 等 ACK/NACK</text>
+  <text x="80" y="280" font-size="12.5" font-weight="700" fill="#2c7d4d">收不到 confirm 就重发 → 保送达</text>
+
+  <!-- 消费者流程 -->
+  <rect x="510" y="100" width="400" height="200" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="510" y="100" width="400" height="42" rx="14" fill="url(#blue)"/>
+  <rect x="510" y="120" width="400" height="22" fill="url(#blue)"/>
+  <text x="710" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">消费者 Consumer</text>
+  <text x="540" y="168" font-size="12.5" fill="#33475c">① 建立 Connection + Channel</text>
+  <text x="540" y="196" font-size="12.5" fill="#33475c">② 声明队列，basicConsume 订阅（Push）</text>
+  <text x="540" y="224" font-size="12.5" fill="#33475c">③ 或 basicGet 手动拉一条（Pull）</text>
+  <text x="540" y="252" font-size="12.5" fill="#33475c">④ 处理完 basicAck；失败 basicNack/Reject</text>
+  <text x="540" y="280" font-size="12.5" font-weight="700" fill="#1a5ca8">处理完才 ACK → 保处理完成</text>
+
+  <!-- 中间 Broker -->
+  <rect x="340" y="340" width="280" height="80" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="374" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Broker（交换机 + 队列）</text>
+  <text x="480" y="400" text-anchor="middle" font-size="11.5" fill="#fdecdd">confirm 只保证消息到 Broker，不保证被消费</text>
+
+  <line x1="250" y1="300" x2="360" y2="360" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="710" y1="300" x2="600" y2="360" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <text x="480" y="462" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">两端配合：confirm（到 Broker）+ ACK（已处理）才构成完整可靠链路</text>
+  <text x="480" y="488" text-anchor="middle" font-size="12" fill="#45688c">工作队列：一个队列多消费者 → round-robin 竞争消费，每条只被一人处理</text>
+</svg>

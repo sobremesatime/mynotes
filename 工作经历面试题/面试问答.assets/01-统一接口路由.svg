@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/></filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/></marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">售后统一接口 + 路由分发架构</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">主流程只依赖统一接口，新增保司仅需「实现接口 + 配路由」，不改主流程</text>
+
+  <rect x="300" y="100" width="360" height="66" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">售后主流程</text>
+  <text x="480" y="152" text-anchor="middle" font-size="12" fill="#d7e8fa">下单 / 查询 / 退保（只依赖 Interface）</text>
+
+  <line x1="480" y1="166" x2="480" y2="206" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="240" y="206" width="480" height="66" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="234" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">统一接口 + 路由分发层</text>
+  <text x="480" y="258" text-anchor="middle" font-size="12" fill="#dff3e7">按「保司编码 + 通道」查配置 → 分发到对应实现</text>
+
+  <line x1="320" y1="272" x2="260" y2="330" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="272" x2="480" y2="330" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="640" y1="272" x2="700" y2="330" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="90" y="330" width="240" height="92" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="210" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">保司 A 插件</text>
+  <text x="210" y="392" text-anchor="middle" font-size="12" fill="#45688c">实现 Interface</text>
+  <text x="210" y="412" text-anchor="middle" font-size="12" fill="#45688c">按保司规则处理</text>
+
+  <rect x="360" y="330" width="240" height="92" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">保司 B 插件</text>
+  <text x="480" y="392" text-anchor="middle" font-size="12" fill="#45688c">实现 Interface</text>
+  <text x="480" y="412" text-anchor="middle" font-size="12" fill="#45688c">按保司规则处理</text>
+
+  <rect x="630" y="330" width="240" height="92" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="750" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">保司 C 插件</text>
+  <text x="750" y="392" text-anchor="middle" font-size="12" fill="#45688c">实现 Interface</text>
+  <text x="750" y="412" text-anchor="middle" font-size="12" fill="#45688c">按保司规则处理</text>
+
+  <text x="480" y="456" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">新增保司 = 写一个 Interface 实现 + 后台加一条路由配置，无需改动主流程</text>
+</svg>

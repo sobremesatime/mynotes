@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e05b5b"/><stop offset="1" stop-color="#c0392b"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">联合索引 (a, b, c) 的最左前缀匹配</text>
+  <text x="480" y="68" text-anchor="middle" font-size="14" fill="#45688c">B+Tree 先按 a 排、再按 b、再按 c，查询必须从最左列连续命中</text>
+
+  <!-- 索引结构 -->
+  <rect x="60" y="88" width="840" height="156" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a5ca8">联合索引 (a, b, c) 的数据排列（按 a → b → c 逐级有序）</text>
+
+  <!-- a=1 组 -->
+  <text x="92" y="148" font-size="12" font-weight="700" fill="#1a5ca8">a=1</text>
+  <rect x="130" y="132" width="92" height="30" rx="8" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="176" y="152" text-anchor="middle" font-size="12" fill="#ffffff">(1,1,1)</text>
+  <rect x="228" y="132" width="92" height="30" rx="8" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="274" y="152" text-anchor="middle" font-size="12" fill="#ffffff">(1,1,2)</text>
+  <rect x="326" y="132" width="92" height="30" rx="8" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="372" y="152" text-anchor="middle" font-size="12" fill="#ffffff">(1,2,1)</text>
+
+  <!-- a=2 组 -->
+  <text x="92" y="188" font-size="12" font-weight="700" fill="#1a5ca8">a=2</text>
+  <rect x="130" y="172" width="92" height="30" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="176" y="192" text-anchor="middle" font-size="12" fill="#33475c">(2,1,1)</text>
+  <rect x="228" y="172" width="92" height="30" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="274" y="192" text-anchor="middle" font-size="12" fill="#33475c">(2,2,2)</text>
+
+  <!-- a=3 组 -->
+  <text x="92" y="228" font-size="12" font-weight="700" fill="#1a5ca8">a=3</text>
+  <rect x="130" y="212" width="92" height="30" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="176" y="232" text-anchor="middle" font-size="12" fill="#33475c">(3,1,1)</text>
+  <rect x="228" y="212" width="92" height="30" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="274" y="232" text-anchor="middle" font-size="12" fill="#33475c">(3,2,1)</text>
+  <rect x="326" y="212" width="92" height="30" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="372" y="232" text-anchor="middle" font-size="12" fill="#33475c">(3,2,2)</text>
+
+  <text x="640" y="152" text-anchor="middle" font-size="12.5" fill="#45688c">只有 a 相同时，b 才局部有序；</text>
+  <text x="640" y="176" text-anchor="middle" font-size="12.5" fill="#45688c">跳过 a 直接查 b / c，索引无有序性可用</text>
+  <text x="640" y="200" text-anchor="middle" font-size="12.5" fill="#45688c">范围条件会中断其后的列</text>
+
+  <!-- 能走索引 -->
+  <rect x="60" y="262" width="400" height="152" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="260" y="292" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c7d4d">✓ 能利用索引</text>
+  <text x="260" y="322" text-anchor="middle" font-size="13" fill="#33475c">a = 1</text>
+  <text x="260" y="350" text-anchor="middle" font-size="13" fill="#33475c">a = 1 AND b = 2</text>
+  <text x="260" y="378" text-anchor="middle" font-size="13" fill="#33475c">a = 1 AND b = 2 AND c = 3</text>
+
+  <!-- 不能 / 部分 -->
+  <rect x="500" y="262" width="400" height="152" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="700" y="292" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">✗ 不能 / 部分利用</text>
+  <text x="700" y="322" text-anchor="middle" font-size="13" fill="#33475c">b = 2（缺最左 a，全失效）</text>
+  <text x="700" y="350" text-anchor="middle" font-size="13" fill="#33475c">a = 1 AND c = 3（只用 a）</text>
+  <text x="700" y="378" text-anchor="middle" font-size="13" fill="#33475c">a = 1 AND b &gt; 2 AND c = 3（c 失效）</text>
+
+  <text x="480" y="446" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">等值列放前、范围列放后；= 和 IN 不算范围，不中断后续列</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">LIMIT 大 OFFSET 的扫描开销</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">LIMIT 100000000, 10 要扫出 1 亿零 10 行，再丢掉前 1 亿行</text>
+
+  <!-- 长条 -->
+  <rect x="70" y="120" width="820" height="60" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+
+  <!-- 丢弃区 -->
+  <rect x="70" y="120" width="700" height="60" rx="14" fill="url(#orange)" opacity="0.85"/>
+  <text x="420" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">扫了又丢：前 1 亿行（offset）</text>
+
+  <!-- 保留区 -->
+  <rect x="770" y="120" width="120" height="60" rx="14" fill="url(#green)"/>
+  <text x="830" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">10 行</text>
+
+  <!-- 箭头 -->
+  <line x1="70" y1="210" x2="890" y2="210" stroke="#c76f23" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="480" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">顺序扫描 1 亿 + 10 行</text>
+
+  <!-- 对比 -->
+  <rect x="70" y="250" width="390" height="80" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="265" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">LIMIT 10</text>
+  <text x="265" y="308" text-anchor="middle" font-size="12.5" fill="#dff3e7">只扫 10 行，几乎瞬时 ✓</text>
+
+  <rect x="500" y="250" width="390" height="80" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="695" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">LIMIT 100000000, 10</text>
+  <text x="695" y="308" text-anchor="middle" font-size="12.5" fill="#fbe6d2">扫 1 亿行 + 1 亿次回表 ✗</text>
+
+  <text x="480" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">有索引也救不了：无法跳过 1 亿行，只能顺着索引一行行扫，SELECT * 还要逐行回表</text>
+  <text x="480" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">解法：游标分页（WHERE id &gt; 游标）或延迟关联（覆盖索引先取 id，再回表）</text>
+</svg>

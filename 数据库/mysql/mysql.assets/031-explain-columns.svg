@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e05a5a"/><stop offset="1" stop-color="#c0392b"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">EXPLAIN 关键列速查</text>
+  <text x="480" y="68" text-anchor="middle" font-size="14" fill="#45688c">type 从好到差（绿→红），Extra 好信号（绿）/ 坏信号（红）</text>
+
+  <!-- 左：type -->
+  <rect x="40" y="92" width="430" height="44" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="255" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">type：访问类型（好 → 差）</text>
+
+  <rect x="60" y="150" width="390" height="34" rx="10" fill="url(#green)"/>
+  <text x="255" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">system / const（主键等值，最快）</text>
+  <rect x="60" y="192" width="390" height="34" rx="10" fill="url(#green)"/>
+  <text x="255" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">eq_ref（唯一索引连表）</text>
+  <rect x="60" y="234" width="390" height="34" rx="10" fill="url(#green)"/>
+  <text x="255" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">ref（非唯一索引等值）</text>
+  <rect x="60" y="276" width="390" height="34" rx="10" fill="url(#orange)"/>
+  <text x="255" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">range（索引范围扫描）</text>
+  <rect x="60" y="318" width="390" height="34" rx="10" fill="url(#orange)"/>
+  <text x="255" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">index（全索引扫描，略好于 ALL）</text>
+  <rect x="60" y="360" width="390" height="34" rx="10" fill="url(#red)"/>
+  <text x="255" y="382" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">ALL（全表扫描，最差）</text>
+
+  <!-- 右：Extra -->
+  <rect x="490" y="92" width="430" height="44" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="705" y="119" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">Extra：重点字段</text>
+
+  <text x="520" y="166" font-size="13" font-weight="700" fill="#2c7d4d">好信号</text>
+  <rect x="510" y="176" width="390" height="48" rx="12" fill="#e8f6ee" stroke="#3fa86a"/>
+  <text x="530" y="197" font-size="13" font-weight="700" fill="#2c7d4d">Using index</text>
+  <text x="530" y="216" font-size="12" fill="#45688c">覆盖索引，不回表（最优）</text>
+  <rect x="510" y="234" width="390" height="48" rx="12" fill="#e8f6ee" stroke="#3fa86a"/>
+  <text x="530" y="255" font-size="13" font-weight="700" fill="#2c7d4d">Using index condition</text>
+  <text x="530" y="274" font-size="12" fill="#45688c">ICP 索引条件下推，减少回表</text>
+
+  <text x="520" y="310" font-size="13" font-weight="700" fill="#c0392b">坏信号</text>
+  <rect x="510" y="320" width="390" height="48" rx="12" fill="#fdeaea" stroke="#e05a5a"/>
+  <text x="530" y="341" font-size="13" font-weight="700" fill="#c0392b">Using filesort</text>
+  <text x="530" y="360" font-size="12" fill="#45688c">额外排序，没走索引排序（需优化）</text>
+  <rect x="510" y="378" width="390" height="48" rx="12" fill="#fdeaea" stroke="#e05a5a"/>
+  <text x="530" y="399" font-size="13" font-weight="700" fill="#c0392b">Using temporary</text>
+  <text x="530" y="418" font-size="12" fill="#45688c">使用临时表（排序/分组，需优化）</text>
+
+  <text x="480" y="448" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">优化目标：type ≥ range，key 不为空，rows 小，Extra 尽量 Using index</text>
+</svg>

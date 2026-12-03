@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">视图：只存定义、不存数据的虚拟表</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">应用查询视图，视图再实时执行底层 SQL 查基表</text>
+
+  <rect x="80" y="100" width="200" height="78" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="180" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">应用 / 客户端</text>
+  <text x="180" y="158" text-anchor="middle" font-size="12" fill="#d7e8fa">SELECT * FROM v_emp_it</text>
+
+  <line x1="280" y1="139" x2="392" y2="139" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="392" y="100" width="240" height="78" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="512" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">视图 v_emp_it（虚拟表）</text>
+  <text x="512" y="152" text-anchor="middle" font-size="12" fill="#45688c">只存 SELECT 定义，无数据</text>
+
+  <line x1="512" y1="178" x2="512" y2="290" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <text x="536" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">动态执行底层 SQL</text>
+
+  <rect x="252" y="290" width="440" height="100" rx="16" fill="url(#green)" filter="url(#sh)"/>
+  <text x="472" y="324" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">基表 employees（真实存储数据）</text>
+  <text x="472" y="350" text-anchor="middle" font-size="12.5" fill="#dff3e7">id / name / salary / dept ... 真实行数据</text>
+  <text x="472" y="372" text-anchor="middle" font-size="12.5" fill="#dff3e7">每次查视图都实时计算，看到的是最新数据</text>
+
+  <rect x="652" y="100" width="238" height="180" rx="14" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="771" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">视图定义</text>
+  <text x="771" y="160" text-anchor="middle" font-size="12" fill="#e6ebf1">CREATE VIEW v_emp_it AS</text>
+  <text x="771" y="182" text-anchor="middle" font-size="12" fill="#e6ebf1">SELECT id, name, salary</text>
+  <text x="771" y="204" text-anchor="middle" font-size="12" fill="#e6ebf1">FROM employees</text>
+  <text x="771" y="226" text-anchor="middle" font-size="12" fill="#e6ebf1">WHERE dept = 'IT'</text>
+  <text x="771" y="256" text-anchor="middle" font-size="12" fill="#d7e8fa">（只暴露部分列）</text>
+
+  <text x="480" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">视图本身不存数据、不提升性能，价值在简化 SQL、安全隔离与逻辑独立</text>
+</svg>

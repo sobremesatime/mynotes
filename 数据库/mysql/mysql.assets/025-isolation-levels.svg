@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">事务隔离级别与并发问题对照</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">✓ = 可能出现该问题（红），✗ = 不会出现（绿）；InnoDB 的 RR 额外解决了幻读</text>
+
+  <!-- 表头 -->
+  <text x="432" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#14314f">脏读</text>
+  <text x="637" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#14314f">不可重复读</text>
+  <text x="835" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#14314f">幻读</text>
+
+  <!-- Row1 RU -->
+  <rect x="40" y="136" width="280" height="58" rx="12" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="180" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">READ UNCOMMITTED</text>
+  <rect x="340" y="136" width="185" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="432" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b">✓</text>
+  <rect x="545" y="136" width="185" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="637" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b">✓</text>
+  <rect x="750" y="136" width="170" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="835" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b">✓</text>
+
+  <!-- Row2 RC -->
+  <rect x="40" y="206" width="280" height="58" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="180" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">READ COMMITTED</text>
+  <rect x="340" y="206" width="185" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="432" y="242" text-anchor="middle" font-size="22" font-weight="700" fill="#2c7d4d">✗</text>
+  <rect x="545" y="206" width="185" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="637" y="242" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b">✓</text>
+  <rect x="750" y="206" width="170" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="835" y="242" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b">✓</text>
+
+  <!-- Row3 RR -->
+  <rect x="40" y="276" width="280" height="58" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="180" y="310" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">REPEATABLE READ（默认）</text>
+  <rect x="340" y="276" width="185" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="432" y="312" text-anchor="middle" font-size="22" font-weight="700" fill="#2c7d4d">✗</text>
+  <rect x="545" y="276" width="185" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="637" y="312" text-anchor="middle" font-size="22" font-weight="700" fill="#2c7d4d">✗</text>
+  <rect x="750" y="276" width="170" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="835" y="308" text-anchor="middle" font-size="22" font-weight="700" fill="#2c7d4d">✗</text>
+  <text x="835" y="328" text-anchor="middle" font-size="11" fill="#2c7d4d">InnoDB 额外解决</text>
+
+  <!-- Row4 SERIALIZABLE -->
+  <rect x="40" y="346" width="280" height="58" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="180" y="380" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">SERIALIZABLE</text>
+  <rect x="340" y="346" width="185" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="432" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#2c7d4d">✗</text>
+  <rect x="545" y="346" width="185" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="637" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#2c7d4d">✗</text>
+  <rect x="750" y="346" width="170" height="58" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="835" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#2c7d4d">✗</text>
+
+  <text x="480" y="438" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">隔离级别从低到高：隔离性越强、并发性能越差，需按业务取舍</text>
+</svg>

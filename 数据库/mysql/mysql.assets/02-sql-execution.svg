@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">一条 SQL 语句在 MySQL 中的执行过程</text>
+  <text x="480" y="66" text-anchor="middle" font-size="14" fill="#45688c">Server 层负责连接/解析/优化/执行，存储引擎层负责真正读写数据</text>
+
+  <!-- 1 连接器 -->
+  <rect x="280" y="88" width="400" height="54" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">① 连接器</text>
+  <text x="480" y="132" text-anchor="middle" font-size="12.5" fill="#d7e8fa">建立连接、校验账号密码与权限（权限缓存于连接）</text>
+
+  <line x1="480" y1="142" x2="480" y2="162" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 2 查询缓存（虚线灰） -->
+  <rect x="280" y="164" width="400" height="44" rx="12" fill="#ffffff" stroke="#9fb2c8" stroke-dasharray="6 4"/>
+  <text x="480" y="191" text-anchor="middle" font-size="12.5" fill="#5a6a82">② 查询缓存 —— MySQL 8.0 已移除（命中直接返回）</text>
+
+  <line x1="480" y1="208" x2="480" y2="228" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 3 分析器 -->
+  <rect x="280" y="230" width="400" height="54" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">③ 分析器</text>
+  <text x="480" y="274" text-anchor="middle" font-size="12.5" fill="#d7e8fa">词法分析 + 语法分析，生成语法树</text>
+
+  <line x1="480" y1="284" x2="480" y2="304" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 4 优化器 -->
+  <rect x="280" y="306" width="400" height="54" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">④ 优化器</text>
+  <text x="480" y="350" text-anchor="middle" font-size="12.5" fill="#fbe8d8">生成执行计划：选索引、决定多表 join 顺序</text>
+
+  <line x1="480" y1="360" x2="480" y2="380" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 5 执行器 -->
+  <rect x="280" y="382" width="400" height="54" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="406" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">⑤ 执行器</text>
+  <text x="480" y="426" text-anchor="middle" font-size="12.5" fill="#fbe8d8">校验表权限，调用引擎接口逐行取数、判断条件</text>
+
+  <line x1="480" y1="436" x2="480" y2="456" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+
+  <!-- 6 存储引擎 -->
+  <rect x="280" y="458" width="400" height="54" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">⑥ 存储引擎（InnoDB）</text>
+  <text x="480" y="502" text-anchor="middle" font-size="12.5" fill="#dff3e7">实际读写磁盘，经 Buffer Pool / 索引 / redo·undo 完成</text>
+
+  <text x="480" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">连接 → 解析 → 优化 → 执行 → 存储引擎；写语句还会多走 redo log 与 binlog 两阶段提交</text>
+</svg>

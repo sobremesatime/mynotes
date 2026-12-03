@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">DATETIME vs TIMESTAMP 的时区处理</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">同一时刻，切换会话时区后，TIMESTAMP 会变，DATETIME 不变</text>
+
+  <!-- DATETIME -->
+  <rect x="70" y="100" width="390" height="130" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="265" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">DATETIME（存字面值）</text>
+  <text x="265" y="158" text-anchor="middle" font-size="12.5" fill="#d7e8fa">写 10:00 → 存 10:00</text>
+  <text x="265" y="180" text-anchor="middle" font-size="12.5" fill="#d7e8fa">换时区读 → 还是 10:00（不变）</text>
+  <text x="265" y="206" text-anchor="middle" font-size="12" fill="#a9cdf0">范围 1000 ~ 9999，无 2038 问题</text>
+
+  <!-- TIMESTAMP -->
+  <rect x="500" y="100" width="390" height="130" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="695" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">TIMESTAMP（存 UTC 秒数）</text>
+  <text x="695" y="158" text-anchor="middle" font-size="12.5" fill="#fbe6d2">写 10:00 → 转成 UTC 存</text>
+  <text x="695" y="180" text-anchor="middle" font-size="12.5" fill="#fbe6d2">换时区读 → 转回本地（变了）</text>
+  <text x="695" y="206" text-anchor="middle" font-size="12" fill="#f7d3b2">范围 1970 ~ 2038，有 2038 问题</text>
+
+  <!-- 流程示意 -->
+  <rect x="70" y="260" width="820" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="288" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">TIMESTAMP 的写入 / 读取链路</text>
+
+  <rect x="100" y="306" width="180" height="46" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="190" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">写入本地时间</text>
+
+  <line x1="280" y1="329" x2="330" y2="329" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="330" y="306" width="180" height="46" rx="10" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="420" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">存为 UTC 秒数</text>
+
+  <line x1="510" y1="329" x2="560" y2="329" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="560" y="306" width="180" height="46" rx="10" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="650" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">读取转回本地</text>
+
+  <text x="480" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">跨时区业务用 TIMESTAMP；要精确字面时间或超出 2038 用 DATETIME</text>
+</svg>

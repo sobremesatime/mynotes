@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+    <marker id="ard" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5a6a82"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">AUTO_INCREMENT 达到最大值时的行为</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">计数到达类型上限后不再 +1，反复用最大值插入 → 撞唯一键报错</text>
+
+  <rect x="380" y="92" width="200" height="54" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">执行 INSERT</text>
+  <text x="480" y="135" text-anchor="middle" font-size="12" fill="#d7e8fa">不自增时用计数插入</text>
+
+  <line x1="480" y1="146" x2="480" y2="182" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="300" y="182" width="360" height="64" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">自增计数是否已达类型上限？</text>
+  <text x="480" y="230" text-anchor="middle" font-size="12" fill="#fbe9d5">（如 INT UNSIGNED = 4294967295）</text>
+
+  <line x1="480" y1="246" x2="480" y2="290" stroke="#5a6a82" stroke-width="2.5" marker-end="url(#ard)"/>
+  <text x="506" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6a82">是</text>
+
+  <rect x="290" y="290" width="380" height="66" rx="12" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="480" y="316" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">计数停在最大值，插入重复主键</text>
+  <text x="480" y="340" text-anchor="middle" font-size="12.5" fill="#e6ebf1">报错 1062 Duplicate entry ... for key 'PRIMARY'</text>
+
+  <line x1="660" y1="214" x2="690" y2="214" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <text x="678" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#2c7d4d">否</text>
+
+  <rect x="696" y="182" width="204" height="64" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="798" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">正常自增插入</text>
+  <text x="798" y="230" text-anchor="middle" font-size="12" fill="#dff3e7">计数 +1 后写入</text>
+
+  <text x="480" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">不会回绕、不报溢出，只会卡在最大值反复撞主键 → 提前改 BIGINT 或换分布式 ID</text>
+</svg>

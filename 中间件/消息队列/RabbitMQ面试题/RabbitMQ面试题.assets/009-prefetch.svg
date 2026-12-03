@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">prefetch：让消息按能力公平分配</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">限制每个消费者未 ACK 消息数，避免慢消费者被压垮</text>
+
+  <!-- 无 prefetch -->
+  <rect x="50" y="100" width="410" height="230" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="410" height="42" rx="14" fill="url(#orange)"/>
+  <rect x="50" y="120" width="410" height="22" fill="url(#orange)"/>
+  <text x="255" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">无 prefetch：轮询（round-robin）</text>
+  <rect x="80" y="165" width="170" height="60" rx="10" fill="#dff3e7" stroke="#2c7d4d"/>
+  <text x="165" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">快消费者</text>
+  <text x="165" y="212" text-anchor="middle" font-size="11.5" fill="#2c7d4d">处理快，常常空闲</text>
+  <rect x="270" y="165" width="170" height="60" rx="10" fill="#fdecdd" stroke="#c76f23"/>
+  <text x="355" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">慢消费者</text>
+  <text x="355" y="212" text-anchor="middle" font-size="11.5" fill="#c76f23">积压越来越多</text>
+  <text x="255" y="265" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b">平均分，但不公平 → 慢者拖垮整体</text>
+  <text x="255" y="295" text-anchor="middle" font-size="12" fill="#45688c">消息被慢消费者霸占，快的饿死</text>
+
+  <!-- 有 prefetch -->
+  <rect x="500" y="100" width="410" height="230" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="500" y="100" width="410" height="42" rx="14" fill="url(#green)"/>
+  <rect x="500" y="120" width="410" height="22" fill="url(#green)"/>
+  <text x="705" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">有 prefetch：能者多劳</text>
+  <rect x="530" y="165" width="170" height="60" rx="10" fill="#dff3e7" stroke="#2c7d4d"/>
+  <text x="615" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">快消费者</text>
+  <text x="615" y="212" text-anchor="middle" font-size="11.5" fill="#2c7d4d">额度没满，继续收消息</text>
+  <rect x="720" y="165" width="170" height="60" rx="10" fill="#fdecdd" stroke="#c76f23"/>
+  <text x="805" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">慢消费者</text>
+  <text x="805" y="212" text-anchor="middle" font-size="11.5" fill="#c76f23">占满额度 → 暂停推</text>
+  <text x="705" y="265" text-anchor="middle" font-size="12" font-weight="700" fill="#2c7d4d">未 ACK 达到 prefetch 上限就不再推新消息</text>
+  <text x="705" y="295" text-anchor="middle" font-size="12" fill="#45688c">消息自然流向处理得动的消费者</text>
+
+  <!-- 结论 -->
+  <rect x="50" y="360" width="860" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="390" font-size="13" font-weight="700" fill="#1a5ca8">关键点：</text>
+  <text x="90" y="416" font-size="12.5" fill="#33475c">• basicQos(prefetchCount)，一般设几十到几百，压测微调</text>
+  <text x="90" y="440" font-size="12.5" fill="#33475c">• prefetch 只在手动 ACK（autoAck=false）下生效</text>
+  <text x="90" y="464" font-size="12.5" fill="#33475c">• 太小（如1）吞吐低；太大（如1万）又退回轮询不均</text>
+
+  <text x="480" y="502" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">prefetch 是"公平"与"吞吐"的平衡器</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">金额到底用什么类型：DECIMAL vs FLOAT/DOUBLE</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">DECIMAL 精确十进制 vs FLOAT/DOUBLE 二进制近似</text>
+
+  <rect x="70" y="96" width="400" height="230" rx="16" fill="url(#green)" filter="url(#sh)"/>
+  <text x="270" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">DECIMAL(M,D) 定点数 ✓</text>
+  <text x="270" y="158" text-anchor="middle" font-size="12.5" fill="#dff3e7">推荐用于金额</text>
+  <text x="270" y="192" text-anchor="middle" font-size="13" fill="#ffffff">内部按十进制数字分组建存储</text>
+  <text x="270" y="218" text-anchor="middle" font-size="13" fill="#ffffff">能精确表示 0.1、0.2</text>
+  <text x="270" y="244" text-anchor="middle" font-size="13" fill="#ffffff">0.1 + 0.2 = 0.3（精确）</text>
+  <text x="270" y="270" text-anchor="middle" font-size="13" fill="#ffffff">加减乘除按十进制规则，无误差</text>
+  <text x="270" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">例：DECIMAL(18,2)</text>
+
+  <rect x="490" y="96" width="400" height="230" rx="16" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="690" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">FLOAT / DOUBLE 浮点 ✗</text>
+  <text x="690" y="158" text-anchor="middle" font-size="12.5" fill="#e6ebf1">禁止用于金额</text>
+  <text x="690" y="192" text-anchor="middle" font-size="13" fill="#ffffff">内部按二进制浮点近似表示</text>
+  <text x="690" y="218" text-anchor="middle" font-size="13" fill="#ffffff">0.1、0.2 无法精确表示</text>
+  <text x="690" y="244" text-anchor="middle" font-size="13" fill="#ffffff">0.1+0.2 = 0.30000000000000004</text>
+  <text x="690" y="270" text-anchor="middle" font-size="13" fill="#ffffff">累加有误差，对账不平</text>
+  <text x="690" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">例：DOUBLE（避免）</text>
+
+  <rect x="70" y="342" width="820" height="62" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="368" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5a41">推荐：DECIMAL(M,2) 存金额，或 BIGINT 存「分」（整数运算绝对精确）</text>
+  <text x="480" y="392" text-anchor="middle" font-size="12" fill="#45688c">绝不用 FLOAT/DOUBLE，也不用 VARCHAR（字典序比较/求和易错）</text>
+</svg>

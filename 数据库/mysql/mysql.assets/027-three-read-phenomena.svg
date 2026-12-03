@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">脏读、不可重复读、幻读对比</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">三者都是并发事务导致的一致性问题，区别在于「读未提交 / 同一行被改 / 范围多出行」</text>
+
+  <!-- 脏读 -->
+  <rect x="40" y="95" width="280" height="50" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="180" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">脏读</text>
+  <text x="180" y="134" text-anchor="middle" font-size="11" fill="#fdeede">读了未提交的数据</text>
+  <rect x="40" y="155" width="280" height="175" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="180" y="186" text-anchor="middle" font-size="12.5" fill="#33475c">① A 读 balance = 100</text>
+  <text x="180" y="220" text-anchor="middle" font-size="12.5" fill="#33475c">② B 改成 200（未提交）</text>
+  <text x="180" y="254" text-anchor="middle" font-size="12.5" fill="#33475c">③ A 再读 = 200</text>
+  <text x="180" y="292" text-anchor="middle" font-size="11.5" fill="#45688c">B 随后回滚，200 并不存在</text>
+  <rect x="40" y="340" width="280" height="44" rx="12" fill="url(#orange)"/>
+  <text x="180" y="367" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">A 读到了「脏数据」</text>
+
+  <!-- 不可重复读 -->
+  <rect x="340" y="95" width="280" height="50" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">不可重复读</text>
+  <text x="480" y="134" text-anchor="middle" font-size="11" fill="#d7e8fa">同一行被 UPDATE/DELETE</text>
+  <rect x="340" y="155" width="280" height="175" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="186" text-anchor="middle" font-size="12.5" fill="#33475c">① A 读 balance = 100</text>
+  <text x="480" y="220" text-anchor="middle" font-size="12.5" fill="#33475c">② B 改成 200 并提交</text>
+  <text x="480" y="254" text-anchor="middle" font-size="12.5" fill="#33475c">③ A 再读 = 200</text>
+  <text x="480" y="292" text-anchor="middle" font-size="11.5" fill="#45688c">两次读之间数据被改并提交</text>
+  <rect x="340" y="340" width="280" height="44" rx="12" fill="url(#blue)"/>
+  <text x="480" y="367" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">同一行两次结果不同</text>
+
+  <!-- 幻读 -->
+  <rect x="640" y="95" width="280" height="50" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="780" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">幻读</text>
+  <text x="780" y="134" text-anchor="middle" font-size="11" fill="#dff3e7">范围多出/少了行（INSERT）</text>
+  <rect x="640" y="155" width="280" height="175" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="780" y="186" text-anchor="middle" font-size="12.5" fill="#33475c">① A 查 age&gt;20 得 5 行</text>
+  <text x="780" y="220" text-anchor="middle" font-size="12.5" fill="#33475c">② B 插入 age=30 并提交</text>
+  <text x="780" y="254" text-anchor="middle" font-size="12.5" fill="#33475c">③ A 再查得 6 行</text>
+  <text x="780" y="292" text-anchor="middle" font-size="11.5" fill="#45688c">两次范围查询之间插入了新行</text>
+  <rect x="640" y="340" width="280" height="44" rx="12" fill="url(#green)"/>
+  <text x="780" y="367" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">范围多出 1 行（幻读）</text>
+
+  <text x="480" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">脏读=读未提交；不可重复读=同一行被改；幻读=范围多出/少了行</text>
+</svg>

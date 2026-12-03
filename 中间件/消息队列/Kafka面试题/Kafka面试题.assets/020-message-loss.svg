@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Kafka 三段丢消息与防丢措施</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">生产者 → Broker → 消费者，每段都有丢点和对应的防丢配置</text>
+
+  <!-- 三段 -->
+  <rect x="40" y="100" width="180" height="70" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="130" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Producer</text>
+  <text x="130" y="152" text-anchor="middle" font-size="10.5" fill="#dff3e7">发送端</text>
+
+  <rect x="390" y="100" width="180" height="70" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Broker</text>
+  <text x="480" y="152" text-anchor="middle" font-size="10.5" fill="#d7e8fa">存储端</text>
+
+  <rect x="740" y="100" width="180" height="70" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="830" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Consumer</text>
+  <text x="830" y="152" text-anchor="middle" font-size="10.5" fill="#fdecdd">消费端</text>
+
+  <line x1="220" y1="135" x2="388" y2="135" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="570" y1="135" x2="738" y2="135" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 三段防丢 -->
+  <rect x="40" y="200" width="280" height="150" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="180" y="226" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">发送端丢点</text>
+  <text x="62" y="252" font-size="11.5" fill="#33475c">acks=0/1、重试耗尽</text>
+  <text x="62" y="274" font-size="11.5" fill="#2c7d4d">防：acks=all</text>
+  <text x="62" y="296" font-size="11.5" fill="#2c7d4d">+ min.insync.replicas</text>
+  <text x="62" y="318" font-size="11.5" fill="#2c7d4d">+ retries 重试</text>
+  <text x="62" y="338" font-size="10.5" fill="#7d8ba0">+ 幂等防重复</text>
+
+  <rect x="340" y="200" width="280" height="150" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="226" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">存储端丢点</text>
+  <text x="362" y="252" font-size="11.5" fill="#33475c">断电未落盘、单副本</text>
+  <text x="362" y="274" font-size="11.5" fill="#33475c">ISR 缩小到只剩 Leader</text>
+  <text x="362" y="296" font-size="11.5" fill="#2c7d4d">防：多副本（≥3）</text>
+  <text x="362" y="318" font-size="11.5" fill="#2c7d4d">+ 跨机架分布</text>
+  <text x="362" y="338" font-size="11.5" fill="#2c7d4d">+ 监控 ISR</text>
+
+  <rect x="640" y="200" width="280" height="150" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="780" y="226" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">消费端丢点</text>
+  <text x="662" y="252" font-size="11.5" fill="#33475c">先提交后处理</text>
+  <text x="662" y="274" font-size="11.5" fill="#33475c">多线程乱序提交</text>
+  <text x="662" y="296" font-size="11.5" fill="#2c7d4d">防：先处理后提交</text>
+  <text x="662" y="318" font-size="11.5" fill="#2c7d4d">+ 手动提交 offset</text>
+  <text x="662" y="338" font-size="11.5" fill="#2c7d4d">+ 业务幂等</text>
+
+  <text x="480" y="392" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">全链路不丢：发送端 acks=all · 存储端多副本 · 消费端先处理后提交</text>
+  <text x="480" y="420" text-anchor="middle" font-size="12.5" fill="#c0392b">做到「不丢」后会引入「重复」→ 需业务幂等 / 事务兜底（at-least-once）</text>
+
+  <text x="480" y="452" text-anchor="middle" font-size="12" fill="#7d8ba0">不丢 ≠ 不重复；「恰好一次」需要额外机制（见 024）</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">消息顺序性：三种情况对比</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">单队列单消费者才有序；多消费者乱序；按 key 分区实现「同 key 有序」</text>
+
+  <!-- 单队列单消费者 -->
+  <rect x="50" y="100" width="280" height="200" rx="14" fill="#ffffff" stroke="#2c7d4d" filter="url(#sh)"/>
+  <rect x="50" y="100" width="280" height="42" rx="14" fill="url(#green)"/>
+  <rect x="50" y="120" width="280" height="22" fill="url(#green)"/>
+  <text x="190" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">单队列 + 单消费者</text>
+  <text x="70" y="172" font-size="12" fill="#33475c">消息 FIFO 顺序投递</text>
+  <text x="70" y="196" font-size="12" fill="#33475c">一个消费者顺序处理</text>
+  <text x="70" y="222" font-size="12" font-weight="700" fill="#2c7d4d">✓ 严格有序</text>
+  <text x="70" y="250" font-size="12" fill="#c0392b">✗ 吞吐低、单点瓶颈</text>
+
+  <!-- 多消费者 -->
+  <rect x="350" y="100" width="280" height="200" rx="14" fill="#ffffff" stroke="#c0392b" filter="url(#sh)"/>
+  <rect x="350" y="100" width="280" height="42" rx="14" fill="url(#orange)"/>
+  <rect x="350" y="120" width="280" height="22" fill="url(#orange)"/>
+  <text x="490" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">单队列 + 多消费者</text>
+  <text x="370" y="172" font-size="12" fill="#33475c">round-robin 分发给多人</text>
+  <text x="370" y="196" font-size="12" fill="#33475c">处理速度不同 → 完成乱序</text>
+  <text x="370" y="222" font-size="12" font-weight="700" fill="#c0392b">✗ 必然乱序</text>
+  <text x="370" y="250" font-size="12" fill="#45688c">重投更打乱顺序</text>
+
+  <!-- 按key分区 -->
+  <rect x="650" y="100" width="280" height="200" rx="14" fill="#ffffff" stroke="#1a5ca8" filter="url(#sh)"/>
+  <rect x="650" y="100" width="280" height="42" rx="14" fill="url(#blue)"/>
+  <rect x="650" y="120" width="280" height="22" fill="url(#blue)"/>
+  <text x="790" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">按 key 分区（推荐）</text>
+  <text x="670" y="172" font-size="12" fill="#33475c">同 key 进同一队列</text>
+  <text x="670" y="196" font-size="12" fill="#33475c">每队列一个消费者</text>
+  <text x="670" y="222" font-size="12" font-weight="700" fill="#1a5ca8">✓ 同 key 有序</text>
+  <text x="670" y="250" font-size="12" fill="#45688c">不同 key 并行、吞吐高</text>
+
+  <!-- 结论 -->
+  <rect x="50" y="330" width="880" height="170" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="362" font-size="13" font-weight="700" fill="#1a5ca8">关键结论：</text>
+  <text x="90" y="390" font-size="12.5" fill="#33475c">• RabbitMQ 只在「单队列 + 单消费者」下保证 FIFO 有序</text>
+  <text x="90" y="414" font-size="12.5" fill="#33475c">• 全局顺序代价太大，几乎总是选「局部顺序」（同 key 有序）</text>
+  <text x="90" y="438" font-size="12.5" fill="#33475c">• 实现：业务键（订单号/用户 ID）一致性哈希 → 路由到固定队列</text>
+  <text x="90" y="462" font-size="12.5" fill="#33475c">• 乱序/重投的兜底：业务幂等 + 状态机</text>
+
+  <text x="480" y="522" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">顺序与吞吐/可靠性是矛盾的，只对真正需要的业务做顺序保证</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">常用插件一览（按用途分类）</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">用 rabbitmq-plugins enable 启用，按需开启</text>
+
+  <rect x="50" y="100" width="420" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="420" height="40" rx="14" fill="url(#blue)"/>
+  <rect x="50" y="118" width="420" height="22" fill="url(#blue)"/>
+  <text x="260" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">管理与监控</text>
+  <text x="70" y="168" font-size="12" fill="#33475c">rabbitmq_management（Web 界面 + API）</text>
+  <text x="70" y="192" font-size="12" fill="#33475c">rabbitmq_prometheus（监控指标）</text>
+
+  <rect x="490" y="100" width="420" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="490" y="100" width="420" height="40" rx="14" fill="url(#green)"/>
+  <rect x="490" y="118" width="420" height="22" fill="url(#green)"/>
+  <text x="700" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">协议扩展</text>
+  <text x="510" y="168" font-size="12" fill="#33475c">rabbitmq_mqtt（物联网）</text>
+  <text x="510" y="192" font-size="12" fill="#33475c">rabbitmq_stomp / web_stomp（Web）</text>
+
+  <rect x="50" y="240" width="420" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="240" width="420" height="40" rx="14" fill="url(#orange)"/>
+  <rect x="50" y="258" width="420" height="22" fill="url(#orange)"/>
+  <text x="260" y="267" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">消息能力扩展</text>
+  <text x="70" y="308" font-size="12" fill="#33475c">rabbitmq_delayed_message_exchange（延迟）</text>
+  <text x="70" y="332" font-size="12" fill="#33475c">rabbitmq_consistent_hash_exchange（分片）</text>
+
+  <rect x="490" y="240" width="420" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="490" y="240" width="420" height="40" rx="14" fill="url(#gray)"/>
+  <rect x="490" y="258" width="420" height="22" fill="url(#gray)"/>
+  <text x="700" y="267" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">跨集群 / 迁移</text>
+  <text x="510" y="308" font-size="12" fill="#33475c">rabbitmq_federation（联邦互联）</text>
+  <text x="510" y="332" font-size="12" fill="#33475c">rabbitmq_shovel（单向搬运）</text>
+
+  <rect x="50" y="380" width="860" height="80" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">最常用：management（管理界面）+ delayed_message_exchange（延迟队列）</text>
+  <text x="480" y="436" text-anchor="middle" font-size="12" fill="#d7e8fa">按需启用，勿全开；management 注意改默认账号密码和限制访问</text>
+
+  <text x="480" y="482" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">插件基于 Erlang/OTP，可自定义扩展交换机、认证后端等</text>
+</svg>

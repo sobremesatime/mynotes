@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">联合索引 (a, b, c) 的最左前缀匹配</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">B+ 树先按 a、再按 b、再按 c 排序，只有从最左列连续命中才能走索引</text>
+
+  <!-- 命中 -->
+  <text x="330" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#2c7d4d">✓ 能命中</text>
+  <rect x="60" y="118" width="540" height="96" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="330" y="146" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">WHERE a = ?                命中 (a)</text>
+  <text x="330" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">WHERE a = ? AND b = ?      命中 (a, b)</text>
+  <text x="330" y="194" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">WHERE a = ? AND b = ? AND c = ?  命中 (a, b, c)</text>
+
+  <!-- 不命中 -->
+  <text x="690" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#c76f23">✗ 不能命中（跳过最左列）</text>
+  <rect x="360" y="118" width="540" height="96" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="630" y="146" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">WHERE b = ?               跳过 a，失效</text>
+  <text x="630" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">WHERE c = ?               跳过 a、b，失效</text>
+  <text x="630" y="194" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">WHERE b = ? AND c = ?     跳过 a，失效</text>
+
+  <!-- 部分命中 -->
+  <rect x="60" y="236" width="840" height="96" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="264" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c76f23">⚠ 部分命中：中间断掉，只用到断点之前</text>
+  <text x="480" y="290" text-anchor="middle" font-size="13.5" fill="#33475c">WHERE a = ? AND c = ?   → 只能用 a，b 缺失导致 c 用不上（回表后过滤 c）</text>
+  <text x="480" y="314" text-anchor="middle" font-size="13.5" fill="#33475c">WHERE a = ? AND b > ?   → 只能用 a、b 做范围，b 之后无法再用</text>
+
+  <!-- 底层说明 -->
+  <rect x="140" y="356" width="680" height="104" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">本质：联合索引是一棵"按多列排序"的 B+ 树</text>
+  <text x="480" y="410" text-anchor="middle" font-size="13" fill="#d7e8fa">只有第一列相同，第二列才有序；第一列缺失，后面的列就乱了</text>
+  <text x="480" y="434" text-anchor="middle" font-size="13" fill="#d7e8fa">所以「跳过最左列」时，索引整体有序性被破坏，无法用于定位</text>
+</svg>

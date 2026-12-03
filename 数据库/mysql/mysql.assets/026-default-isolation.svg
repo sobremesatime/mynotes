@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+  </defs>
+  <rect width="960" height="430" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">RR 如何解决三种并发问题</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">普通读靠快照（MVCC + ReadView），写靠锁（Next-Key Lock），两者配合解决脏读/不可重复读/幻读</text>
+
+  <!-- 三个问题 -->
+  <rect x="60" y="98" width="240" height="54" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="180" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">脏读</text>
+  <rect x="360" y="98" width="240" height="54" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">不可重复读</text>
+  <rect x="660" y="98" width="240" height="54" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="780" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">幻读</text>
+
+  <line x1="180" y1="152" x2="300" y2="216" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <line x1="480" y1="152" x2="360" y2="216" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <line x1="780" y1="152" x2="780" y2="216" stroke="#c76f23" stroke-width="2.5" marker-end="url(#aro)"/>
+
+  <!-- 快照读 -->
+  <rect x="60" y="218" width="540" height="112" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="330" y="246" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">快照读（普通 SELECT）— MVCC + ReadView</text>
+  <text x="330" y="274" text-anchor="middle" font-size="12.5" fill="#d7e8fa">事务内复用同一个 ReadView，只读已提交版本</text>
+  <text x="330" y="298" text-anchor="middle" font-size="12.5" fill="#d7e8fa">→ 解决脏读、不可重复读，以及普通读的幻读</text>
+
+  <!-- 当前读 -->
+  <rect x="660" y="218" width="240" height="112" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="780" y="246" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">当前读 / 写（加锁）</text>
+  <text x="780" y="272" text-anchor="middle" font-size="12.5" fill="#fdeede">Next-Key Lock</text>
+  <text x="780" y="294" text-anchor="middle" font-size="12.5" fill="#fdeede">记录锁 + 间隙锁锁范围</text>
+  <text x="780" y="316" text-anchor="middle" font-size="12.5" fill="#fdeede">阻止插入 → 解决幻读</text>
+
+  <text x="480" y="408" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">快照读 + Next-Key Lock，让 RR 用较低代价基本解决幻读，这是它成为默认级别的关键</text>
+</svg>

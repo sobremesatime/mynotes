@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">INNER / LEFT / RIGHT JOIN 集合关系</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">以哪张表为基准，决定"匹配不上"时保留谁</text>
+
+  <!-- INNER JOIN -->
+  <rect x="80" y="100" width="250" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <circle cx="175" cy="185" r="46" fill="url(#blue)" opacity="0.75"/>
+  <circle cx="235" cy="185" r="46" fill="url(#green)" opacity="0.75"/>
+  <text x="205" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">交</text>
+  <text x="205" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">INNER JOIN</text>
+  <text x="205" y="292" text-anchor="middle" font-size="12" fill="#45688c">只取两表交集</text>
+
+  <!-- LEFT JOIN -->
+  <rect x="355" y="100" width="250" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <circle cx="445" cy="185" r="46" fill="url(#blue)" opacity="0.9"/>
+  <circle cx="505" cy="185" r="46" fill="url(#green)" opacity="0.45"/>
+  <text x="445" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">A</text>
+  <text x="480" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">LEFT JOIN</text>
+  <text x="480" y="292" text-anchor="middle" font-size="12" fill="#45688c">左表全保留，右表缺补 NULL</text>
+
+  <!-- RIGHT JOIN -->
+  <rect x="630" y="100" width="250" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <circle cx="720" cy="185" r="46" fill="url(#blue)" opacity="0.45"/>
+  <circle cx="780" cy="185" r="46" fill="url(#green)" opacity="0.9"/>
+  <text x="780" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">B</text>
+  <text x="755" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">RIGHT JOIN</text>
+  <text x="755" y="292" text-anchor="middle" font-size="12" fill="#45688c">右表全保留，左表缺补 NULL</text>
+
+  <!-- 底部 -->
+  <rect x="80" y="310" width="800" height="70" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="340" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">A RIGHT JOIN B 等价于 B LEFT JOIN A —— 工程上统一用 LEFT JOIN 更清晰</text>
+  <text x="480" y="364" text-anchor="middle" font-size="12.5" fill="#45688c">LEFT JOIN 强制左表为驱动表；ON 是连接条件，WHERE 是结果过滤（别搞混）</text>
+
+  <text x="480" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">核心：以哪张表为基准 = 匹配不上时保留哪张表的行，另一侧用 NULL 填充</text>
+</svg>

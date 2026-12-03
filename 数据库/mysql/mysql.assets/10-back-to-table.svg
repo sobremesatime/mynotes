@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">回表查询流程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">二级索引只存主键，查完要再回主键索引取整行，这次二次查找就是回表</text>
+
+  <!-- 查询 -->
+  <rect x="40" y="110" width="200" height="120" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="140" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">SQL 查询</text>
+  <text x="140" y="184" text-anchor="middle" font-size="12" fill="#d7e8fa">WHERE name=</text>
+  <text x="140" y="204" text-anchor="middle" font-size="12" fill="#d7e8fa">'zhangsan'</text>
+
+  <line x1="240" y1="170" x2="298" y2="170" stroke="#c76f23" stroke-width="2.5" marker-end="url(#aro)"/>
+
+  <!-- 二级索引 -->
+  <rect x="300" y="110" width="200" height="120" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="400" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">① 二级索引 name</text>
+  <text x="400" y="180" text-anchor="middle" font-size="12" fill="#fbe8d8">找到 name 对应</text>
+  <text x="400" y="200" text-anchor="middle" font-size="12" fill="#fbe8d8">的主键 id</text>
+
+  <line x1="500" y1="170" x2="558" y2="170" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <text x="529" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1a5ca8">拿主键</text>
+
+  <!-- 聚簇索引 -->
+  <rect x="560" y="110" width="200" height="120" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="660" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">② 聚簇索引（主键）</text>
+  <text x="660" y="180" text-anchor="middle" font-size="12" fill="#d7e8fa">按主键查完整行</text>
+  <text x="660" y="200" text-anchor="middle" font-size="12" fill="#d7e8fa">（回表）</text>
+
+  <line x1="760" y1="170" x2="818" y2="170" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 结果 -->
+  <rect x="820" y="110" width="110" height="120" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="875" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">返回</text>
+  <text x="875" y="188" text-anchor="middle" font-size="12" fill="#dff3e7">整行</text>
+
+  <!-- 覆盖索引说明 -->
+  <rect x="180" y="300" width="600" height="76" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="328" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c7d4d">避免回表：覆盖索引（Using index）</text>
+  <text x="480" y="354" text-anchor="middle" font-size="12.5" fill="#45688c">查询列全部在二级索引里，直接返回，不再回主键索引查整行</text>
+
+  <text x="480" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">回表 = 多一次 B+Tree 查找 + 随机 IO；SELECT * 通常都会回表</text>
+</svg>

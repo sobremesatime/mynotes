@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="560" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">B 树 vs B+ 树结构对比</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">数据存放位置和叶子是否有序，决定了范围查询与树高的差异</text>
+
+  <!-- 左：B树 -->
+  <text x="240" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#c76f23">B 树（每个节点都存数据）</text>
+
+  <rect x="60" y="118" width="360" height="46" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="240" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">根节点：键 + 数据</text>
+
+  <line x1="200" y1="164" x2="150" y2="204" stroke="#c76f23" stroke-width="2.5"/>
+  <line x1="280" y1="164" x2="330" y2="204" stroke="#c76f23" stroke-width="2.5"/>
+
+  <rect x="60" y="204" width="170" height="46" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="145" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">键 + 数据</text>
+  <rect x="250" y="204" width="170" height="46" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="335" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">键 + 数据</text>
+
+  <line x1="120" y1="250" x2="90" y2="290" stroke="#c76f23" stroke-width="2.5"/>
+  <line x1="165" y1="250" x2="195" y2="290" stroke="#c76f23" stroke-width="2.5"/>
+  <line x1="310" y1="250" x2="280" y2="290" stroke="#c76f23" stroke-width="2.5"/>
+  <line x1="360" y1="250" x2="390" y2="290" stroke="#c76f23" stroke-width="2.5"/>
+
+  <rect x="40" y="290" width="110" height="40" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="95" y="315" text-anchor="middle" font-size="11.5" fill="#45688c">键+数据</text>
+  <rect x="150" y="290" width="100" height="40" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="200" y="315" text-anchor="middle" font-size="11.5" fill="#45688c">键+数据</text>
+  <rect x="230" y="290" width="100" height="40" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="280" y="315" text-anchor="middle" font-size="11.5" fill="#45688c">键+数据</text>
+  <rect x="340" y="290" width="100" height="40" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="390" y="315" text-anchor="middle" font-size="11.5" fill="#45688c">键+数据</text>
+
+  <text x="240" y="360" text-anchor="middle" font-size="12.5" fill="#c0392b">数据散在各层 → 树更高、范围查询需回溯</text>
+
+  <!-- 右：B+树 -->
+  <text x="720" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#2c7d4d">B+ 树（数据全在叶子）</text>
+
+  <rect x="540" y="118" width="360" height="46" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="720" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">根节点：只存键 + 指针</text>
+
+  <line x1="680" y1="164" x2="640" y2="204" stroke="#2c7d4d" stroke-width="2.5"/>
+  <line x1="760" y1="164" x2="800" y2="204" stroke="#2c7d4d" stroke-width="2.5"/>
+
+  <rect x="540" y="204" width="180" height="46" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="630" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">只存键 + 指针</text>
+  <rect x="720" y="204" width="180" height="46" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="810" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">只存键 + 指针</text>
+
+  <line x1="600" y1="250" x2="560" y2="290" stroke="#2c7d4d" stroke-width="2.5"/>
+  <line x1="660" y1="250" x2="700" y2="290" stroke="#2c7d4d" stroke-width="2.5"/>
+  <line x1="780" y1="250" x2="760" y2="290" stroke="#2c7d4d" stroke-width="2.5"/>
+  <line x1="840" y1="250" x2="880" y2="290" stroke="#2c7d4d" stroke-width="2.5"/>
+
+  <rect x="520" y="290" width="360" height="46" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="700" y="316" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">叶子节点：存数据，双向链表串联（有序）</text>
+
+  <text x="720" y="360" text-anchor="middle" font-size="12.5" fill="#2c7d4d">数据只在叶子 → 树更矮、范围查询顺序扫</text>
+
+  <!-- 底部结论 -->
+  <rect x="120" y="392" width="720" height="132" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="420" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">B+ 树四大优势</text>
+  <text x="480" y="446" text-anchor="middle" font-size="12.5" fill="#d7e8fa">① 矮胖多叉 → 树高低，磁盘 IO 少</text>
+  <text x="480" y="468" text-anchor="middle" font-size="12.5" fill="#d7e8fa">② 叶子有序链表 → 范围查询 / 排序快</text>
+  <text x="480" y="490" text-anchor="middle" font-size="12.5" fill="#d7e8fa">③ 内部只存键 → 一页放更多键，树更矮</text>
+  <text x="480" y="512" text-anchor="middle" font-size="12.5" fill="#d7e8fa">④ 每次查询都到叶子 → 性能稳定 O(log n)</text>
+</svg>

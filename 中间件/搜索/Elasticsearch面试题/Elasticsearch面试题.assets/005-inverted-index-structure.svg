@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">倒排索引结构与 Posting List</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">词典（FST）找词，倒排列表存文档 ID + 词频 + 位置</text>
+
+  <!-- 词典 -->
+  <rect x="60" y="100" width="300" height="200" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="210" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Term Dictionary（词典）</text>
+  <text x="210" y="154" text-anchor="middle" font-size="11" fill="#d7e8fa">所有不重复的词，字典序排序</text>
+  <text x="210" y="176" text-anchor="middle" font-size="11" fill="#d7e8fa">用 FST 存储</text>
+  <rect x="90" y="192" width="110" height="30" rx="5" fill="#eaf4ec"/><text x="145" y="211" text-anchor="middle" font-size="11" fill="#2c7d4d">苹果</text>
+  <rect x="90" y="228" width="110" height="30" rx="5" fill="#eaf4ec"/><text x="145" y="247" text-anchor="middle" font-size="11" fill="#2c7d4d">爱</text>
+  <rect x="90" y="264" width="110" height="30" rx="5" fill="#eaf4ec"/><text x="145" y="283" text-anchor="middle" font-size="11" fill="#2c7d4d">手机</text>
+  <text x="210" y="298" text-anchor="middle" font-size="10.5" fill="#a9c7e8">快速定位词 → 找到倒排表</text>
+
+  <line x1="360" y1="200" x2="500" y2="200" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- Posting List -->
+  <rect x="510" y="100" width="390" height="200" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="705" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">Posting List（倒排列表）</text>
+  <text x="532" y="156" font-size="11.5" fill="#33475c">词「苹果」→ doc1, doc2, doc3</text>
+  <text x="532" y="180" font-size="11.5" fill="#33475c">每个文档记录：</text>
+  <text x="532" y="204" font-size="11.5" fill="#2c7d4d">• 文档 ID（docId）</text>
+  <text x="532" y="228" font-size="11.5" fill="#2c7d4d">• 词频 TF（打分用）</text>
+  <text x="532" y="252" font-size="11.5" fill="#2c7d4d">• 位置 Position（短语查询）</text>
+  <text x="532" y="276" font-size="11.5" fill="#2c7d4d">• 偏移 Offset（高亮）</text>
+
+  <!-- 压缩说明 -->
+  <rect x="60" y="330" width="840" height="90" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="356" font-size="12.5" font-weight="700" fill="#33475c">存储优化</text>
+  <text x="90" y="380" font-size="12" fill="#45688c">• 词典用 FST：省内存、支持前缀/模糊查找</text>
+  <text x="90" y="402" font-size="12" fill="#45688c">• 文档 ID 列表用 FOR / RBM 压缩 + 跳表加速交集</text>
+
+  <text x="480" y="444" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">词典找词 + 倒排表找文档，二者共同构成倒排索引</text>
+</svg>

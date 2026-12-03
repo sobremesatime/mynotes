@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Exactly-Once 语义与实现</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">生产端：幂等 + 事务；端到端：把 offset 提交与结果写入放进同一事务</text>
+
+  <!-- 三种语义 -->
+  <rect x="40" y="100" width="280" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="180" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">at-most-once 至多一次</text>
+  <text x="62" y="154" font-size="11.5" fill="#33475c">先提交后处理</text>
+  <text x="62" y="178" font-size="11.5" fill="#33475c">可能丢、不重复</text>
+  <text x="62" y="202" font-size="11" fill="#7d8ba0">适合可容忍丢失</text>
+
+  <rect x="340" y="100" width="280" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">at-least-once 至少一次</text>
+  <text x="362" y="154" font-size="11.5" fill="#33475c">先处理后提交（Kafka 默认）</text>
+  <text x="362" y="178" font-size="11.5" fill="#33475c">不丢、可能重复</text>
+  <text x="362" y="202" font-size="11" fill="#7d8ba0">需业务幂等兜底</text>
+
+  <rect x="640" y="100" width="280" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="780" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">exactly-once 恰好一次</text>
+  <text x="662" y="154" font-size="11.5" fill="#33475c">既不丢也不重复</text>
+  <text x="662" y="178" font-size="11.5" fill="#33475c">幂等 + 事务 + 原子提交</text>
+  <text x="662" y="202" font-size="11" fill="#7d8ba0">实现成本高</text>
+
+  <!-- 端到端流程 -->
+  <rect x="40" y="250" width="880" height="150" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">端到端 Exactly-Once（consume-transform-produce）</text>
+
+  <rect x="70" y="296" width="150" height="46" rx="8" fill="url(#blue)"/>
+  <text x="145" y="315" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">消费源 topic</text>
+  <text x="145" y="333" text-anchor="middle" font-size="9.5" fill="#d7e8fa">记录源 offset</text>
+
+  <rect x="270" y="296" width="150" height="46" rx="8" fill="url(#green)"/>
+  <text x="345" y="315" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">处理 transform</text>
+  <text x="345" y="333" text-anchor="middle" font-size="9.5" fill="#dff3e7">业务逻辑</text>
+
+  <rect x="470" y="296" width="200" height="46" rx="8" fill="url(#orange)"/>
+  <text x="570" y="315" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">写结果 + 提交 offset</text>
+  <text x="570" y="333" text-anchor="middle" font-size="9.5" fill="#fdecdd">sendOffsetsToTransaction</text>
+
+  <rect x="720" y="296" width="170" height="46" rx="8" fill="url(#blue)"/>
+  <text x="805" y="315" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">同一事务提交</text>
+  <text x="805" y="333" text-anchor="middle" font-size="9.5" fill="#d7e8fa">结果 + offset 原子</text>
+
+  <line x1="220" y1="319" x2="268" y2="319" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="420" y1="319" x2="468" y2="319" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="670" y1="319" x2="718" y2="319" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="480" y="372" text-anchor="middle" font-size="11.5" fill="#33475c">结果和 offset 同生共死：要么都提交，要么都回滚</text>
+
+  <text x="480" y="430" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">局限：只覆盖 Kafka→Kafka；写外部系统仍需外部幂等/事务配合</text>
+</svg>

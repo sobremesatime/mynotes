@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/></filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/></marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">售后策略配置化</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">犹豫期内/外退保等策略抽成配置，变更配置即生效、无需发版</text>
+
+  <rect x="330" y="100" width="300" height="58" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">策略配置（配置中心 / DB）</text>
+
+  <line x1="480" y1="158" x2="480" y2="200" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="280" y="200" width="400" height="58" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="235" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">执行端读配置 → 按策略路由</text>
+
+  <line x1="360" y1="258" x2="210" y2="316" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="258" x2="480" y2="316" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="600" y1="258" x2="750" y2="316" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="80" y="316" width="260" height="80" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="210" y="350" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">触发条件</text>
+  <text x="210" y="376" text-anchor="middle" font-size="12" fill="#45688c">犹豫期内 / 犹豫期外</text>
+
+  <rect x="350" y="316" width="260" height="80" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="350" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">处理方式</text>
+  <text x="480" y="376" text-anchor="middle" font-size="12" fill="#45688c">全额退 / 部分退 / 拦截</text>
+
+  <rect x="620" y="316" width="260" height="80" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="750" y="350" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">适用产品 / 保司</text>
+  <text x="750" y="376" text-anchor="middle" font-size="12" fill="#45688c">限定生效范围</text>
+
+  <text x="480" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">策略变更：改配置 → 热生效，无需改代码发版</text>
+</svg>

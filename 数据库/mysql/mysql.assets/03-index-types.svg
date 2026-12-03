@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">MySQL 索引分类（四个维度）</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">同一索引可同时属于多个维度，如 InnoDB 主键 = B+Tree + 唯一 + 聚簇 + 单列</text>
+
+  <!-- 维度1 数据结构 -->
+  <rect x="30" y="96" width="210" height="272" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="30" y="96" width="210" height="42" rx="14" fill="url(#blue)"/>
+  <rect x="30" y="124" width="210" height="14" fill="url(#blue)"/>
+  <text x="135" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">按数据结构</text>
+  <text x="135" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">B+Tree（主流）</text>
+  <text x="135" y="200" text-anchor="middle" font-size="12.5" fill="#33475c">Hash（等值快）</text>
+  <text x="135" y="228" text-anchor="middle" font-size="12.5" fill="#33475c">FULLTEXT（全文）</text>
+  <text x="135" y="256" text-anchor="middle" font-size="12.5" fill="#33475c">R-Tree（空间）</text>
+
+  <!-- 维度2 功能 -->
+  <rect x="256" y="96" width="210" height="272" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="256" y="96" width="210" height="42" rx="14" fill="url(#green)"/>
+  <rect x="256" y="124" width="210" height="14" fill="url(#green)"/>
+  <text x="361" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">按功能</text>
+  <text x="361" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">主键索引</text>
+  <text x="361" y="200" text-anchor="middle" font-size="12.5" fill="#33475c">唯一索引</text>
+  <text x="361" y="228" text-anchor="middle" font-size="12.5" fill="#33475c">普通索引</text>
+  <text x="361" y="256" text-anchor="middle" font-size="12.5" fill="#33475c">前缀索引</text>
+
+  <!-- 维度3 物理存储 -->
+  <rect x="482" y="96" width="210" height="272" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="482" y="96" width="210" height="42" rx="14" fill="url(#orange)"/>
+  <rect x="482" y="124" width="210" height="14" fill="url(#orange)"/>
+  <text x="587" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">按物理存储</text>
+  <text x="587" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">聚簇索引</text>
+  <text x="587" y="200" text-anchor="middle" font-size="12.5" fill="#33475c">非聚簇索引</text>
+  <text x="587" y="228" text-anchor="middle" font-size="12.5" fill="#45688c">（二级索引）</text>
+
+  <!-- 维度4 字段个数 -->
+  <rect x="708" y="96" width="222" height="272" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="708" y="96" width="222" height="42" rx="14" fill="url(#gray)"/>
+  <rect x="708" y="124" width="222" height="14" fill="url(#gray)"/>
+  <text x="819" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">按字段个数</text>
+  <text x="819" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6a82">单列索引</text>
+  <text x="819" y="200" text-anchor="middle" font-size="12.5" fill="#33475c">联合索引</text>
+  <text x="819" y="228" text-anchor="middle" font-size="12.5" fill="#45688c">（最左前缀）</text>
+
+  <text x="480" y="416" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">InnoDB 默认用 B+Tree；主键索引 = 聚簇索引存整行，二级索引叶子只存主键</text>
+</svg>

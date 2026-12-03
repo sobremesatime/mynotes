@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">RabbitMQ vs Kafka：核心维度对比</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">RabbitMQ 重「路由与可靠」，Kafka 重「吞吐与流」，定位不同</text>
+
+  <!-- 表头 -->
+  <rect x="50" y="100" width="180" height="40" rx="8" fill="url(#blue)"/>
+  <text x="140" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">维度</text>
+  <rect x="240" y="100" width="340" height="40" rx="8" fill="url(#green)"/>
+  <text x="410" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">RabbitMQ</text>
+  <rect x="590" y="100" width="320" height="40" rx="8" fill="url(#orange)"/>
+  <text x="750" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Kafka</text>
+
+  <text x="140" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#33475c">协议</text>
+  <text x="410" y="170" text-anchor="middle" font-size="12" fill="#33475c">AMQP</text>
+  <text x="750" y="170" text-anchor="middle" font-size="12" fill="#33475c">自有日志协议</text>
+
+  <text x="140" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#33475c">吞吐</text>
+  <text x="410" y="205" text-anchor="middle" font-size="12" fill="#33475c">万级/秒</text>
+  <text x="750" y="205" text-anchor="middle" font-size="12" fill="#33475c">百万级/秒</text>
+
+  <text x="140" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#33475c">消息模型</text>
+  <text x="410" y="240" text-anchor="middle" font-size="12" fill="#33475c">交换机 → 路由 → 队列</text>
+  <text x="750" y="240" text-anchor="middle" font-size="12" fill="#33475c">Topic → Partition</text>
+
+  <text x="140" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="#33475c">顺序</text>
+  <text x="410" y="275" text-anchor="middle" font-size="12" fill="#33475c">单队列单消费者才有序</text>
+  <text x="750" y="275" text-anchor="middle" font-size="12" fill="#33475c">分区内天然有序</text>
+
+  <text x="140" y="310" text-anchor="middle" font-size="12" font-weight="700" fill="#33475c">消费模式</text>
+  <text x="410" y="310" text-anchor="middle" font-size="12" fill="#33475c">Push 为主 + ACK</text>
+  <text x="750" y="310" text-anchor="middle" font-size="12" fill="#33475c">Pull 为主 + offset</text>
+
+  <text x="140" y="345" text-anchor="middle" font-size="12" font-weight="700" fill="#33475c">消息回放</text>
+  <text x="410" y="345" text-anchor="middle" font-size="12" fill="#33475c">消费即删，基本无</text>
+  <text x="750" y="345" text-anchor="middle" font-size="12" fill="#33475c">保留日志，可回放</text>
+
+  <!-- 选型 -->
+  <rect x="50" y="380" width="860" height="120" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="412" font-size="14" font-weight="700" fill="#1a5ca8">选型：</text>
+  <text x="90" y="440" font-size="12.5" fill="#33475c">• 选 RabbitMQ：业务消息、复杂路由、可靠投递、延迟/事务消息、消息量适中</text>
+  <text x="90" y="464" font-size="12.5" fill="#33475c">• 选 Kafka：海量日志、埋点、大数据流、事件溯源、需要高吞吐和回放</text>
+  <text x="90" y="488" font-size="12.5" fill="#45688c">• 常混用：核心业务走 RabbitMQ，日志/大数据走 Kafka</text>
+
+  <text x="480" y="520" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">没有谁更好，只有谁更适合场景</text>
+</svg>

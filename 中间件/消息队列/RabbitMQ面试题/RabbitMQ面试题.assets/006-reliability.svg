@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">全链路不丢失：三段保障</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">消息在「生产 → Broker → 消费」三个环节都有丢失风险，逐段设防</text>
+
+  <!-- 生产端 -->
+  <rect x="50" y="100" width="270" height="180" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="270" height="44" rx="14" fill="url(#green)"/>
+  <rect x="50" y="120" width="270" height="24" fill="url(#green)"/>
+  <text x="185" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">① 生产端（confirm）</text>
+  <text x="70" y="172" font-size="12" fill="#33475c">风险：发出去没确认就丢</text>
+  <text x="70" y="198" font-size="12" fill="#33475c">防线：publisher confirm</text>
+  <text x="70" y="224" font-size="12" fill="#33475c">Broker 回 ack 才算成功</text>
+  <text x="70" y="250" font-size="12" font-weight="700" fill="#2c7d4d">没 ack → 重发</text>
+
+  <!-- Broker -->
+  <rect x="345" y="100" width="270" height="180" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="345" y="100" width="270" height="44" rx="14" fill="url(#blue)"/>
+  <rect x="345" y="120" width="270" height="24" fill="url(#blue)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">② Broker 端（持久化）</text>
+  <text x="365" y="172" font-size="12" fill="#33475c">风险：重启/宕机丢消息</text>
+  <text x="365" y="198" font-size="12" fill="#33475c">防线：持久化三件套</text>
+  <text x="365" y="224" font-size="12" fill="#33475c">交换机/队列 durable</text>
+  <text x="365" y="250" font-size="12" font-weight="700" fill="#1a5ca8">消息 deliveryMode=2</text>
+
+  <!-- 消费端 -->
+  <rect x="640" y="100" width="270" height="180" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="640" y="100" width="270" height="44" rx="14" fill="url(#orange)"/>
+  <rect x="640" y="120" width="270" height="24" fill="url(#orange)"/>
+  <text x="775" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">③ 消费端（手动 ACK）</text>
+  <text x="660" y="172" font-size="12" fill="#33475c">风险：取到没处理完就丢</text>
+  <text x="660" y="198" font-size="12" fill="#33475c">防线：手动 ACK（autoAck=false）</text>
+  <text x="660" y="224" font-size="12" fill="#33475c">处理完才 basicAck</text>
+  <text x="660" y="250" font-size="12" font-weight="700" fill="#c76f23">失败 nack → 重投递</text>
+
+  <line x1="320" y1="190" x2="343" y2="190" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="615" y1="190" x2="638" y2="190" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 结论 -->
+  <rect x="50" y="320" width="860" height="70" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="350" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">三段全开 = 至少一次（At-Least-Once）：消息不丢，但极端情况可能重复</text>
+  <text x="480" y="374" text-anchor="middle" font-size="12" fill="#d7e8fa">想要效果上"精确一次"，只能靠业务幂等 + 去重表兜底</text>
+
+  <text x="480" y="432" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">丢消息的坑：只持久化队列不持久化消息 / autoAck=true / 不配 confirm</text>
+  <text x="480" y="462" text-anchor="middle" font-size="12" fill="#45688c">极端断电刷盘前仍可能丢最后一批 → 配合镜像/仲裁队列多副本更稳</text>
+</svg>

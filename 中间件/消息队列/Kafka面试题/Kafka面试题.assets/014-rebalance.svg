@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Rebalance 再均衡过程</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">成员/分区变化 → 协调器重新分配 → 分区易主</text>
+
+  <!-- 触发场景 -->
+  <rect x="60" y="100" width="360" height="150" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="240" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">触发场景</text>
+  <text x="82" y="154" font-size="12" fill="#33475c">• 消费者上线 / 下线 / 崩溃</text>
+  <text x="82" y="178" font-size="12" fill="#33475c">• Topic 增加分区</text>
+  <text x="82" y="202" font-size="12" fill="#33475c">• 订阅的 Topic 变化</text>
+  <text x="82" y="226" font-size="12" fill="#33475c">• 心跳超时 / poll 间隔超时</text>
+
+  <line x1="420" y1="175" x2="480" y2="175" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 协调器 -->
+  <rect x="480" y="130" width="180" height="90" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="570" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Group</text>
+  <text x="570" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Coordinator</text>
+  <text x="570" y="204" text-anchor="middle" font-size="11" fill="#d7e8fa">重新分配分区</text>
+
+  <line x1="660" y1="175" x2="720" y2="175" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 结果 -->
+  <rect x="720" y="100" width="180" height="150" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="810" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">分区易主</text>
+  <text x="742" y="154" font-size="11.5" fill="#33475c">C1 挂 → P0 转给 C2</text>
+  <text x="742" y="178" font-size="11.5" fill="#c0392b">C2 从旧 offset 重消费</text>
+  <text x="742" y="202" font-size="11" fill="#7d8ba0">已消费未提交 → 重复</text>
+
+  <!-- 影响 -->
+  <rect x="60" y="280" width="420" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="270" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">带来的问题</text>
+  <text x="82" y="334" font-size="12" fill="#33475c">• Eager 协议：全组暂停消费（STW）</text>
+  <text x="82" y="358" font-size="12" fill="#33475c">• 已消费未提交 → 重复消费</text>
+  <text x="82" y="382" font-size="12" fill="#33475c">• 频繁 Rebalance 拖累吞吐</text>
+
+  <rect x="510" y="280" width="390" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="705" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">缓解手段</text>
+  <text x="532" y="334" font-size="12" fill="#33475c">• 静态成员 group.instance.id</text>
+  <text x="532" y="358" font-size="12" fill="#33475c">• cooperative-sticky 协作协议</text>
+  <text x="532" y="382" font-size="12" fill="#33475c">• 调大 poll 间隔、调小拉取量</text>
+
+  <text x="480" y="430" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">成员集合或分区集合变了 → 就 Rebalance</text>
+</svg>

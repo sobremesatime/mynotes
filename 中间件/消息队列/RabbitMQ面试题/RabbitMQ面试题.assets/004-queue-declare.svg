@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">queueDeclare 四个关键参数</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">durable / exclusive / autoDelete / arguments 决定队列的生命周期与行为</text>
+
+  <rect x="50" y="100" width="420" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="420" height="44" rx="14" fill="url(#blue)"/>
+  <rect x="50" y="120" width="420" height="24" fill="url(#blue)"/>
+  <text x="260" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">durable（持久化，默认 false）</text>
+  <text x="70" y="176" font-size="12.5" fill="#33475c">true：队列元数据持久化，Broker 重启后队列还在</text>
+  <text x="70" y="202" font-size="12.5" fill="#33475c">false：重启后队列消失</text>
+  <text x="70" y="228" font-size="12.5" font-weight="700" fill="#1a5ca8">注意：不等于消息持久化（消息要另设 deliveryMode=2）</text>
+
+  <rect x="490" y="100" width="420" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="490" y="100" width="420" height="44" rx="14" fill="url(#green)"/>
+  <rect x="490" y="120" width="420" height="24" fill="url(#green)"/>
+  <text x="700" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">exclusive（排他，默认 false）</text>
+  <text x="510" y="176" font-size="12.5" fill="#33475c">true：只允许创建它的连接使用</text>
+  <text x="510" y="202" font-size="12.5" fill="#33475c">连接断开 → 队列自动删除</text>
+  <text x="510" y="228" font-size="12.5" font-weight="700" fill="#2c7d4d">常用于临时私有队列</text>
+
+  <rect x="50" y="280" width="420" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="280" width="420" height="44" rx="14" fill="url(#orange)"/>
+  <rect x="50" y="300" width="420" height="24" fill="url(#orange)"/>
+  <text x="260" y="310" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">autoDelete（自动删除，默认 false）</text>
+  <text x="70" y="356" font-size="12.5" fill="#33475c">true：最后一个消费者断开后队列自动删除</text>
+  <text x="70" y="382" font-size="12.5" fill="#33475c">前提：队列至少有过一个消费者</text>
+  <text x="70" y="408" font-size="12.5" font-weight="700" fill="#c76f23">和 exclusive 语义不同，别混淆</text>
+
+  <rect x="490" y="280" width="420" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="490" y="280" width="420" height="44" rx="14" fill="#7d8ba0"/>
+  <rect x="490" y="300" width="420" height="24" fill="#7d8ba0"/>
+  <text x="700" y="310" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">arguments（扩展参数）</text>
+  <text x="510" y="356" font-size="12.5" fill="#33475c">x-message-ttl：消息 TTL</text>
+  <text x="510" y="382" font-size="12.5" fill="#33475c">x-dead-letter-exchange：死信交换机</text>
+  <text x="510" y="408" font-size="12.5" fill="#33475c">x-max-length / x-max-priority 等</text>
+
+  <text x="480" y="466" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">同名队列参数不一致会报 406 PRECONDITION_FAILED → 队列定义只声明一次</text>
+</svg>

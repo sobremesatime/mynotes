@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">分析器（Analyzer）三级流水线</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">字符过滤 → 分词 → 词元过滤，把文本切成词（Term）</text>
+
+  <!-- 输入 -->
+  <rect x="60" y="100" width="180" height="60" rx="10" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="150" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">原始文本</text>
+  <text x="150" y="146" text-anchor="middle" font-size="10.5" fill="#d7e8fa">&lt;b&gt;The Quick Foxes</text>
+
+  <line x1="240" y1="130" x2="278" y2="130" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 三级 -->
+  <rect x="280" y="100" width="200" height="60" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="380" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">① Char Filter</text>
+  <text x="380" y="146" text-anchor="middle" font-size="10.5" fill="#dff3e7">去标签/字符规范化</text>
+
+  <line x1="480" y1="130" x2="518" y2="130" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="520" y="100" width="200" height="60" rx="10" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="620" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">② Tokenizer</text>
+  <text x="620" y="146" text-anchor="middle" font-size="10.5" fill="#fdecdd">切词（唯一一个）</text>
+
+  <line x1="720" y1="130" x2="758" y2="130" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="760" y="100" width="140" height="60" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="830" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">③ Filter</text>
+  <text x="830" y="146" text-anchor="middle" font-size="10.5" fill="#dff3e7">小写/词干</text>
+
+  <!-- 结果 -->
+  <rect x="60" y="210" width="840" height="80" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">结果（Term 列表）</text>
+  <text x="480" y="266" text-anchor="middle" font-size="12.5" fill="#1a5ca8">The Quick Foxes → [the, quick, fox]（小写 + 词干）</text>
+
+  <!-- 关键点 -->
+  <rect x="60" y="320" width="840" height="100" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="346" font-size="12.5" font-weight="700" fill="#c0392b">关键原则：索引和查询必须用同一套分析器</text>
+  <text x="90" y="372" font-size="12" fill="#45688c">• text 字段分词（走分析器），keyword 字段不分词</text>
+  <text x="90" y="394" font-size="12" fill="#45688c">• 中文需专门分词器（如 IK：ik_max_word / ik_smart）</text>
+
+  <text x="480" y="444" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">分词不一致 = 搜不到，是最常见的坑</text>
+</svg>

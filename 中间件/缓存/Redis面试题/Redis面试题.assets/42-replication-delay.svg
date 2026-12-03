@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">主从复制延迟的常见原因</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">异步复制固有延迟 + 四类放大因素</text>
+
+  <!-- 网络 -->
+  <rect x="60" y="100" width="400" height="112" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="90" y="130" font-size="15" font-weight="700" fill="#ffffff">网络层面</text>
+  <text x="90" y="158" font-size="13" fill="#d7e8fa">• 跨机房 / 跨地域，RTT 高</text>
+  <text x="90" y="182" font-size="13" fill="#d7e8fa">• 带宽不足，命令传播慢</text>
+  <text x="90" y="202" font-size="11.5" fill="#9fc1e6">解决：同机房部署、保证带宽</text>
+
+  <!-- 主节点 -->
+  <rect x="500" y="100" width="400" height="112" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="530" y="130" font-size="15" font-weight="700" fill="#ffffff">主节点层面</text>
+  <text x="530" y="158" font-size="13" fill="#fde8d2">• bigkey / 突发大写入，命令积压</text>
+  <text x="530" y="182" font-size="13" fill="#fde8d2">• fork bgsave 阻塞主线程</text>
+  <text x="530" y="202" font-size="11.5" fill="#f0c9a5">解决：拆分 bigkey、错峰写</text>
+
+  <!-- 从节点 -->
+  <rect x="60" y="232" width="400" height="112" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="90" y="262" font-size="15" font-weight="700" fill="#ffffff">从节点层面</text>
+  <text x="90" y="290" font-size="13" fill="#dff3e7">• 单线程，读压力大时复制命令排队</text>
+  <text x="90" y="314" font-size="13" fill="#dff3e7">• 配置低 / CPU 高，处理不过来</text>
+  <text x="90" y="334" font-size="11.5" fill="#a9d9ba">解决：别在从节点跑重读、增加从节点</text>
+
+  <!-- 同步机制 -->
+  <rect x="500" y="232" width="400" height="112" rx="14" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="530" y="262" font-size="15" font-weight="700" fill="#ffffff">同步机制层面</text>
+  <text x="530" y="290" font-size="13" fill="#e6ebf1">• repl-backlog-size 太小</text>
+  <text x="530" y="314" font-size="13" fill="#e6ebf1">• backlog 覆盖不住 offset，频繁全量同步</text>
+  <text x="530" y="334" font-size="11.5" fill="#c3ccd9">解决：调大 backlog、避免落后太多</text>
+
+  <text x="480" y="404" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">观测：INFO replication 对比 master_repl_offset 与 slave_repl_offset 的差值</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="330" viewBox="0 0 560 330" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .title { font-size: 16px; font-weight: bold; fill: #2b3a55; }
+      .step { font-size: 13px; fill: #ffffff; font-weight: bold; }
+      .lbl { font-size: 12px; fill: #5b6472; }
+      .box { fill: #3b82f6; rx: 8; }
+      .res { fill: #f1f5f9; stroke: #cbd5e1; rx: 6; }
+    </style>
+  </defs>
+
+  <text x="280" y="28" text-anchor="middle" class="title">向量检索流程（retrieve）</text>
+
+  <rect x="200" y="45" width="160" height="44" class="box"/>
+  <text x="280" y="72" text-anchor="middle" class="step">用户问题 query</text>
+
+  <line x1="280" y1="89" x2="280" y2="120" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="292" y="108" class="lbl">embed_query 向量化</text>
+
+  <rect x="200" y="122" width="160" height="44" class="box"/>
+  <text x="280" y="149" text-anchor="middle" class="step">1024 维向量</text>
+
+  <line x1="280" y1="166" x2="280" y2="197" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="292" y="185" class="lbl">client.search · COSINE</text>
+
+  <rect x="200" y="199" width="160" height="44" class="box"/>
+  <text x="280" y="226" text-anchor="middle" class="step">Milvus 相似度计算</text>
+
+  <line x1="280" y1="243" x2="280" y2="274" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="292" y="262" class="lbl">按 score 从高到低取 top-k</text>
+
+  <rect x="60" y="276" width="440" height="44" class="res"/>
+  <text x="280" y="296" text-anchor="middle" class="step" fill="#334155">[片段1 | score=0.75]  [片段2 | score=0.72]  [片段3 | score=0.69] …</text>
+  <text x="280" y="314" text-anchor="middle" class="lbl">返回 text / chunk_id / source</text>
+</svg>

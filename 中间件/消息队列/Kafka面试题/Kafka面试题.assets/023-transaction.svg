@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Kafka 事务机制</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">跨分区/跨 Topic 原子写：要么全部提交，要么全部回滚</text>
+
+  <!-- 事务 Producer -->
+  <rect x="40" y="110" width="180" height="90" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="130" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">事务 Producer</text>
+  <text x="130" y="164" text-anchor="middle" font-size="10.5" fill="#dff3e7">transactional.id</text>
+  <text x="130" y="184" text-anchor="middle" font-size="10.5" fill="#dff3e7">begin / send / commit</text>
+
+  <!-- Transaction Coordinator -->
+  <rect x="300" y="110" width="200" height="90" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="400" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Transaction</text>
+  <text x="400" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Coordinator</text>
+  <text x="400" y="182" text-anchor="middle" font-size="10.5" fill="#d7e8fa">管理状态/写事务日志</text>
+
+  <line x1="220" y1="155" x2="298" y2="155" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 分区 -->
+  <rect x="580" y="90" width="150" height="60" rx="10" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="655" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Partition 0</text>
+  <text x="655" y="136" text-anchor="middle" font-size="10.5" fill="#fdecdd">topic A</text>
+
+  <rect x="580" y="170" width="150" height="60" rx="10" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="655" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Partition 1</text>
+  <text x="655" y="216" text-anchor="middle" font-size="10.5" fill="#fdecdd">topic B</text>
+
+  <line x1="500" y1="130" x2="578" y2="120" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="500" y1="180" x2="578" y2="200" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 提交/回滚 -->
+  <rect x="40" y="250" width="400" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="240" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">提交 / 回滚</text>
+  <text x="62" y="304" font-size="12" fill="#2c7d4d">commit：全部生效 + 写 commit marker</text>
+  <text x="62" y="328" font-size="12" fill="#c0392b">abort：全部作废 + 写 abort marker</text>
+  <text x="62" y="352" font-size="11" fill="#7d8ba0">marker 写入各分区的日志</text>
+
+  <rect x="470" y="250" width="450" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="695" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">消费者隔离级别</text>
+  <text x="492" y="304" font-size="12" fill="#33475c">read_uncommitted（默认）：读到未提交</text>
+  <text x="492" y="328" font-size="12" fill="#33475c">read_committed：只读已提交，配合事务</text>
+  <text x="492" y="352" font-size="11" fill="#7d8ba0">事务日志：内部主题 __transaction_state</text>
+
+  <text x="480" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">事务保证「写」的原子性；不覆盖「消费-处理-写」整条链路</text>
+  <text x="480" y="446" text-anchor="middle" font-size="12" fill="#c0392b">端到端 Exactly-Once 需把 offset 提交也纳入事务（见 024）</text>
+</svg>

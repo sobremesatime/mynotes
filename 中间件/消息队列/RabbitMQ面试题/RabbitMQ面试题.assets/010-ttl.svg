@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">消息 TTL 与过期处理</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">TTL 到期后默认丢弃，配置 DLX 则转投死信队列</text>
+
+  <!-- 生产者 -->
+  <rect x="40" y="120" width="220" height="100" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="150" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">生产者</text>
+  <text x="150" y="188" text-anchor="middle" font-size="12" fill="#dff3e7">发送时设 expiration（消息级）</text>
+
+  <!-- 队列 -->
+  <rect x="340" y="120" width="280" height="100" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">普通队列（有 TTL）</text>
+  <text x="480" y="184" text-anchor="middle" font-size="12" fill="#d7e8fa">x-message-ttl（队列级）</text>
+  <text x="480" y="206" text-anchor="middle" font-size="12" fill="#d7e8fa">min(队列 TTL, 消息 TTL) 生效</text>
+
+  <line x1="260" y1="170" x2="338" y2="170" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 到期分支 -->
+  <text x="480" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">消息到期 ↓</text>
+
+  <rect x="100" y="285" width="330" height="90" rx="12" fill="#ffffff" stroke="#c0392b" filter="url(#sh)"/>
+  <text x="265" y="320" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">无 DLX：直接丢弃</text>
+  <text x="265" y="348" text-anchor="middle" font-size="12" fill="#45688c">消息永久消失，不可恢复</text>
+
+  <rect x="530" y="285" width="330" height="90" rx="12" fill="#ffffff" stroke="#2c7d4d" filter="url(#sh)"/>
+  <text x="695" y="320" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c7d4d">配 DLX：转死信队列</text>
+  <text x="695" y="348" text-anchor="middle" font-size="12" fill="#45688c">死信交换机 → 死信队列 → 兜底消费</text>
+
+  <line x1="480" y1="220" x2="265" y2="283" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="220" x2="695" y2="283" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 关键坑 -->
+  <rect x="60" y="400" width="840" height="70" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="430" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">重要坑：过期消息要「到队头」才被清理，不是到点立刻删</text>
+  <text x="480" y="454" text-anchor="middle" font-size="12" fill="#fdecdd">队头有长生命消息时，后面已过期的消息会继续占队列 → 影响延迟队列精度</text>
+
+  <text x="480" y="488" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">TTL + DLX 组合 = 延迟队列的实现基础（见 012）</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 内存碎片化</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">频繁增删不同大小的内存块，释放后留下用不上的空隙（RSS &gt; used_memory）</text>
+
+  <!-- 无碎片 -->
+  <text x="70" y="112" font-size="14" font-weight="700" fill="#14314f">紧凑无碎片</text>
+  <rect x="60" y="125" width="840" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="62" y="127" width="82" height="46" fill="url(#blue)"/>
+  <rect x="146" y="127" width="82" height="46" fill="url(#blue)"/>
+  <rect x="230" y="127" width="82" height="46" fill="url(#blue)"/>
+  <rect x="314" y="127" width="82" height="46" fill="url(#blue)"/>
+  <rect x="398" y="127" width="82" height="46" fill="url(#blue)"/>
+  <rect x="482" y="127" width="82" height="46" fill="url(#blue)"/>
+  <rect x="566" y="127" width="82" height="46" fill="url(#blue)"/>
+  <rect x="650" y="127" width="82" height="46" fill="url(#blue)"/>
+  <rect x="734" y="127" width="82" height="46" fill="url(#blue)"/>
+  <rect x="818" y="127" width="80" height="46" fill="url(#blue)"/>
+
+  <!-- 碎片 -->
+  <text x="70" y="235" font-size="14" font-weight="700" fill="#14314f">碎片化（有空隙）</text>
+  <rect x="60" y="248" width="840" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="62" y="250" width="82" height="46" fill="url(#blue)"/>
+  <rect x="146" y="250" width="82" height="46" fill="#ffffff" stroke="#e0a0a0" stroke-dasharray="4 3"/>
+  <rect x="230" y="250" width="82" height="46" fill="url(#blue)"/>
+  <rect x="314" y="250" width="82" height="46" fill="url(#blue)"/>
+  <rect x="398" y="250" width="82" height="46" fill="#ffffff" stroke="#e0a0a0" stroke-dasharray="4 3"/>
+  <rect x="482" y="250" width="82" height="46" fill="url(#blue)"/>
+  <rect x="566" y="250" width="82" height="46" fill="#ffffff" stroke="#e0a0a0" stroke-dasharray="4 3"/>
+  <rect x="650" y="250" width="82" height="46" fill="url(#blue)"/>
+  <rect x="734" y="250" width="82" height="46" fill="url(#blue)"/>
+  <rect x="818" y="250" width="80" height="46" fill="#ffffff" stroke="#e0a0a0" stroke-dasharray="4 3"/>
+  <text x="560" y="318" text-anchor="middle" font-size="12" fill="#c0392b">白色虚线格 = 碎片（释放后无法被大块复用）</text>
+
+  <!-- 对比 bar -->
+  <rect x="180" y="340" width="300" height="34" rx="8" fill="url(#green)" filter="url(#sh)"/>
+  <text x="330" y="362" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">used_memory（真实数据）</text>
+  <rect x="180" y="388" width="420" height="34" rx="8" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="390" y="410" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">used_memory_rss（物理占用，含碎片）</text>
+  <line x1="480" y1="388" x2="480" y2="422" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <text x="480" y="444" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">碎片率 = used_memory_rss / used_memory；&gt;1.5 需优化（activedefrag）</text>
+</svg>

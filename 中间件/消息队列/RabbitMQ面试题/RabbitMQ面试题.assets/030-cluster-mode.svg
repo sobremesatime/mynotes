@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">集群模式：普通 vs 镜像/仲裁 vs 跨集群</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">普通集群只共享元数据；镜像/仲裁共享消息副本；跨集群走 Federation/Shovel</text>
+
+  <!-- 普通集群 -->
+  <rect x="50" y="100" width="280" height="210" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="280" height="42" rx="14" fill="url(#blue)"/>
+  <rect x="50" y="120" width="280" height="22" fill="url(#blue)"/>
+  <text x="190" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">① 普通集群</text>
+  <text x="70" y="172" font-size="12" fill="#33475c">共享：元数据（Mnesia）</text>
+  <text x="70" y="196" font-size="12" fill="#33475c">消息：只在所在节点</text>
+  <text x="70" y="220" font-size="12" fill="#33475c">无冗余，节点宕机消息丢</text>
+  <text x="70" y="256" font-size="12" font-weight="700" fill="#1a5ca8">统一管理、易扩展</text>
+
+  <!-- 镜像/仲裁 -->
+  <rect x="340" y="100" width="280" height="210" rx="14" fill="#ffffff" stroke="#2c7d4d" filter="url(#sh)"/>
+  <rect x="340" y="100" width="280" height="42" rx="14" fill="url(#green)"/>
+  <rect x="340" y="120" width="280" height="22" fill="url(#green)"/>
+  <text x="480" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">② 镜像 / 仲裁集群</text>
+  <text x="360" y="172" font-size="12" fill="#33475c">共享：元数据 + 消息副本</text>
+  <text x="360" y="196" font-size="12" fill="#33475c">多副本，主挂自动切</text>
+  <text x="360" y="220" font-size="12" fill="#33475c">镜像=弱一致 / 仲裁=强一致</text>
+  <text x="360" y="256" font-size="12" font-weight="700" fill="#2c7d4d">高可用、数据安全</text>
+
+  <!-- 跨集群 -->
+  <rect x="630" y="100" width="280" height="210" rx="14" fill="#ffffff" stroke="#c76f23" filter="url(#sh)"/>
+  <rect x="630" y="100" width="280" height="42" rx="14" fill="url(#orange)"/>
+  <rect x="630" y="120" width="280" height="22" fill="url(#orange)"/>
+  <text x="770" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">③ 跨集群（异地）</text>
+  <text x="650" y="172" font-size="12" fill="#33475c">Federation：互联互通</text>
+  <text x="650" y="196" font-size="12" fill="#33475c">Shovel：单向搬运</text>
+  <text x="650" y="220" font-size="12" fill="#33475c">多机房/异地/迁移</text>
+  <text x="650" y="256" font-size="12" font-weight="700" fill="#c76f23">集群间消息转发</text>
+
+  <!-- 对比表 -->
+  <rect x="50" y="340" width="860" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="372" font-size="13.5" font-weight="700" fill="#1a5ca8">核心区分：</text>
+  <text x="90" y="398" font-size="12.5" fill="#33475c">• 普通集群：只共享元数据，不共享消息 → 无数据高可用</text>
+  <text x="90" y="422" font-size="12.5" fill="#33475c">• 镜像/仲裁集群：共享消息副本 → 数据高可用（仲裁队列是推荐）</text>
+  <text x="90" y="446" font-size="12.5" fill="#33475c">• Federation/Shovel：跨集群转发，不是同集群内的副本</text>
+
+  <text x="480" y="492" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">搭建：.erlang.cookie 统一认证 + join_cluster；节点分磁盘/内存两类</text>
+</svg>

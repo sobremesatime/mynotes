@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="430" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">int(11) 的 11 表示什么</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">11 是「显示宽度」：不改变存储和范围，只在 ZEROFILL 时补 0 用</text>
+
+  <!-- 左：存储 -->
+  <rect x="40" y="95" width="430" height="44" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="255" y="122" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">存储：与括号里的数字无关</text>
+  <rect x="40" y="150" width="430" height="176" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="255" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">int 固定占 4 字节</text>
+  <text x="255" y="216" text-anchor="middle" font-size="12.5" fill="#33475c">范围：-2147483648 ~ 2147483647</text>
+  <text x="255" y="246" text-anchor="middle" font-size="12.5" fill="#33475c">int(11) 与 int(3) 存储完全一样</text>
+  <text x="255" y="282" text-anchor="middle" font-size="12" fill="#45688c">11 不改变字节数，也不改变取值范围</text>
+  <text x="255" y="306" text-anchor="middle" font-size="12" fill="#45688c">int(3) 照样能存 12345</text>
+
+  <!-- 右：显示 -->
+  <rect x="490" y="95" width="430" height="44" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="705" y="122" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">显示：配合 ZEROFILL 才生效</text>
+  <rect x="490" y="150" width="430" height="176" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="705" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">存入数值 5</text>
+  <text x="705" y="216" text-anchor="middle" font-size="12.5" fill="#33475c">int(11) ZEROFILL → 00000000005</text>
+  <text x="705" y="246" text-anchor="middle" font-size="12.5" fill="#33475c">int(3) ZEROFILL → 005</text>
+  <text x="705" y="282" text-anchor="middle" font-size="12" fill="#45688c">不足 N 位时，左边补 0 到 N 位</text>
+  <text x="705" y="306" text-anchor="middle" font-size="12" fill="#45688c">底层存的仍是整数，只是显示补 0</text>
+
+  <text x="480" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">结论：int(11) 就是 int；11 只影响 ZEROFILL 显示，8.0.17 起已弃用</text>
+</svg>

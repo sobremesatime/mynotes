@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Controller 职责与 Failover</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">Controller 是集群「管家」，挂了通过 ZK 临时节点消失触发重选</text>
+
+  <!-- Controller 职责 -->
+  <rect x="40" y="100" width="420" height="170" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="250" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">Controller 职责</text>
+  <text x="62" y="154" font-size="12" fill="#33475c">① 监听 Broker 上下线</text>
+  <text x="62" y="178" font-size="12" fill="#33475c">② 分区 Leader 选举（ISR 选主）</text>
+  <text x="62" y="202" font-size="12" fill="#33475c">③ 副本分配与管理 ISR</text>
+  <text x="62" y="226" font-size="12" fill="#33475c">④ 维护并同步元数据</text>
+  <text x="62" y="252" font-size="10.5" fill="#7d8ba0">不处理业务数据读写</text>
+
+  <!-- ZK -->
+  <rect x="510" y="100" width="180" height="170" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="600" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">ZooKeeper</text>
+  <text x="600" y="154" text-anchor="middle" font-size="11" fill="#fdecdd">/controller 临时节点</text>
+  <text x="600" y="176" text-anchor="middle" font-size="11" fill="#fdecdd">存元数据</text>
+  <text x="600" y="198" text-anchor="middle" font-size="11" fill="#fdecdd">Watcher 监听</text>
+  <text x="600" y="238" text-anchor="middle" font-size="10.5" fill="#fdecdd">KRaft 模式由 Quorum 取代</text>
+
+  <line x1="460" y1="185" x2="508" y2="185" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- Failover -->
+  <rect x="40" y="300" width="880" height="130" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="326" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">Controller 挂了 → 重新选举（Failover）</text>
+  <text x="80" y="352" font-size="12" fill="#45688c">① Controller 会话超时，/controller 临时节点消失</text>
+  <text x="80" y="374" font-size="12" fill="#45688c">② 其他 Broker 通过 Watcher 感知节点变化 → 抢着创建新 /controller 节点</text>
+  <text x="80" y="396" font-size="12" fill="#45688c">③ 第一个抢到的 Broker 成为新 Controller → 从 ZK 读元数据、重建状态、继续管理</text>
+
+  <text x="480" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">单 Controller 是潜在瓶颈；KRaft 用 Controller Quorum 解决</text>
+</svg>

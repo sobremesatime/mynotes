@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 内存淘汰策略分类</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">内存达到 maxmemory 后，按 maxmemory-policy 配置的策略淘汰 key（共 8 种）</text>
+
+  <rect x="110" y="96" width="740" height="44" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">内存达到 maxmemory → 触发淘汰？</text>
+
+  <line x1="330" y1="140" x2="280" y2="200" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="285" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">不淘汰</text>
+  <line x1="630" y1="140" x2="680" y2="170" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="700" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">淘汰</text>
+
+  <!-- noeviction -->
+  <rect x="60" y="200" width="220" height="70" rx="12" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="170" y="230" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">noeviction（默认）</text>
+  <text x="170" y="254" text-anchor="middle" font-size="12" fill="#e6ebf1">不淘汰，写命令报 OOM</text>
+
+  <!-- 范围 -->
+  <rect x="330" y="180" width="560" height="28" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="610" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">按作用范围分：allkeys（所有 key）/ volatile（仅有过期时间的 key）</text>
+
+  <!-- allkeys-lru -->
+  <rect x="330" y="224" width="170" height="64" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="415" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">allkeys-lru</text>
+  <text x="415" y="274" text-anchor="middle" font-size="11.5" fill="#dff3e7">所有 key · LRU</text>
+
+  <!-- allkeys-lfu -->
+  <rect x="525" y="224" width="170" height="64" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="610" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">allkeys-lfu</text>
+  <text x="610" y="274" text-anchor="middle" font-size="11.5" fill="#dff3e7">所有 key · LFU（4.0+）</text>
+
+  <!-- allkeys-random -->
+  <rect x="720" y="224" width="170" height="64" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="805" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">allkeys-random</text>
+  <text x="805" y="274" text-anchor="middle" font-size="11.5" fill="#dff3e7">所有 key · 随机</text>
+
+  <!-- volatile-lru -->
+  <rect x="330" y="308" width="170" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="415" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">volatile-lru</text>
+  <text x="415" y="358" text-anchor="middle" font-size="11.5" fill="#45688c">过期 key · LRU</text>
+
+  <!-- volatile-lfu -->
+  <rect x="525" y="308" width="170" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="610" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">volatile-lfu</text>
+  <text x="610" y="358" text-anchor="middle" font-size="11.5" fill="#45688c">过期 key · LFU（4.0+）</text>
+
+  <!-- volatile-random -->
+  <rect x="720" y="308" width="170" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="805" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">volatile-random</text>
+  <text x="805" y="358" text-anchor="middle" font-size="11.5" fill="#45688c">过期 key · 随机</text>
+
+  <!-- volatile-ttl -->
+  <rect x="330" y="392" width="365" height="64" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="512" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">volatile-ttl</text>
+  <text x="512" y="442" text-anchor="middle" font-size="11.5" fill="#45688c">过期 key · 优先淘汰剩余 TTL 更短的</text>
+
+  <text x="480" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">LRU 看「最近使用时间」，LFU 看「使用频率」；缓存场景首选 allkeys-lru / allkeys-lfu</text>
+  <text x="480" y="528" text-anchor="middle" font-size="12" fill="#45688c">淘汰是写命令执行前的惰性触发，随机采样 maxmemory-samples（默认 5）个 key 比较</text>
+</svg>

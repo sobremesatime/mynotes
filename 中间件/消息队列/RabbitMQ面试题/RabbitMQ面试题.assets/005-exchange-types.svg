@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">四种交换机类型：路由规则对比</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">同一消息在不同交换机下，会投递给不同的队列</text>
+
+  <!-- Direct -->
+  <rect x="50" y="100" width="420" height="90" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="420" height="40" rx="14" fill="url(#blue)"/>
+  <rect x="50" y="118" width="420" height="22" fill="url(#blue)"/>
+  <text x="260" y="127" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Direct：精确匹配</text>
+  <text x="70" y="172" font-size="12" fill="#33475c">路由键 == 绑定键 才投递（如 error → error）</text>
+
+  <!-- Topic -->
+  <rect x="490" y="100" width="420" height="90" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="490" y="100" width="420" height="40" rx="14" fill="url(#green)"/>
+  <rect x="490" y="118" width="420" height="22" fill="url(#green)"/>
+  <text x="700" y="127" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Topic：通配符模糊匹配</text>
+  <text x="510" y="172" font-size="12" fill="#33475c">* 匹配一个单词，# 匹配零或多个（order.* → order.create）</text>
+
+  <!-- Fanout -->
+  <rect x="50" y="210" width="420" height="90" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="210" width="420" height="40" rx="14" fill="url(#orange)"/>
+  <rect x="50" y="228" width="420" height="22" fill="url(#orange)"/>
+  <text x="260" y="237" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Fanout：广播</text>
+  <text x="70" y="282" font-size="12" fill="#33475c">忽略路由键，投给所有绑定队列</text>
+
+  <!-- Headers -->
+  <rect x="490" y="210" width="420" height="90" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="490" y="210" width="420" height="40" rx="14" fill="url(#gray)"/>
+  <rect x="490" y="228" width="420" height="22" fill="url(#gray)"/>
+  <text x="700" y="237" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Headers：按消息头匹配</text>
+  <text x="510" y="282" font-size="12" fill="#33475c">不看路由键，按 header 键值对（all/any）</text>
+
+  <!-- 选型 -->
+  <rect x="50" y="330" width="860" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="362" font-size="14" font-weight="700" fill="#1a5ca8">怎么选？</text>
+  <text x="90" y="392" font-size="12.5" fill="#33475c">• 一条消息只给一个队列、规则明确 → direct</text>
+  <text x="90" y="416" font-size="12.5" fill="#33475c">• 按主题/层级灵活路由（日志级别、订单事件）→ topic（最灵活、最常用）</text>
+  <text x="90" y="440" font-size="12.5" fill="#33475c">• 广播给所有下游（配置下发）→ fanout</text>
+  <text x="90" y="464" font-size="12.5" fill="#33475c">• 复杂 header 条件 → headers（性能差，几乎不用）</text>
+
+  <text x="480" y="510" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">记忆点：direct 精确、topic 通配、fanout 广播、headers 按 header</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Kafka 集群扩缩容流程</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">扩容：加 Broker 迁副本；缩容：先迁走再下线</text>
+
+  <!-- 扩容 -->
+  <rect x="40" y="100" width="420" height="180" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="250" y="126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c7d4d">扩容</text>
+  <text x="62" y="152" font-size="12" fill="#33475c">① 新增 Broker 节点并接入集群</text>
+  <text x="62" y="176" font-size="12" fill="#33475c">② 用 reassign 工具生成迁移计划</text>
+  <text x="62" y="200" font-size="12" fill="#33475c">③ 把部分分区副本迁到新 Broker</text>
+  <text x="62" y="224" font-size="12" fill="#33475c">④ 优先副本选举，均衡 Leader</text>
+  <text x="62" y="252" font-size="11" fill="#7d8ba0">新 Broker 不会自动承接分区</text>
+  <text x="62" y="270" font-size="11" fill="#7d8ba0">迁移可限流 replica.throttled.rate</text>
+
+  <line x1="460" y1="190" x2="500" y2="190" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 缩容 -->
+  <rect x="510" y="100" width="410" height="180" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="715" y="126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c76f23">缩容</text>
+  <text x="532" y="152" font-size="12" fill="#33475c">① 把目标 Broker 上的副本全部迁走</text>
+  <text x="532" y="176" font-size="12" fill="#33475c">② 确认该 Broker 已无副本</text>
+  <text x="532" y="200" font-size="12" fill="#33475c">③ 优雅停止 Broker，摘除节点</text>
+  <text x="532" y="228" font-size="11.5" fill="#c0392b">不能直接关：否则副本丢失/ISR 缩小</text>
+  <text x="532" y="252" font-size="11" fill="#7d8ba0">缩容后关注 Leader 分布</text>
+
+  <!-- 三种手段 -->
+  <rect x="40" y="310" width="880" height="110" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="70" y="336" font-size="12.5" font-weight="700" fill="#33475c">三种扩展手段</text>
+  <rect x="70" y="350" width="250" height="44" rx="8" fill="url(#blue)"/>
+  <text x="195" y="370" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">加 Broker</text>
+  <text x="195" y="387" text-anchor="middle" font-size="9.5" fill="#d7e8fa">扩容存储与算力</text>
+  <rect x="340" y="350" width="250" height="44" rx="8" fill="url(#green)"/>
+  <text x="465" y="370" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">加分区</text>
+  <text x="465" y="387" text-anchor="middle" font-size="9.5" fill="#dff3e7">提升并行度（只增不减）</text>
+  <rect x="610" y="350" width="250" height="44" rx="8" fill="url(#orange)"/>
+  <text x="735" y="370" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">加消费者</text>
+  <text x="735" y="387" text-anchor="middle" font-size="9.5" fill="#fdecdd">消费吞吐（≤ 分区数）</text>
+
+  <text x="480" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">扩容信号：lag 增大 / 磁盘高 / CPU 满 / 分区不够</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="490" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">数据模型：一条时间序列的组成</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">指标名 + 标签集 → 唯一标识一条序列；每个 (时间戳, 数值) 就是一个样本</text>
+
+  <!-- 示例文本 -->
+  <rect x="40" y="100" width="880" height="76" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="56" y="114" width="848" height="48" rx="10" fill="#eef3f9"/>
+  <text x="480" y="145" text-anchor="middle" font-size="16"><tspan fill="#1a5ca8">http_requests_total</tspan><tspan fill="#33475c">{</tspan><tspan fill="#2c7d4d">method="GET", status="200"</tspan><tspan fill="#33475c">}</tspan><tspan fill="#c76f23"> 1027</tspan><tspan fill="#5a6a82"> @ 2026-10-15T10:00:00Z</tspan></text>
+
+  <!-- 拆解卡片 -->
+  <rect x="40" y="210" width="197" height="130" rx="13" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="210" width="6" height="130" rx="3" fill="#1a5ca8"/>
+  <text x="66" y="248" font-size="13.5" font-weight="700" fill="#14314f">① 指标名 metric</text>
+  <text x="66" y="276" font-size="12" fill="#45688c">描述「测的是什么」</text>
+  <text x="66" y="300" font-size="12" fill="#45688c">如 http_requests_total</text>
+  <text x="66" y="324" font-size="12" fill="#45688c">查询时按名筛选</text>
+
+  <rect x="267" y="210" width="197" height="130" rx="13" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="267" y="210" width="6" height="130" rx="3" fill="#2c7d4d"/>
+  <text x="293" y="248" font-size="13.5" font-weight="700" fill="#14314f">② 标签 label</text>
+  <text x="293" y="276" font-size="12" fill="#45688c">维度键值对，可多组</text>
+  <text x="293" y="300" font-size="12" fill="#45688c">method / status</text>
+  <text x="293" y="324" font-size="12" fill="#45688c">指标名+标签=一条序列</text>
+
+  <rect x="494" y="210" width="197" height="130" rx="13" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="494" y="210" width="6" height="130" rx="3" fill="#c76f23"/>
+  <text x="520" y="248" font-size="13.5" font-weight="700" fill="#14314f">③ 数值 value</text>
+  <text x="520" y="276" font-size="12" fill="#45688c">当前时刻 sample 的值</text>
+  <text x="520" y="300" font-size="12" fill="#45688c">Counter 是累计值 1027</text>
+  <text x="520" y="324" font-size="12" fill="#45688c">随时间不断追加新点</text>
+
+  <rect x="721" y="210" width="197" height="130" rx="13" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="721" y="210" width="6" height="130" rx="3" fill="#5a6a82"/>
+  <text x="747" y="248" font-size="13.5" font-weight="700" fill="#14314f">④ 时间戳 time</text>
+  <text x="747" y="276" font-size="12" fill="#45688c">样本的时间坐标</text>
+  <text x="747" y="300" font-size="12" fill="#45688c">精度到秒 / 毫秒</text>
+  <text x="747" y="324" font-size="12" fill="#45688c">时间戳+数值=一个样本</text>
+
+  <!-- 时间序列 -->
+  <text x="480" y="372" text-anchor="middle" font-size="13" fill="#45688c">同一条时间序列：指标名与标签固定，value 随时间不断追加样本</text>
+  <rect x="40" y="390" width="197" height="48" rx="10" fill="#dbeafe"/>
+  <text x="138" y="420" text-anchor="middle" font-size="13" fill="#1a5ca8">10:00  →  1027</text>
+  <rect x="267" y="390" width="197" height="48" rx="10" fill="#dbeafe"/>
+  <text x="365" y="420" text-anchor="middle" font-size="13" fill="#1a5ca8">10:01  →  1105</text>
+  <rect x="494" y="390" width="197" height="48" rx="10" fill="#dbeafe"/>
+  <text x="592" y="420" text-anchor="middle" font-size="13" fill="#1a5ca8">10:02  →  1193</text>
+  <rect x="721" y="390" width="197" height="48" rx="10" fill="#dbeafe"/>
+  <text x="819" y="420" text-anchor="middle" font-size="13" fill="#1a5ca8">10:03  →  1280</text>
+
+  <text x="480" y="468" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5a41"># 每个 (timestamp, value) 就是一个 sample（样本），序列的连续样本构成可查询的曲线</text>
+</svg>

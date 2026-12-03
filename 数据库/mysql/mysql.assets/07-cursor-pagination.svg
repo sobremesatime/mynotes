@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e05b5b"/><stop offset="1" stop-color="#c0392b"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="450" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">LIMIT OFFSET vs 游标 Cursor 分页</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">OFFSET 越大越慢；游标用索引直接定位，深分页不退化</text>
+
+  <!-- 左：OFFSET -->
+  <rect x="40" y="96" width="420" height="300" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="96" width="420" height="46" rx="14" fill="url(#gray)"/>
+  <rect x="40" y="128" width="420" height="14" fill="url(#gray)"/>
+  <text x="250" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">LIMIT 100000, 20</text>
+
+  <rect x="70" y="172" width="360" height="30" rx="8" fill="url(#red)"/>
+  <text x="250" y="192" text-anchor="middle" font-size="12" fill="#ffffff">扫描并丢弃前 100000 行</text>
+  <rect x="70" y="206" width="360" height="22" rx="8" fill="url(#green)"/>
+  <text x="250" y="222" text-anchor="middle" font-size="11.5" fill="#ffffff">返回 20 行</text>
+
+  <text x="250" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">必须从第 1 行数到第 100000 行</text>
+  <text x="250" y="292" text-anchor="middle" font-size="12.5" fill="#45688c">扫描了 100020 行，只返回 20 行</text>
+  <text x="250" y="316" text-anchor="middle" font-size="12.5" fill="#45688c">offset 越大越慢，数据变动会重复</text>
+
+  <!-- 右：游标 -->
+  <rect x="500" y="96" width="420" height="300" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="500" y="96" width="420" height="46" rx="14" fill="url(#green)"/>
+  <rect x="500" y="128" width="420" height="14" fill="url(#green)"/>
+  <text x="710" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">WHERE id &gt; 100000 LIMIT 20</text>
+
+  <rect x="530" y="172" width="360" height="30" rx="8" fill="#e8f0fb" stroke="#c8dcf2"/>
+  <text x="710" y="192" text-anchor="middle" font-size="12" fill="#45688c">索引直接定位到 id=100000 之后</text>
+  <rect x="530" y="206" width="360" height="22" rx="8" fill="url(#green)"/>
+  <text x="710" y="222" text-anchor="middle" font-size="11.5" fill="#ffffff">只扫描 20 行</text>
+
+  <text x="710" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">O(1) 定位，只取目标行</text>
+  <text x="710" y="292" text-anchor="middle" font-size="12.5" fill="#45688c">性能稳定，不随翻页深度退化</text>
+  <text x="710" y="316" text-anchor="middle" font-size="12.5" fill="#45688c">数据变动时不重复、不跳行</text>
+
+  <text x="480" y="424" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">游标代价：不能随意跳页，排序键需唯一且稳定（如 id 或复合键）</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">哨兵架构与故障转移流程</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">哨兵集群监控主从，主节点故障后自动选新主并切换</text>
+
+  <!-- 哨兵 -->
+  <rect x="60" y="96" width="840" height="70" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">哨兵集群（多个哨兵，通常奇数个 ≥3，Raft 选 Leader）</text>
+  <text x="480" y="150" text-anchor="middle" font-size="12" fill="#d7e8fa">定期 PING 监控 → SDOWN（单个超时）→ ODOWN（quorum 多数票）</text>
+
+  <!-- 主节点 -->
+  <rect x="60" y="220" width="250" height="80" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="185" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">主节点 Master</text>
+  <text x="185" y="280" text-anchor="middle" font-size="12" fill="#dff3e7">故障 → 客观下线</text>
+
+  <!-- 从节点1 -->
+  <rect x="355" y="220" width="250" height="80" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">从节点 Slave 1</text>
+  <text x="480" y="280" text-anchor="middle" font-size="12" fill="#45688c">offset 最大 → 当选新主</text>
+
+  <!-- 从节点2 -->
+  <rect x="650" y="220" width="250" height="80" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="775" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">从节点 Slave 2</text>
+  <text x="775" y="280" text-anchor="middle" font-size="12" fill="#45688c">slaveof 新主</text>
+
+  <line x1="480" y1="166" x2="185" y2="218" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="166" x2="480" y2="218" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="166" x2="775" y2="218" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="300" y="200" text-anchor="middle" font-size="11.5" fill="#1a5ca8">监控</text>
+  <text x="660" y="200" text-anchor="middle" font-size="11.5" fill="#1a5ca8">监控</text>
+
+  <!-- 选主流程 -->
+  <rect x="60" y="340" width="840" height="52" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="362" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">选主规则：过滤下线/断连 → slave-priority 越小 → offset 越大 → runid 越小</text>
+  <text x="480" y="382" text-anchor="middle" font-size="11.5" fill="#fdecdd">Leader 哨兵执行：提升新主 → 其余从节点复制新主 → 通知客户端</text>
+
+  <rect x="60" y="420" width="840" height="60" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="448" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">客户端连接哨兵获取主节点地址（配置中心 + 发布订阅通知切换）</text>
+  <text x="480" y="470" text-anchor="middle" font-size="11.5" fill="#dff3e7">SENTINEL get-master-addr-by-name / 订阅 +switch-master 事件</text>
+
+  <line x1="185" y1="300" x2="480" y2="336" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <text x="330" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#2c7d4d">提升</text>
+
+  <text x="480" y="506" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">哨兵解决「自动故障切换」；数据分片 / 水平扩容要交给 Redis Cluster</text>
+</svg>

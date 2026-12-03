@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">批量发送与批量消费</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">批量摊薄网络/IO 开销，是 Kafka 高吞吐的关键</text>
+
+  <!-- 发送端 -->
+  <rect x="40" y="100" width="430" height="190" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="255" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">批量发送（Producer）</text>
+  <rect x="62" y="140" width="150" height="50" rx="8" fill="url(#green)"/>
+  <text x="137" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">攒批缓冲</text>
+  <text x="137" y="181" text-anchor="middle" font-size="9.5" fill="#dff3e7">多条消息成批</text>
+  <rect x="300" y="140" width="150" height="50" rx="8" fill="url(#blue)"/>
+  <text x="375" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Broker</text>
+  <text x="375" y="181" text-anchor="middle" font-size="9.5" fill="#d7e8fa">一次写一批</text>
+  <line x1="212" y1="165" x2="298" y2="165" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="62" y="222" font-size="11.5" fill="#33475c">batch.size（16KB）→ 空间阈值</text>
+  <text x="62" y="244" font-size="11.5" fill="#33475c">linger.ms（0ms）→ 时间阈值</text>
+  <text x="62" y="266" font-size="11.5" fill="#33475c">谁先满足谁发；buffer.memory=32MB</text>
+  <text x="62" y="286" font-size="10.5" fill="#7d8ba0">compression.type 整批压缩</text>
+
+  <!-- 消费端 -->
+  <rect x="500" y="100" width="420" height="190" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="710" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">批量消费（Consumer）</text>
+  <rect x="522" y="140" width="150" height="50" rx="8" fill="url(#blue)"/>
+  <text x="597" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Broker</text>
+  <text x="597" y="181" text-anchor="middle" font-size="9.5" fill="#d7e8fa">返回一批</text>
+  <rect x="740" y="140" width="160" height="50" rx="8" fill="url(#orange)"/>
+  <text x="820" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">poll 一次拉多条</text>
+  <text x="820" y="181" text-anchor="middle" font-size="9.5" fill="#fdecdd">批量处理</text>
+  <line x1="672" y1="165" x2="738" y2="165" stroke="#4a7ba8" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="522" y="222" font-size="11.5" fill="#33475c">max.poll.records（500）→ 条数</text>
+  <text x="522" y="244" font-size="11.5" fill="#33475c">fetch.min.bytes（1）→ 攒够字节</text>
+  <text x="522" y="266" font-size="11.5" fill="#33475c">fetch.max.wait.ms（500ms）→ 最多等</text>
+  <text x="522" y="286" font-size="10.5" fill="#7d8ba0">max.partition.fetch.bytes 限单分区字节</text>
+
+  <text x="480" y="330" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">核心价值：一次网络/IO 处理多条，摊薄单条开销</text>
+
+  <rect x="40" y="356" width="880" height="74" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="70" y="384" font-size="12" fill="#45688c">高吞吐：调大批量参数；低延迟：调小 linger.ms / 批量大小</text>
+  <text x="70" y="406" font-size="12" fill="#c0392b">注意：批量过大 → 延迟上升、单次处理超 max.poll.interval 触发 Rebalance</text>
+
+  <text x="480" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">批量 + 压缩 + 顺序写 + 零拷贝 = Kafka 高吞吐</text>
+</svg>

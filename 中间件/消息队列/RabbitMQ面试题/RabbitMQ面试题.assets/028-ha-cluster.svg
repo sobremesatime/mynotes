@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">高可用集群架构</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">客户端 → LB → 集群多节点 → 队列多副本，四层配合</text>
+
+  <!-- 客户端 -->
+  <rect x="40" y="110" width="180" height="80" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="130" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">生产者 / 消费者</text>
+  <text x="130" y="176" text-anchor="middle" font-size="11.5" fill="#dff3e7">不直连节点，连 LB</text>
+
+  <!-- LB -->
+  <rect x="290" y="110" width="200" height="80" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="390" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">负载均衡 LB</text>
+  <text x="390" y="174" text-anchor="middle" font-size="11.5" fill="#d7e8fa">HAProxy / Nginx / 云 LB</text>
+
+  <line x1="220" y1="150" x2="288" y2="150" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 集群节点 -->
+  <rect x="560" y="95" width="360" height="115" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="740" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">集群（3 节点，奇数）</text>
+  <rect x="580" y="135" width="95" height="55" rx="8" fill="url(#green)"/>
+  <text x="628" y="160" text-anchor="80" font-size="11" font-weight="700" fill="#ffffff">节点 1</text>
+  <rect x="693" y="135" width="95" height="55" rx="8" fill="url(#orange)"/>
+  <text x="741" y="160" text-anchor="80" font-size="11" font-weight="700" fill="#ffffff">节点 2</text>
+  <rect x="806" y="135" width="95" height="55" rx="8" fill="url(#blue)"/>
+  <text x="854" y="160" text-anchor="80" font-size="11" font-weight="700" fill="#ffffff">节点 3</text>
+
+  <line x1="490" y1="150" x2="558" y2="150" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 队列副本 -->
+  <rect x="290" y="250" width="630" height="120" rx="14" fill="#ffffff" stroke="#2c7d4d" filter="url(#sh)"/>
+  <text x="605" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">队列多副本（仲裁队列 / 镜像队列）</text>
+  <rect x="320" y="300" width="180" height="50" rx="8" fill="url(#blue)"/>
+  <text x="410" y="325" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">主副本（节点1）</text>
+  <rect x="525" y="300" width="180" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="615" y="325" text-anchor="middle" font-size="11.5" fill="#33475c">副本（节点2）</text>
+  <rect x="730" y="300" width="180" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="820" y="325" text-anchor="middle" font-size="11.5" fill="#33475c">副本（节点3）</text>
+
+  <line x1="480" y1="210" x2="480" y2="248" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 结论 -->
+  <rect x="40" y="410" width="880" height="80" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="440" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">单节点/单队列宕机 → 副本自动切主 → 客户端通过 LB 无感知</text>
+  <text x="480" y="466" text-anchor="middle" font-size="12" fill="#d7e8fa">跨机房再加 Federation/Shovel；脑裂靠仲裁队列多数派或 partition handling</text>
+
+  <text x="480" y="504" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">集群本身不复制消息，数据高可用必须靠队列多副本</text>
+</svg>

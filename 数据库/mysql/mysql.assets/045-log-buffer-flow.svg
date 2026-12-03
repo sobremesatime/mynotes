@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Log Buffer 与 redo log 落盘流程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">事务产生 redo log → 先写内存 Log Buffer → 按时机批量刷到磁盘 redo log 文件</text>
+
+  <!-- 事务 -->
+  <rect x="70" y="100" width="220" height="80" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="180" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">事务执行（UPDATE）</text>
+  <text x="180" y="160" text-anchor="middle" font-size="12" fill="#d7e8fa">产生 redo log 记录</text>
+
+  <!-- 内存 Log Buffer -->
+  <rect x="370" y="100" width="220" height="80" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">内存 Log Buffer</text>
+  <text x="480" y="156" text-anchor="middle" font-size="12" fill="#fbe6d2">innodb_log_buffer_size</text>
+
+  <!-- redo log 文件 -->
+  <rect x="670" y="100" width="220" height="80" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="780" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">磁盘 redo log 文件</text>
+  <text x="780" y="156" text-anchor="middle" font-size="12" fill="#dff3e7">ib_logfile0 / ib_logfile1</text>
+
+  <!-- 箭头 -->
+  <line x1="290" y1="140" x2="368" y2="140" stroke="#c76f23" stroke-width="3" marker-end="url(#aro)"/>
+  <text x="330" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#c76f23">写日志</text>
+
+  <line x1="590" y1="140" x2="668" y2="140" stroke="#2c7d4d" stroke-width="3" marker-end="url(#arg)"/>
+  <text x="630" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#2c7d4d">flush 刷盘</text>
+
+  <!-- 刷盘时机 -->
+  <rect x="110" y="230" width="740" height="110" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#33475c">Log Buffer 刷盘的四个时机</text>
+
+  <text x="150" y="292" font-size="13" fill="#33475c">① 事务提交时</text>
+  <text x="150" y="316" font-size="12" fill="#45688c">innodb_flush_log_at_trx_commit</text>
+
+  <text x="360" y="292" font-size="13" fill="#33475c">② Buffer 空间不足</text>
+  <text x="360" y="316" font-size="12" fill="#45688c">约写满一半时强制刷盘</text>
+
+  <text x="575" y="292" font-size="13" fill="#33475c">③ 每秒一次</text>
+  <text x="575" y="316" font-size="12" fill="#45688c">master thread 后台刷</text>
+
+  <text x="760" y="292" font-size="13" fill="#33475c">④ checkpoint 时</text>
+  <text x="760" y="316" font-size="12" fill="#45688c">推进前保证日志落盘</text>
+
+  <!-- 参数说明 -->
+  <line x1="320" y1="210" x2="320" y2="230" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <text x="480" y="376" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">flush_log_at_trx_commit = 0 / 1 / 2</text>
+  <text x="480" y="400" text-anchor="middle" font-size="12.5" fill="#33475c">0：每秒刷一次　｜　1：每次提交都刷盘（默认，最安全）　｜　2：写到 OS 缓存，每秒刷盘</text>
+
+  <text x="480" y="440" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">WAL：先写日志（顺序写）再写数据（随机写），既快又能崩溃恢复</text>
+</svg>

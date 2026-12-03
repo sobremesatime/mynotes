@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">消息堆积：原因与应对</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">根因是「生产速度 > 消费速度」，治本在提消费能力，配合限流与监控</text>
+
+  <!-- 原因 -->
+  <rect x="50" y="100" width="420" height="150" rx="14" fill="#ffffff" stroke="#c0392b" filter="url(#sh)"/>
+  <rect x="50" y="100" width="420" height="42" rx="14" fill="#c0392b"/>
+  <rect x="50" y="120" width="420" height="22" fill="#c0392b"/>
+  <text x="260" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">堆积原因</text>
+  <text x="70" y="172" font-size="12.5" fill="#33475c">消费者处理慢（下游慢/SQL 慢）</text>
+  <text x="70" y="198" font-size="12.5" fill="#33475c">消费者数量不足 / 故障离线</text>
+  <text x="70" y="224" font-size="12.5" fill="#33475c">突发流量瞬时涌入</text>
+
+  <!-- 方案 -->
+  <rect x="490" y="100" width="420" height="150" rx="14" fill="#ffffff" stroke="#2c7d4d" filter="url(#sh)"/>
+  <rect x="490" y="100" width="420" height="42" rx="14" fill="url(#green)"/>
+  <rect x="490" y="120" width="420" height="22" fill="url(#green)"/>
+  <text x="700" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">治本方案（消费端）</text>
+  <text x="510" y="172" font-size="12.5" fill="#33475c">增加消费者数量（并行消费）</text>
+  <text x="510" y="198" font-size="12.5" fill="#33475c">优化消费逻辑 / 异步批量</text>
+  <text x="510" y="224" font-size="12.5" fill="#33475c">调 prefetch 让消费者吃饱不撑</text>
+
+  <!-- 辅助 -->
+  <rect x="50" y="270" width="420" height="120" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="270" width="420" height="42" rx="14" fill="url(#blue)"/>
+  <rect x="50" y="290" width="420" height="22" fill="url(#blue)"/>
+  <text x="260" y="298" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">Broker 端配置</text>
+  <text x="70" y="342" font-size="12.5" fill="#33475c">惰性队列 lazy：堆积不撑爆内存</text>
+  <text x="70" y="368" font-size="12.5" fill="#33475c">x-max-length：超限丢弃/转死信</text>
+
+  <rect x="490" y="270" width="420" height="120" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="490" y="270" width="420" height="42" rx="14" fill="url(#orange)"/>
+  <rect x="490" y="290" width="420" height="22" fill="url(#orange)"/>
+  <text x="700" y="298" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">生产端 + 监控</text>
+  <text x="510" y="342" font-size="12.5" fill="#33475c">生产者限流/降级（源头控速）</text>
+  <text x="510" y="368" font-size="12.5" fill="#33475c">监控队列深度/速率，超阈值告警</text>
+
+  <!-- 结论 -->
+  <rect x="50" y="410" width="860" height="80" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="442" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">关键：别等堆积爆了再救，要在早期靠监控告警介入</text>
+  <text x="480" y="468" text-anchor="middle" font-size="12" fill="#d7e8fa">堆积已发生：先扩消费端 → 降级跳过/转死信 → 惰性队列防 OOM</text>
+
+  <text x="480" y="506" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">加消费者有上限，瓶颈可能在下游系统，要整体优化</text>
+</svg>

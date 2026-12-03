@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">队列最大长度与溢出策略</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">x-max-length / x-max-length-bytes 限容量，满了按 x-overflow 处理</text>
+
+  <!-- 生产者 -->
+  <rect x="40" y="130" width="170" height="80" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="125" y="166" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">生产者</text>
+  <text x="125" y="190" text-anchor="middle" font-size="11.5" fill="#dff3e7">持续发消息</text>
+
+  <!-- 队列 -->
+  <rect x="280" y="110" width="280" height="130" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="420" y="145" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">队列（满了！）</text>
+  <text x="420" y="172" text-anchor="middle" font-size="11.5" fill="#d7e8fa">x-max-length = N 条</text>
+  <text x="420" y="196" text-anchor="middle" font-size="11.5" fill="#d7e8fa">x-max-length-bytes = M 字节</text>
+  <text x="420" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fdecdd">已达上限 → 触发 x-overflow</text>
+
+  <line x1="210" y1="170" x2="278" y2="170" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 两种策略 -->
+  <rect x="620" y="100" width="300" height="80" rx="12" fill="#ffffff" stroke="#c76f23" filter="url(#sh)"/>
+  <text x="770" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">drop-head（默认）</text>
+  <text x="770" y="158" text-anchor="middle" font-size="11.5" fill="#45688c">丢队头最旧消息，给新消息腾位</text>
+
+  <rect x="620" y="200" width="300" height="80" rx="12" fill="#ffffff" stroke="#2c7d4d" filter="url(#sh)"/>
+  <text x="770" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">reject-publish</text>
+  <text x="770" y="258" text-anchor="middle" font-size="11.5" fill="#45688c">拒绝新消息，新消息转死信</text>
+
+  <line x1="560" y1="160" x2="618" y2="145" stroke="#c76f23" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="560" y1="180" x2="618" y2="235" stroke="#2c7d4d" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 死信 -->
+  <rect x="620" y="320" width="300" height="70" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="770" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">配 DLX → 溢出消息进死信队列</text>
+  <text x="770" y="374" text-anchor="middle" font-size="11.5" fill="#fdecdd">可追踪、可重放，不无声消失</text>
+
+  <line x1="770" y1="280" x2="770" y2="318" stroke="#c76f23" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 结论 -->
+  <rect x="40" y="420" width="880" height="60" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="448" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">防无限堆积：限容量 + 溢出策略 + 死信兜底</text>
+  <text x="480" y="470" text-anchor="middle" font-size="11.5" fill="#d7e8fa">不配 DLX 时，drop-head 丢的消息永久消失</text>
+
+  <text x="480" y="494" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">max-length 按数量/容量，TTL 按时间，两者维度不同可叠加</text>
+</svg>

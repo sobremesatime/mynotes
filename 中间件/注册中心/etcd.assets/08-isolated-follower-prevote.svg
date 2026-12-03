@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <filter id="sh8" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar8" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="490" rx="18" fill="url(#bg8)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">孤立 Follower 拉票会被拒绝吗？</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">基础 Raft 会被搅乱换届；etcd 用 Pre-Vote 让少数派空转、多数派不受影响</text>
+
+  <rect x="200" y="110" width="700" height="140" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh8)"/>
+  <text x="228" y="136" font-size="12.5" fill="#45688c">Etcd 集群（4 节点，多数派 L + F1 + F2 仍存活）</text>
+
+  <rect x="225" y="155" width="185" height="70" rx="13" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="317" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#1a5ca8">Leader L</text>
+  <text x="317" y="210" text-anchor="middle" font-size="12" fill="#45688c">正常处理写请求</text>
+
+  <rect x="455" y="155" width="185" height="70" rx="13" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="547" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#2c5a41">Follower ①</text>
+  <text x="547" y="210" text-anchor="middle" font-size="12" fill="#45688c">正常收到心跳</text>
+
+  <rect x="685" y="155" width="185" height="70" rx="13" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="777" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#2c5a41">Follower ②</text>
+  <text x="777" y="210" text-anchor="middle" font-size="12" fill="#45688c">正常收到心跳</text>
+
+  <rect x="90" y="300" width="220" height="110" rx="14" fill="#fdecea" stroke="#f0b4b0" filter="url(#sh8)"/>
+  <text x="200" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b">Follower ③</text>
+  <text x="200" y="362" text-anchor="middle" font-size="12.5" fill="#c0392b">网络隔离，收不到心跳</text>
+  <text x="200" y="388" text-anchor="middle" font-size="12.5" fill="#45688c">→ 超时发起 Pre-Vote 试探</text>
+
+  <line x1="150" y1="300" x2="316" y2="250" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar8)"/>
+  <line x1="200" y1="300" x2="546" y2="250" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar8)"/>
+  <line x1="250" y1="300" x2="776" y2="250" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar8)"/>
+
+  <text x="480" y="444" text-anchor="middle" font-size="13.5" fill="#33475c">L、F1、F2 都刚收到 Leader 心跳 → 对 Pre-Vote 一律回复「拒绝」</text>
+  <text x="480" y="468" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5a41">结果：③ 拿不到预投票多数，不触发换届，L 继续当 Leader</text>
+</svg>

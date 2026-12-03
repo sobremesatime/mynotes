@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Buffer Pool 结构与读写流程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">数据先读内存缓冲池，miss 才读磁盘；写先改内存 + 记 redo log 异步刷盘</text>
+
+  <!-- Buffer Pool -->
+  <rect x="60" y="96" width="560" height="180" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="60" y="96" width="560" height="42" rx="16" fill="url(#blue)"/>
+  <rect x="60" y="122" width="560" height="16" fill="url(#blue)"/>
+  <text x="340" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">Buffer Pool（内存缓冲池，默认 128MB）</text>
+
+  <rect x="84" y="152" width="160" height="56" rx="10" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="164" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">free list</text>
+  <text x="164" y="196" text-anchor="middle" font-size="11" fill="#45688c">空闲页链表</text>
+
+  <rect x="260" y="152" width="160" height="56" rx="10" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="340" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">LRU list</text>
+  <text x="340" y="196" text-anchor="middle" font-size="11" fill="#45688c">缓存页（young/old）</text>
+
+  <rect x="436" y="152" width="160" height="56" rx="10" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="516" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">flush list</text>
+  <text x="516" y="196" text-anchor="middle" font-size="11" fill="#45688c">脏页（待刷盘）</text>
+
+  <text x="84" y="238" font-size="12" fill="#45688c">页大小 innodb_page_size = 16KB，缓存数据页 + 索引页</text>
+  <text x="84" y="258" font-size="12" fill="#45688c">LRU 分 young（5/8 热点）+ old（3/8 冷区），防缓存污染</text>
+
+  <!-- 磁盘 -->
+  <rect x="700" y="180" width="200" height="96" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="800" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">磁盘</text>
+  <text x="800" y="242" text-anchor="middle" font-size="12" fill="#dff3e7">数据文件 .ibd</text>
+  <text x="800" y="262" text-anchor="middle" font-size="12" fill="#dff3e7">redo log</text>
+
+  <!-- 读：miss 时从磁盘读 -->
+  <line x1="700" y1="200" x2="622" y2="160" stroke="#c76f23" stroke-width="2.5" marker-end="url(#aro)"/>
+  <text x="628" y="172" text-anchor="middle" font-size="11.5" fill="#c76f23">miss 读盘</text>
+
+  <!-- 脏页刷盘 -->
+  <line x1="622" y1="230" x2="700" y2="250" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="636" y="252" text-anchor="middle" font-size="11.5" fill="#2c7d4d">脏页异步刷盘</text>
+
+  <!-- 流程说明 -->
+  <rect x="60" y="300" width="840" height="60" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="326" font-size="12.5" fill="#33475c">读：查 Buffer Pool → 命中返回 / miss 从磁盘读入 → 返回</text>
+  <text x="90" y="348" font-size="12.5" fill="#33475c">写：改内存页 → 变脏页（flush list）→ 记 redo log（WAL）→ 后台异步刷盘</text>
+
+  <text x="480" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">不是每次都读磁盘；命中率越高越快，生产建议 innodb_buffer_pool_size 设为内存的 60%~80%</text>
+</svg>

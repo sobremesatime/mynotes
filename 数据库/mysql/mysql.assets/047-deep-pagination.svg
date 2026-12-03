@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">OFFSET 分页 vs 游标分页</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">OFFSET 越大越慢（扫了再丢）；游标分页每次只扫需要的那几行</text>
+
+  <!-- OFFSET 分页 -->
+  <rect x="70" y="100" width="400" height="120" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="270" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">LIMIT 1000000, 10（OFFSET 分页）</text>
+  <text x="270" y="158" text-anchor="middle" font-size="12.5" fill="#fbe6d2">扫描 100 万 + 10 行</text>
+  <text x="270" y="180" text-anchor="middle" font-size="12.5" fill="#fbe6d2">丢弃前 100 万行，只留最后 10 行</text>
+  <text x="270" y="204" text-anchor="middle" font-size="12" fill="#f7d3b2">页码越深越慢 ✗</text>
+
+  <!-- 游标分页 -->
+  <rect x="490" y="100" width="400" height="120" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="690" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">WHERE id &gt; 游标 LIMIT 10（游标分页）</text>
+  <text x="690" y="158" text-anchor="middle" font-size="12.5" fill="#dff3e7">只扫描需要的 10 行</text>
+  <text x="690" y="180" text-anchor="middle" font-size="12.5" fill="#dff3e7">游标 = 上一页最后一条的 id</text>
+  <text x="690" y="204" text-anchor="middle" font-size="12" fill="#bfe6cd">任意页码速度一致 ✓</text>
+
+  <!-- 延迟关联 -->
+  <rect x="70" y="250" width="820" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#33475c">延迟关联（deferred join）—— 必须用 OFFSET 时的优化</text>
+  <text x="480" y="306" text-anchor="middle" font-size="12.5" fill="#33475c">子查询只查 id（走覆盖索引，不回表）→ 扫 100 万行发生在紧凑的二级索引上</text>
+  <text x="480" y="330" text-anchor="middle" font-size="12.5" fill="#33475c">最后再拿 10 个 id 回表取完整行 → 回表次数从 100 万次降到 10 次</text>
+
+  <text x="480" y="414" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">核心思想：减少"扫了又丢"的行数，以及把回表推迟到只剩真正需要的行</text>
+</svg>

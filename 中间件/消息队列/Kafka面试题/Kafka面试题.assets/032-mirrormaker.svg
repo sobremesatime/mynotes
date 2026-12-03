@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">MirrorMaker 跨集群同步</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">消费源集群 → 写入目标集群，MM2 额外同步 offset 与 Topic 配置</text>
+
+  <!-- 源集群 -->
+  <rect x="40" y="110" width="300" height="140" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="190" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">源集群（生产）</text>
+  <text x="190" y="168" text-anchor="middle" font-size="11" fill="#d7e8fa">Topic orders / logs</text>
+  <text x="190" y="190" text-anchor="middle" font-size="11" fill="#d7e8fa">Broker × N</text>
+  <text x="190" y="230" text-anchor="middle" font-size="10.5" fill="#d7e8fa">Consumer 消费数据</text>
+
+  <!-- MirrorMaker -->
+  <rect x="400" y="110" width="180" height="140" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="490" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">MirrorMaker 2</text>
+  <text x="490" y="166" text-anchor="middle" font-size="10.5" fill="#fdecdd">Consumer（源）</text>
+  <text x="490" y="188" text-anchor="middle" font-size="10.5" fill="#fdecdd">+ Producer（目标）</text>
+  <text x="490" y="212" text-anchor="middle" font-size="10.5" fill="#fdecdd">Kafka Connect 框架</text>
+  <text x="490" y="234" text-anchor="middle" font-size="10.5" fill="#fdecdd">offset 同步</text>
+
+  <!-- 目标集群 -->
+  <rect x="640" y="110" width="280" height="140" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="780" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">目标集群（备/分析）</text>
+  <text x="780" y="168" text-anchor="middle" font-size="11" fill="#dff3e7">src.orders（远程别名）</text>
+  <text x="780" y="190" text-anchor="middle" font-size="11" fill="#dff3e7">Broker × N</text>
+  <text x="780" y="230" text-anchor="middle" font-size="10.5" fill="#dff3e7">接收复制的数据</text>
+
+  <line x1="340" y1="180" x2="398" y2="180" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="580" y1="180" x2="638" y2="180" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="40" y="290" width="880" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="70" y="316" font-size="12.5" font-weight="700" fill="#33475c">典型场景与要点</text>
+  <text x="70" y="342" font-size="12" fill="#45688c">灾备 · 跨机房就近消费 · 集群迁移 · 隔离（生产 ↔ 分析）</text>
+  <text x="70" y="364" font-size="12" fill="#45688c">MM2：offset 映射（mm2-offsets）· 双向复制防循环 · 远程 Topic 别名</text>
+  <text x="70" y="386" font-size="12" fill="#c0392b">异步复制 → 最终一致，有秒级延迟（评估 RPO）</text>
+
+  <text x="480" y="432" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">MM2 基于 Connect、分布式可扩展；生产推荐 MM2（非 MM1）</text>
+</svg>

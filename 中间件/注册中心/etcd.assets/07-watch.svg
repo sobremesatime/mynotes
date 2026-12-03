@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 420" width="740" height="420" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="740" height="420" rx="18" fill="url(#bg)"/>
+  <text x="370" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Watch 监听：变更实时推送</text>
+  <text x="370" y="72" text-anchor="middle" font-size="14" fill="#45688c">订阅某个前缀，key 增删改时通过 gRPC 流实时下发事件，具备顺序性</text>
+
+  <!-- 消费者 -->
+  <rect x="70" y="130" width="200" height="170" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="170" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Consumer（订阅者）</text>
+  <text x="170" y="204" text-anchor="middle" font-size="12.5" fill="#d7e8fa">Watch /service/order/</text>
+  <text x="170" y="232" text-anchor="middle" font-size="12.5" fill="#d7e8fa">维护本地实例列表</text>
+  <text x="170" y="268" text-anchor="middle" font-size="12.5" fill="#d7e8fa">实时更新</text>
+
+  <!-- 事件流 -->
+  <path d="M270,215 C430,215 430,180 520,180" fill="none" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="395" y="205" text-anchor="middle" font-size="12" fill="#2b7fd4">订阅</text>
+
+  <rect x="530" y="130" width="150" height="240" rx="14" fill="#eef3f9" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="605" y="162" text-anchor="middle" font-size="15" font-weight="700" fill="#1a5ca8">事件流</text>
+
+  <rect x="545" y="180" width="120" height="42" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="605" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="#1a5ca8">PUT</text>
+  <text x="605" y="215" text-anchor="middle" font-size="11" fill="#45688c">实例上线</text>
+
+  <rect x="545" y="232" width="120" height="42" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="605" y="251" text-anchor="middle" font-size="12" font-weight="700" fill="#1a5ca8">PUT</text>
+  <text x="605" y="267" text-anchor="middle" font-size="11" fill="#45688c">实例上线</text>
+
+  <rect x="545" y="284" width="120" height="42" rx="8" fill="#fdecea" stroke="#f0b4b0"/>
+  <text x="605" y="303" text-anchor="middle" font-size="12" font-weight="700" fill="#c0392b">DELETE</text>
+  <text x="605" y="319" text-anchor="middle" font-size="11" fill="#c0392b">实例下线</text>
+
+  <path d="M530,300 C430,300 430,280 275,280" fill="none" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="395" y="335" text-anchor="middle" font-size="12" fill="#2b7fd4">实时推送事件</text>
+
+  <text x="370" y="386" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">事件顺序由 revision 保证，从任意历史版本订阅都不会漏事件</text>
+</svg>

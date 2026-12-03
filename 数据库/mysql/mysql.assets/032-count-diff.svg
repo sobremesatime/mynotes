@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="430" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">count(*)、count(1)、count(字段) 对比</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">count(*) = count(1)：统计所有行；count(字段)：忽略该字段为 NULL 的行</text>
+
+  <!-- count(*) -->
+  <rect x="40" y="95" width="280" height="44" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="180" y="122" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">count(*)</text>
+  <rect x="40" y="150" width="280" height="180" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="180" y="182" text-anchor="middle" font-size="12.5" fill="#33475c">统计所有行（含 NULL 行）</text>
+  <text x="180" y="214" text-anchor="middle" font-size="12.5" fill="#33475c">不读字段值，只数行数</text>
+  <text x="180" y="246" text-anchor="middle" font-size="12.5" fill="#33475c">优化：走最小的二级索引</text>
+  <text x="180" y="282" text-anchor="middle" font-size="11.5" fill="#45688c">InnoDB 因 MVCC 无法缓存行数</text>
+  <text x="180" y="304" text-anchor="middle" font-size="11.5" fill="#45688c">需实时遍历统计</text>
+  <rect x="40" y="340" width="280" height="44" rx="12" fill="url(#blue)"/>
+  <text x="180" y="367" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">结果 = 全部行数</text>
+
+  <!-- count(1) -->
+  <rect x="340" y="95" width="280" height="44" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="122" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">count(1)</text>
+  <rect x="340" y="150" width="280" height="180" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="182" text-anchor="middle" font-size="12.5" fill="#33475c">1 是常量，每行都非 NULL</text>
+  <text x="480" y="214" text-anchor="middle" font-size="12.5" fill="#33475c">统计所有行（含 NULL 行）</text>
+  <text x="480" y="246" text-anchor="middle" font-size="12.5" fill="#33475c">与 count(*) 基本等价</text>
+  <text x="480" y="282" text-anchor="middle" font-size="11.5" fill="#45688c">5.7 / 8.0 优化后</text>
+  <text x="480" y="304" text-anchor="middle" font-size="11.5" fill="#45688c">性能与结果均无差别</text>
+  <rect x="340" y="340" width="280" height="44" rx="12" fill="url(#green)"/>
+  <text x="480" y="367" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">结果 = 全部行数</text>
+
+  <!-- count(字段) -->
+  <rect x="640" y="95" width="280" height="44" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="780" y="122" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">count(字段名)</text>
+  <rect x="640" y="150" width="280" height="180" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="780" y="178" text-anchor="middle" font-size="12.5" fill="#33475c">只统计该字段非 NULL 的行</text>
+  <text x="780" y="206" text-anchor="middle" font-size="12.5" fill="#33475c">字段为 NULL 的行不计入</text>
+  <text x="780" y="234" text-anchor="middle" font-size="12.5" fill="#33475c">count(主键) = count(*)</text>
+  <text x="780" y="262" text-anchor="middle" font-size="12.5" fill="#33475c">count(普通字段) 可能更少</text>
+  <text x="780" y="294" text-anchor="middle" font-size="11.5" fill="#45688c">有索引走该索引</text>
+  <text x="780" y="314" text-anchor="middle" font-size="11.5" fill="#45688c">无索引则更慢</text>
+  <rect x="640" y="340" width="280" height="44" rx="12" fill="url(#orange)"/>
+  <text x="780" y="367" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">结果 ≤ 全部行数</text>
+
+  <text x="480" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">面试重点：count(*) 与 count(1) 等价；count(字段) 会忽略 NULL，这是唯一核心区别</text>
+</svg>

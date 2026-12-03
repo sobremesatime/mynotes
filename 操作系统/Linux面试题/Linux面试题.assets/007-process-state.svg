@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Linux 进程状态</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">R 运行 · S 睡眠 · D 不可中断睡眠 · T 停止 · Z 僵尸</text>
+
+  <!-- 状态盒子 -->
+  <rect x="60" y="100" width="180" height="80" rx="10" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="150" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">R 运行/就绪</text>
+  <text x="150" y="154" text-anchor="middle" font-size="10.5" fill="#d7e8fa">正在跑 / 等 CPU</text>
+
+  <rect x="280" y="100" width="180" height="80" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="370" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">S 可中断睡眠</text>
+  <text x="370" y="154" text-anchor="middle" font-size="10.5" fill="#dff3e7">等事件，可被信号唤醒</text>
+
+  <rect x="500" y="100" width="180" height="80" rx="10" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="590" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">D 不可中断睡眠</text>
+  <text x="590" y="154" text-anchor="middle" font-size="10.5" fill="#fdecdd">等 IO，kill 也无效</text>
+
+  <rect x="720" y="100" width="180" height="80" rx="10" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="810" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">T 停止</text>
+  <text x="810" y="154" text-anchor="middle" font-size="10.5" fill="#d7e8fa">暂停（Ctrl+Z / 调试）</text>
+
+  <!-- 僵尸 -->
+  <rect x="60" y="220" width="840" height="120" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="246" font-size="13" font-weight="700" fill="#c0392b">Z 僵尸进程</text>
+  <text x="90" y="272" font-size="12" fill="#45688c">成因：子进程退出 → 保留退出状态等父进程 wait → 父进程不 wait → 僵尸</text>
+  <text x="90" y="294" font-size="12" fill="#45688c">危害：不占 CPU/内存，但占用 PID/进程表项，堆积会耗尽 PID</text>
+  <text x="90" y="316" font-size="12" fill="#45688c">处理：不能 kill（已死）；让父进程 wait() 或杀父进程交给 init 回收</text>
+
+  <!-- 对比 -->
+  <rect x="60" y="360" width="840" height="56" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="386" font-size="12" fill="#33475c">孤儿进程（父先死，init 收养，不算问题）vs 僵尸进程（子先死，父没回收，是问题）</text>
+  <text x="90" y="406" font-size="11" fill="#7d8ba0">ps aux | grep Z 查看僵尸进程</text>
+
+  <text x="480" y="440" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">僵尸本质是「父进程没 wait」，改代码才是根治</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 事务执行流程（MULTI / EXEC）</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">命令入队不执行，EXEC 时一次性顺序执行；不支持回滚</text>
+
+  <rect x="80" y="100" width="800" height="44" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="96" y="111" width="44" height="24" rx="8" fill="#dbeafe"/>
+  <text x="118" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1a5ca8">客户端</text>
+  <text x="156" y="128" font-size="13" fill="#33475c">发送 MULTI → 开启事务</text>
+
+  <line x1="480" y1="144" x2="480" y2="164" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="80" y="166" width="800" height="44" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="96" y="177" width="44" height="24" rx="8" fill="#dbeafe"/>
+  <text x="118" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#1a5ca8">客户端</text>
+  <text x="156" y="194" font-size="13" fill="#33475c">SET a 1 / INCR a / GET a → 三条命令进入队列，不执行</text>
+
+  <line x1="480" y1="210" x2="480" y2="230" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="80" y="232" width="800" height="44" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="96" y="243" width="44" height="24" rx="8" fill="#dbeafe"/>
+  <text x="118" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#1a5ca8">客户端</text>
+  <text x="156" y="260" font-size="13" fill="#33475c">发送 EXEC → 触发执行</text>
+
+  <line x1="480" y1="276" x2="480" y2="296" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="80" y="298" width="800" height="44" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="325" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">一次性、按顺序执行队列中的命令（单线程保证中间不穿插别的客户端命令）</text>
+
+  <line x1="480" y1="342" x2="480" y2="362" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="80" y="364" width="800" height="44" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="96" y="375" width="44" height="24" rx="8" fill="#e8f5ee"/>
+  <text x="118" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#2c7d4d">结果</text>
+  <text x="156" y="392" font-size="13" fill="#33475c">返回每个命令的结果；若中间出错：前面的保留，后面的继续，不回滚</text>
+
+  <rect x="80" y="428" width="800" height="58" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">WATCH key（乐观锁）：EXEC 前 key 被改 → 事务放弃执行，返回 nil</text>
+  <text x="480" y="474" text-anchor="middle" font-size="12" fill="#ffe9d6">语法错误（入队时发现）→ EXEC 拒绝执行；运行时错误 → 出错命令失败，其余继续</text>
+
+  <text x="480" y="508" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">Redis 事务保证「命令执行原子」，不保证「数据原子（无回滚）」</text>
+</svg>

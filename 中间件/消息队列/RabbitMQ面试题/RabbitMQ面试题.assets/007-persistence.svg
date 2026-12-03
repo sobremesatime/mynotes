@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">消息持久化：三个层次缺一不可</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">交换机、队列、消息三处都要设持久化，才能扛过 Broker 重启</text>
+
+  <rect x="50" y="100" width="270" height="170" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="270" height="44" rx="14" fill="url(#green)"/>
+  <rect x="50" y="120" width="270" height="24" fill="url(#green)"/>
+  <text x="185" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">① 交换机 durable=true</text>
+  <text x="70" y="172" font-size="12" fill="#33475c">交换机本身重启后还在</text>
+  <text x="70" y="198" font-size="12" fill="#33475c">不设 → 交换机没了</text>
+  <text x="70" y="232" font-size="12" font-weight="700" fill="#2c7d4d">第 1 层：结构</text>
+
+  <rect x="345" y="100" width="270" height="170" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="345" y="100" width="270" height="44" rx="14" fill="url(#blue)"/>
+  <rect x="345" y="120" width="270" height="24" fill="url(#blue)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">② 队列 durable=true</text>
+  <text x="365" y="172" font-size="12" fill="#33475c">队列元数据/绑定重启后还在</text>
+  <text x="365" y="198" font-size="12" fill="#33475c">不设 → 队列没了</text>
+  <text x="365" y="232" font-size="12" font-weight="700" fill="#1a5ca8">第 2 层：队列</text>
+
+  <rect x="640" y="100" width="270" height="170" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="640" y="100" width="270" height="44" rx="14" fill="url(#orange)"/>
+  <rect x="640" y="120" width="270" height="24" fill="url(#orange)"/>
+  <text x="775" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">③ 消息 deliveryMode=2</text>
+  <text x="660" y="172" font-size="12" fill="#33475c">消息内容真正落盘</text>
+  <text x="660" y="198" font-size="12" fill="#33475c">不设 → 消息没了（队列还在）</text>
+  <text x="660" y="232" font-size="12" font-weight="700" fill="#c76f23">第 3 层：内容</text>
+
+  <text x="90" y="310" font-size="13" font-weight="700" fill="#c0392b">常见坑：队列 durable 但消息 deliveryMode=1 → 重启后队列还在、消息全丢</text>
+
+  <rect x="50" y="330" width="860" height="90" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="360" font-size="13" font-weight="700" fill="#1a5ca8">落盘机制：</text>
+  <text x="90" y="386" font-size="12.5" fill="#33475c">持久化消息 → 写磁盘 message store；内存缓存一份加速投递；刷盘（fsync）有延迟</text>
+  <text x="90" y="410" font-size="12.5" fill="#33475c">→ 持久化是"尽力而为"，断电前未刷盘的最后一批仍可能丢</text>
+
+  <text x="480" y="444" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">三处齐了消息才能扛过重启；要更稳再叠镜像/仲裁队列多副本</text>
+</svg>

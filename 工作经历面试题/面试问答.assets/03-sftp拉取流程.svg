@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/></filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/></marker>
+  </defs>
+  <rect width="960" height="560" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">SFTP 退保数据拉取链路</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">每日低峰触发，锁防重、批次幂等、失败重试告警</text>
+
+  <rect x="130" y="96" width="700" height="46" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="125" text-anchor="middle" font-size="13" fill="#ffffff">① crontab 每日低峰触发（凌晨）</text>
+  <line x1="480" y1="142" x2="480" y2="162" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="130" y="164" width="700" height="46" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="193" text-anchor="middle" font-size="13" fill="#ffffff">② 获取 Redis 分布式锁（防多实例重复执行）</text>
+  <line x1="480" y1="210" x2="480" y2="230" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="130" y="232" width="700" height="46" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="261" text-anchor="middle" font-size="13" fill="#33475c">③ 连接保司 SFTP，拉取退保记录文件</text>
+  <line x1="480" y1="278" x2="480" y2="298" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="130" y="300" width="700" height="46" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="329" text-anchor="middle" font-size="13" fill="#33475c">④ 文件解析 + 校验（字段完整性 / 金额 / 单号格式）</text>
+  <line x1="480" y1="346" x2="480" y2="366" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="130" y="368" width="700" height="46" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="397" text-anchor="middle" font-size="13" fill="#33475c">⑤ 回写售后单 + 订单状态</text>
+  <line x1="480" y1="414" x2="480" y2="434" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="130" y="436" width="340" height="46" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="300" y="465" text-anchor="middle" font-size="13" fill="#ffffff">⑥ 记录批次 + 处理位置（幂等）</text>
+
+  <rect x="490" y="436" width="340" height="46" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="660" y="465" text-anchor="middle" font-size="13" fill="#ffffff">⑦ 失败重试 + 告警</text>
+
+  <text x="480" y="540" text-anchor="middle" font-size="12.5" fill="#45688c">按「批次号 + 位置游标」幂等：重跑从上次位置继续，不重复处理</text>
+</svg>

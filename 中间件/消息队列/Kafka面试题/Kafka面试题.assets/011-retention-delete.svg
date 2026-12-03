@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="450" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Kafka 消息删除策略</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">以「日志段」为单位，按时间 / 大小 / compact 三种策略批量删除</text>
+
+  <!-- 时间轴日志 -->
+  <rect x="60" y="100" width="840" height="80" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">分区日志（越往右越新）</text>
+  <rect x="80" y="140" width="150" height="26" rx="5" fill="#f0b7b7"/>
+  <text x="155" y="157" text-anchor="middle" font-size="11" fill="#c0392b">旧段（已过期）</text>
+  <rect x="240" y="140" width="150" height="26" rx="5" fill="#f0b7b7"/>
+  <text x="315" y="157" text-anchor="middle" font-size="11" fill="#c0392b">旧段（已过期）</text>
+  <rect x="400" y="140" width="150" height="26" rx="5" fill="#fbe9d5"/>
+  <text x="475" y="157" text-anchor="middle" font-size="11" fill="#c76f23">即将过期</text>
+  <rect x="560" y="140" width="150" height="26" rx="5" fill="#e7f1fb"/>
+  <text x="635" y="157" text-anchor="middle" font-size="11" fill="#1a5ca8">未过期（保留）</text>
+  <rect x="720" y="140" width="160" height="26" rx="5" fill="#c8e2c4"/>
+  <text x="800" y="157" text-anchor="middle" font-size="11" fill="#2c7d4d">活跃段（永不删）</text>
+
+  <text x="80" y="198" font-size="11.5" fill="#c0392b">整段删除</text>
+  <text x="800" y="198" text-anchor="end" font-size="11.5" fill="#2c7d4d">正在写入</text>
+
+  <!-- 三种策略 -->
+  <rect x="60" y="220" width="260" height="120" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="60" y="220" width="260" height="36" rx="10" fill="url(#blue)"/>
+  <rect x="60" y="236" width="260" height="20" fill="url(#blue)"/>
+  <text x="190" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">按时间（默认）</text>
+  <text x="82" y="278" font-size="11.5" fill="#33475c">retention.ms /</text>
+  <text x="82" y="298" font-size="11.5" fill="#33475c">log.retention.hours</text>
+  <text x="82" y="322" font-size="11" fill="#7d8ba0">默认 168h = 7 天</text>
+
+  <rect x="350" y="220" width="260" height="120" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="350" y="220" width="260" height="36" rx="10" fill="url(#green)"/>
+  <rect x="350" y="236" width="260" height="20" fill="url(#green)"/>
+  <text x="480" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">按大小</text>
+  <text x="372" y="278" font-size="11.5" fill="#33475c">retention.bytes</text>
+  <text x="372" y="298" font-size="11.5" fill="#33475c">分区总大小上限</text>
+  <text x="372" y="322" font-size="11" fill="#7d8ba0">默认 -1 不限制</text>
+
+  <rect x="640" y="220" width="260" height="120" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="640" y="220" width="260" height="36" rx="10" fill="url(#orange)"/>
+  <rect x="640" y="236" width="260" height="20" fill="url(#orange)"/>
+  <text x="770" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">日志压缩 compact</text>
+  <text x="662" y="278" font-size="11.5" fill="#33475c">cleanup.policy=compact</text>
+  <text x="662" y="298" font-size="11.5" fill="#33475c">按 key 去重留最新</text>
+  <text x="662" y="322" font-size="11" fill="#7d8ba0">可组合 compact,delete</text>
+
+  <rect x="60" y="360" width="840" height="54" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="392" text-anchor="middle" font-size="0" fill="#33475c"/>
+  <text x="480" y="392" text-anchor="middle" font-size="12.5" fill="#33475c">消费不触发删除；删除由后台 Log Cleaner 异步执行；活跃段永不删</text>
+
+  <text x="480" y="432" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">消费 lag 过大 → 消息没消费就被删 → 丢数据（需监控 lag）</text>
+</svg>

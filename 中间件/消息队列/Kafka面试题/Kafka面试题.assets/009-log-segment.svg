@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">Kafka 日志分段（Segment）结构</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">分区日志被切成多个段，每段配套 .log + .index + .timeindex 三个文件</text>
+
+  <!-- 分区日志总览 -->
+  <rect x="60" y="100" width="840" height="46" rx="10" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Partition 日志（按 offset 顺序）</text>
+
+  <!-- 三个段 -->
+  <rect x="60" y="160" width="250" height="100" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="60" y="160" width="250" height="30" rx="10" fill="url(#green)"/>
+  <rect x="60" y="174" width="250" height="16" fill="url(#green)"/>
+  <text x="185" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Segment 0（offset 0 起）</text>
+  <text x="82" y="214" font-size="11.5" fill="#33475c">000…0.log  数据</text>
+  <text x="82" y="234" font-size="11.5" fill="#33475c">000…0.index 偏移索引</text>
+  <text x="82" y="252" font-size="11.5" fill="#7d8ba0">000…0.timeindex</text>
+
+  <rect x="340" y="160" width="250" height="100" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="340" y="160" width="250" height="30" rx="10" fill="url(#green)"/>
+  <rect x="340" y="174" width="250" height="16" fill="url(#green)"/>
+  <text x="465" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Segment 1（offset N 起）</text>
+  <text x="362" y="214" font-size="11.5" fill="#33475c">000…N.log  数据</text>
+  <text x="362" y="234" font-size="11.5" fill="#33475c">000…N.index 偏移索引</text>
+  <text x="362" y="252" font-size="11.5" fill="#7d8ba0">000…N.timeindex</text>
+
+  <rect x="620" y="160" width="280" height="100" rx="10" fill="#ffffff" stroke="#f0a75a" filter="url(#sh)"/>
+  <rect x="620" y="160" width="280" height="30" rx="10" fill="url(#orange)"/>
+  <rect x="620" y="174" width="280" height="16" fill="url(#orange)"/>
+  <text x="760" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">活跃段（正在写入）</text>
+  <text x="642" y="214" font-size="11.5" fill="#33475c">000…M.log  数据（追加写）</text>
+  <text x="642" y="234" font-size="11.5" fill="#33475c">000…M.index 偏移索引</text>
+  <text x="642" y="252" font-size="11.5" fill="#7d8ba0">000…M.timeindex</text>
+
+  <text x="480" y="292" text-anchor="middle" font-size="12.5" fill="#33475c">滚动条件：大小达 log.segment.bytes（1GB）或时间达 log.roll.ms（7 天）</text>
+
+  <rect x="60" y="320" width="840" height="106" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="346" font-size="12.5" font-weight="700" fill="#33475c">分段的三个价值</text>
+  <text x="90" y="372" font-size="12" fill="#45688c">① 避免超大文件 → 段更小、更易管理  ② 快速定位 → 段名二分 + 稀疏索引  ③ 批量删除 → 整段过期整体删</text>
+  <text x="90" y="398" font-size="12" fill="#45688c">查找 offset：先按段名二分定位段，再在 .index 内二分找最近索引点，最后小范围顺序扫描</text>
+  <text x="90" y="418" font-size="11.5" fill="#7d8ba0">.index 是稀疏索引（约每 4KB 一条），在索引体积与查找速度间平衡</text>
+
+  <text x="480" y="444" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">分段让「定位」和「删除」都从 O(n) 降到 O(段数)</text>
+</svg>

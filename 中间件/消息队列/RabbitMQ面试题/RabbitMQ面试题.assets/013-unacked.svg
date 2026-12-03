@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">unacked 消息的去向</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">消息从 ready 到 unacked，根据 ACK / NACK / 断线走向不同结局</text>
+
+  <!-- 队列 -->
+  <rect x="40" y="130" width="240" height="120" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="160" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">队列 Queue</text>
+  <text x="160" y="198" text-anchor="middle" font-size="12" fill="#d7e8fa">ready（就绪，待投递）</text>
+  <text x="160" y="220" text-anchor="middle" font-size="12" fill="#d7e8fa">unacked（已投递未确认）</text>
+
+  <!-- 消费者 -->
+  <rect x="400" y="130" width="220" height="120" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="510" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">消费者（手动 ACK）</text>
+  <text x="510" y="198" text-anchor="middle" font-size="12" fill="#dff3e7">收到消息 → 处理中</text>
+  <text x="510" y="220" text-anchor="middle" font-size="12" fill="#dff3e7">unacked 状态，未删除</text>
+
+  <line x1="280" y1="190" x2="398" y2="190" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="340" y="180" text-anchor="middle" font-size="11.5" fill="#1a5ca8">投递</text>
+
+  <!-- 三种去向 -->
+  <rect x="660" y="110" width="260" height="52" rx="10" fill="#dff3e7" stroke="#2c7d4d"/>
+  <text x="790" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#2c7d4d">basicAck → 删除消息</text>
+
+  <rect x="660" y="180" width="260" height="52" rx="10" fill="#fdecdd" stroke="#c76f23"/>
+  <text x="790" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#c76f23">nack/reject → 重投 or 死信</text>
+
+  <rect x="660" y="250" width="260" height="52" rx="10" fill="#fdecdd" stroke="#c76f23"/>
+  <text x="790" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#c76f23">连接断开 → 自动重投</text>
+
+  <line x1="620" y1="170" x2="658" y2="145" stroke="#2c7d4d" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="620" y1="190" x2="658" y2="206" stroke="#c76f23" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="620" y1="210" x2="658" y2="276" stroke="#c76f23" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 风险 -->
+  <rect x="40" y="300" width="880" height="90" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="332" font-size="13" font-weight="700" fill="#c0392b">风险：</text>
+  <text x="90" y="358" font-size="12.5" fill="#33475c">• 重复消费：处理完没 ACK 就挂 → 重投给别的消费者，业务重复执行</text>
+  <text x="90" y="382" font-size="12.5" fill="#33475c">• 内存堆积：无 ACK 超时，消息一直 unacked 占内存，可能触发内存告警</text>
+
+  <rect x="40" y="410" width="880" height="60" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="438" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">生产建议：prefetch 限 unacked 数量 + 业务超时重试 + 幂等</text>
+  <text x="480" y="460" text-anchor="middle" font-size="11.5" fill="#d7e8fa">RabbitMQ 无内置 ACK 超时 → 超时重试要业务自己实现</text>
+
+  <text x="480" y="488" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">监控管理界面的 Ready / Unacked 两个计数，Unacked 持续飙高要告警</text>
+</svg>

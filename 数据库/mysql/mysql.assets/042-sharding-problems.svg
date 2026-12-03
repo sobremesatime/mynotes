@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9534f"/><stop offset="1" stop-color="#b52b27"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="400" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">分库分表引发的问题</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">数据被拆分后，原本单库简单的事变成了分布式难题</text>
+
+  <rect x="70" y="100" width="260" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="70" y="100" width="260" height="40" rx="14" fill="url(#blue)"/>
+  <rect x="70" y="126" width="260" height="14" fill="url(#blue)"/>
+  <text x="200" y="126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">全局唯一 ID</text>
+  <text x="200" y="162" text-anchor="middle" font-size="12" fill="#33475c">自增主键会重复</text>
+  <text x="200" y="184" text-anchor="middle" font-size="12" fill="#45688c">→ 雪花算法 / 号段 / 发号器</text>
+
+  <rect x="350" y="100" width="260" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="350" y="100" width="260" height="40" rx="14" fill="url(#green)"/>
+  <rect x="350" y="126" width="260" height="14" fill="url(#green)"/>
+  <text x="480" y="126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">跨库 JOIN</text>
+  <text x="480" y="162" text-anchor="middle" font-size="12" fill="#33475c">数据分散无法直接 join</text>
+  <text x="480" y="184" text-anchor="middle" font-size="12" fill="#45688c">→ 多次查询拼装 / 冗余字段</text>
+
+  <rect x="630" y="100" width="260" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="630" y="100" width="260" height="40" rx="14" fill="url(#orange)"/>
+  <rect x="630" y="126" width="260" height="14" fill="url(#orange)"/>
+  <text x="760" y="126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">分布式事务</text>
+  <text x="760" y="162" text-anchor="middle" font-size="12" fill="#33475c">跨库操作要保证一致性</text>
+  <text x="760" y="184" text-anchor="middle" font-size="12" fill="#45688c">→ XA / TCC / 最终一致</text>
+
+  <rect x="70" y="240" width="260" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="70" y="240" width="260" height="40" rx="14" fill="url(#red)"/>
+  <rect x="70" y="266" width="260" height="14" fill="url(#red)"/>
+  <text x="200" y="266" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">分页 / 排序 / 聚合</text>
+  <text x="200" y="302" text-anchor="middle" font-size="12" fill="#33475c">全局 limit/count 要合并</text>
+  <text x="200" y="324" text-anchor="middle" font-size="12" fill="#45688c">→ 中间件归并 / 游标分页</text>
+
+  <rect x="350" y="240" width="260" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="350" y="240" width="260" height="40" rx="14" fill="url(#gray)"/>
+  <rect x="350" y="266" width="260" height="14" fill="url(#gray)"/>
+  <text x="480" y="266" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">扩容 / 数据迁移</text>
+  <text x="480" y="302" text-anchor="middle" font-size="12" fill="#33475c">hash 扩容要重哈希迁移</text>
+  <text x="480" y="324" text-anchor="middle" font-size="12" fill="#45688c">→ 一致性哈希 / 预分片</text>
+
+  <rect x="630" y="240" width="260" height="110" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="630" y="240" width="260" height="40" rx="14" fill="url(#blue)"/>
+  <rect x="630" y="266" width="260" height="14" fill="url(#blue)"/>
+  <text x="760" y="266" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">SQL 兼容 / 运维</text>
+  <text x="760" y="302" text-anchor="middle" font-size="12" fill="#33475c">部分 SQL 受限、复杂度高</text>
+  <text x="760" y="324" text-anchor="middle" font-size="12" fill="#45688c">→ 中间件 + 完善监控</text>
+
+  <text x="480" y="380" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">核心：分库分表是把「单体问题」变成「分布式问题」，设计时要尽量让业务落在单个分片</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">MySQL 性能优化：由内到外五个层次</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">先优化 SQL 和索引（收益最大），单机扛不住再上架构、硬件</text>
+
+  <!-- 层1 -->
+  <rect x="80" y="96" width="800" height="62" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="120" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">① SQL 与索引</text>
+  <text x="120" y="144" text-anchor="middle" font-size="12" fill="#dff3e7">性价比最高</text>
+  <text x="300" y="130" font-size="13" fill="#ffffff">慢查询日志定位 → EXPLAIN 分析 → 改 SQL / 加索引 / 覆盖索引</text>
+
+  <!-- 层2 -->
+  <rect x="80" y="170" width="800" height="62" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="120" y="198" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">② 表结构</text>
+  <text x="120" y="218" text-anchor="middle" font-size="12" fill="#d7e8fa">Schema</text>
+  <text x="300" y="204" font-size="13" fill="#ffffff">字段类型能小就小 · 金额用 DECIMAL · 大字段拆分 · 历史归档</text>
+
+  <!-- 层3 -->
+  <rect x="80" y="244" width="800" height="62" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="120" y="272" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">③ 数据库配置</text>
+  <text x="120" y="292" text-anchor="middle" font-size="12" fill="#fdecd8">参数</text>
+  <text x="300" y="278" font-size="13" fill="#ffffff">innodb_buffer_pool_size 设 60%~80% 内存 · 刷盘参数 · 连接数</text>
+
+  <!-- 层4 -->
+  <rect x="80" y="318" width="800" height="62" rx="14" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="120" y="346" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">④ 架构层</text>
+  <text x="120" y="366" text-anchor="middle" font-size="12" fill="#e6ebf1">解决单机瓶颈</text>
+  <text x="300" y="352" font-size="13" fill="#ffffff">读写分离 · 分库分表 · 引入缓存 Redis · 连接池复用</text>
+
+  <!-- 层5 -->
+  <rect x="80" y="392" width="800" height="62" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="120" y="420" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">⑤ 硬件层</text>
+  <text x="120" y="440" text-anchor="middle" font-size="12" fill="#d7e8fa">兜底</text>
+  <text x="300" y="426" font-size="13" fill="#ffffff">换 SSD · 加大内存 · 提升 CPU（磁盘 I/O 是最大瓶颈）</text>
+
+  <text x="480" y="490" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">优化顺序：由内到外、由易到难；大前提是「先定位瓶颈，再针对性优化」</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="400" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">VARCHAR(10) vs VARCHAR(100)：上限不同，存储相同</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">括号里是「最大字符数上限」，不是预留空间；存 'abc' 时两者占用完全一样</text>
+
+  <rect x="70" y="96" width="400" height="150" rx="16" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="270" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">VARCHAR(10)</text>
+  <text x="270" y="158" text-anchor="middle" font-size="12.5" fill="#d7e8fa">最多存 10 个字符</text>
+  <text x="270" y="188" text-anchor="middle" font-size="13" fill="#ffffff">存 'abc'：1 字节前缀 + 3 字节 = 4 字节</text>
+  <text x="270" y="214" text-anchor="middle" font-size="13" fill="#ffffff">插入 11 字符 → 严格模式报错 1406</text>
+
+  <rect x="490" y="96" width="400" height="150" rx="16" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="690" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">VARCHAR(100)</text>
+  <text x="690" y="158" text-anchor="middle" font-size="12.5" fill="#d7e8fa">最多存 100 个字符</text>
+  <text x="690" y="188" text-anchor="middle" font-size="13" fill="#ffffff">存 'abc'：1 字节前缀 + 3 字节 = 4 字节</text>
+  <text x="690" y="214" text-anchor="middle" font-size="13" fill="#ffffff">插入 11 字符 → 正常（没超上限）</text>
+
+  <text x="480" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">↑ 存储开销相同：都是「长度前缀 + 实际内容」，存多少占多少</text>
+
+  <rect x="70" y="286" width="400" height="74" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="270" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">长度是「字符数」不是字节数</text>
+  <text x="270" y="340" text-anchor="middle" font-size="12" fill="#fbe9d5">VARCHAR(10) = 10 个字符，UTF8MB4 下最多 40 字节</text>
+
+  <rect x="490" y="286" width="400" height="74" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="690" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">长度前缀字节数</text>
+  <text x="690" y="340" text-anchor="middle" font-size="12" fill="#dff3e7">最大 ≤255 字节用 1 字节前缀，＞255 用 2 字节</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">模板变量：让仪表盘「动」起来</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">一份大盘适配所有环境 —— 变量值替换进查询，所有面板同步重查重绘</text>
+
+  <!-- 变量卡片 -->
+  <rect x="40" y="115" width="420" height="140" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="115" width="420" height="44" rx="16" fill="url(#blue)"/>
+  <rect x="40" y="145" width="420" height="14" fill="url(#blue)"/>
+  <text x="60" y="143" font-size="15.5" font-weight="700" fill="#ffffff">模板变量 Variable</text>
+  <rect x="62" y="178" width="180" height="34" rx="8" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="152" y="200" text-anchor="middle" font-size="12.5" fill="#1a5ca8">Instance = web-01</text>
+  <rect x="262" y="178" width="180" height="34" rx="8" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="352" y="200" text-anchor="middle" font-size="12.5" fill="#1a5ca8">Namespace = prod</text>
+  <text x="62" y="238" font-size="11.5" fill="#45688c">取值来源：label_values(up, instance)</text>
+
+  <!-- 查询卡片 -->
+  <rect x="500" y="115" width="420" height="140" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="500" y="115" width="420" height="44" rx="16" fill="url(#green)"/>
+  <rect x="500" y="145" width="420" height="14" fill="url(#green)"/>
+  <text x="520" y="143" font-size="15.5" font-weight="700" fill="#ffffff">查询 Query（PromQL）</text>
+  <rect x="520" y="172" width="380" height="64" rx="8" fill="#eef3f9"/>
+  <text x="536" y="200" font-size="12.5" fill="#1a5ca8">rate(http_requests_total{</text>
+  <text x="536" y="222" font-size="12.5" fill="#1a5ca8">  instance="$instance"}[5m])</text>
+
+  <!-- 变量 -> 查询 -->
+  <line x1="460" y1="200" x2="496" y2="200" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- 重绘卡片 -->
+  <rect x="40" y="285" width="880" height="165" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="285" width="880" height="44" rx="16" fill="url(#green)"/>
+  <rect x="40" y="315" width="880" height="14" fill="url(#green)"/>
+  <text x="60" y="313" font-size="15.5" font-weight="700" fill="#ffffff">切换变量 → 所有引用它的面板同步重查、重绘</text>
+
+  <!-- 变量 -> 重绘 -->
+  <line x1="480" y1="255" x2="480" y2="281" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="494" y="275" font-size="12" fill="#2b7fd4">变量替换 → 重查</text>
+
+  <!-- 三个小图 -->
+  <rect x="70" y="339" width="253" height="93" rx="10" fill="#eef3f9"/>
+  <text x="86" y="363" font-size="12" font-weight="700" fill="#1a5ca8">instance = web-01</text>
+  <rect x="78" y="372" width="237" height="50" rx="6" fill="#ffffff"/>
+  <polyline points="82,410 110,404 140,392 170,398 200,382 230,378 260,384 310,378" fill="none" stroke="#2b7fd4" stroke-width="2.5"/>
+
+  <rect x="353" y="339" width="253" height="93" rx="10" fill="#eef3f9"/>
+  <text x="369" y="363" font-size="12" font-weight="700" fill="#1a5ca8">instance = web-02</text>
+  <rect x="361" y="372" width="237" height="50" rx="6" fill="#ffffff"/>
+  <polyline points="365,412 393,400 423,396 453,388 483,392 513,380 543,384 593,376" fill="none" stroke="#2b7fd4" stroke-width="2.5"/>
+
+  <rect x="636" y="339" width="253" height="93" rx="10" fill="#eef3f9"/>
+  <text x="652" y="363" font-size="12" font-weight="700" fill="#1a5ca8">instance = web-03</text>
+  <rect x="644" y="372" width="237" height="50" rx="6" fill="#ffffff"/>
+  <polyline points="648,408 676,404 706,390 736,396 766,384 796,378 826,382 876,374" fill="none" stroke="#2b7fd4" stroke-width="2.5"/>
+
+  <text x="480" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">变量的本质是「查询字符串替换」：切换一次，所有引用它的面板一起变</text>
+</svg>

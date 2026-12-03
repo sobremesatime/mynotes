@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">「分区」的两层含义</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">数据分区（vs Kafka 无原生分区）与 网络分区（集群脑裂）</text>
+
+  <!-- 数据分区 -->
+  <rect x="50" y="100" width="410" height="210" rx="14" fill="#ffffff" stroke="#1a5ca8" filter="url(#sh)"/>
+  <rect x="50" y="100" width="410" height="42" rx="14" fill="url(#blue)"/>
+  <rect x="50" y="120" width="410" height="22" fill="url(#blue)"/>
+  <text x="255" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">① 数据分区（分片，vs Kafka）</text>
+  <text x="70" y="172" font-size="12.5" fill="#33475c">RabbitMQ 队列是一个整体，无原生 partition</text>
+  <text x="70" y="198" font-size="12.5" fill="#33475c">扩展靠：多队列 + 一致性哈希路由</text>
+  <text x="70" y="224" font-size="12.5" fill="#33475c">按业务键 → 路由到固定队列 → 独立消费</text>
+  <text x="70" y="260" font-size="12.5" font-weight="700" fill="#1a5ca8">模拟 Kafka 分区，但路由要自己实现</text>
+
+  <!-- 网络分区 -->
+  <rect x="500" y="100" width="410" height="210" rx="14" fill="#ffffff" stroke="#c0392b" filter="url(#sh)"/>
+  <rect x="500" y="100" width="410" height="42" rx="14" fill="url(#orange)"/>
+  <rect x="500" y="120" width="410" height="22" fill="url(#orange)"/>
+  <text x="705" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">② 网络分区（脑裂）</text>
+  <text x="520" y="172" font-size="12.5" fill="#33475c">节点间网络断开 → 分成多个孤岛</text>
+  <text x="520" y="198" font-size="12.5" fill="#33475c">各自以为对方挂了 → 双主、数据分叉</text>
+  <text x="520" y="224" font-size="12.5" fill="#33475c">镜像队列用 cluster_partition_handling 处理</text>
+  <text x="520" y="260" font-size="12.5" font-weight="700" fill="#c76f23">pause-minority / autoheal / ignore</text>
+
+  <!-- 结论 -->
+  <rect x="50" y="340" width="860" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="372" font-size="13.5" font-weight="700" fill="#1a5ca8">处理方式：</text>
+  <text x="90" y="398" font-size="12.5" fill="#33475c">• 数据分区：多队列模拟，无原生 partition 是 RabbitMQ 与 Kafka 的关键差异</text>
+  <text x="90" y="422" font-size="12.5" fill="#33475c">• 网络分区：镜像队列 pause-minority（少数派暂停）避免双主</text>
+  <text x="90" y="446" font-size="12.5" fill="#33475c">• 仲裁队列基于 Raft 多数派，从协议层面天然避免脑裂（更优）</text>
+
+  <text x="480" y="488" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">镜像/仲裁队列不提升吞吐（写更慢），要吞吐靠多队列分片</text>
+</svg>

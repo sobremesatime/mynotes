@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">load average 与 CPU 核数</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">load = 平均活跃进程数（运行 + 等 IO），是否过载要看核数</text>
+
+  <!-- 单核 -->
+  <rect x="60" y="100" width="250" height="170" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="185" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">单核（load=1 即满载）</text>
+  <rect x="90" y="140" width="90" height="50" rx="7" fill="url(#green)"/><text x="135" y="170" text-anchor="middle" font-size="11" fill="#fff">CPU 核</text>
+  <rect x="90" y="200" width="90" height="30" rx="6" fill="url(#orange)"/><text x="135" y="220" text-anchor="middle" font-size="10" fill="#fff">进程</text>
+  <rect x="90" y="234" width="90" height="24" rx="6" fill="url(#orange)"/><text x="135" y="251" text-anchor="middle" font-size="9.5" fill="#fff">排队</text>
+  <text x="185" y="268" text-anchor="middle" font-size="10.5" fill="#7d8ba0">2 个进程 → load≈2 过载</text>
+
+  <!-- 多核 -->
+  <rect x="360" y="100" width="250" height="170" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="485" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">四核（load=4 才满载）</text>
+  <rect x="390" y="140" width="55" height="44" rx="6" fill="url(#green)"/><text x="417" y="167" text-anchor="middle" font-size="9.5" fill="#fff">核1</text>
+  <rect x="452" y="140" width="55" height="44" rx="6" fill="url(#green)"/><text x="479" y="167" text-anchor="middle" font-size="9.5" fill="#fff">核2</text>
+  <rect x="514" y="140" width="55" height="44" rx="6" fill="url(#green)"/><text x="541" y="167" text-anchor="middle" font-size="9.5" fill="#fff">核3</text>
+  <rect x="390" y="190" width="55" height="44" rx="6" fill="url(#green)"/><text x="417" y="217" text-anchor="middle" font-size="9.5" fill="#fff">核4</text>
+  <text x="485" y="260" text-anchor="middle" font-size="10.5" fill="#7d8ba0">4 个进程并行，load≈4 合理</text>
+
+  <!-- 判断 -->
+  <rect x="660" y="100" width="260" height="170" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="790" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">判断标准</text>
+  <text x="682" y="154" font-size="11.5" fill="#33475c">load &lt; 核数 → 有富余</text>
+  <text x="682" y="178" font-size="11.5" fill="#33475c">load ≈ 核数 → 满载</text>
+  <text x="682" y="202" font-size="11.5" fill="#c0392b">load &gt; 核数 → 过载（排队）</text>
+  <text x="682" y="232" font-size="10.5" fill="#7d8ba0">持续高于核数才算过载</text>
+
+  <rect x="60" y="300" width="860" height="90" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="90" y="326" font-size="12.5" font-weight="700" fill="#c0392b">易错点：load 高 ≠ CPU 高</text>
+  <text x="90" y="350" font-size="12" fill="#45688c">• CPU 密集：进程排队等 CPU → load 高、CPU 也高</text>
+  <text x="90" y="372" font-size="12" fill="#45688c">• IO 密集：进程卡在等磁盘/网络（D 状态）→ load 高、CPU 却很低（%wa 高）</text>
+
+  <text x="480" y="420" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">1/5/15 分钟三个值：1 分钟看当下，15 分钟看趋势</text>
+</svg>

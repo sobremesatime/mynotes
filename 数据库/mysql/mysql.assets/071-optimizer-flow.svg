@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">查询优化器选择执行计划的流程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">基于成本（CBO）：枚举候选计划 → 估算成本 → 选成本最低的</text>
+
+  <!-- 步骤1 -->
+  <rect x="60" y="96" width="840" height="64" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="100" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">① 解析</text>
+  <text x="100" y="144" text-anchor="middle" font-size="12" fill="#d7e8fa">Parser</text>
+  <text x="360" y="132" font-size="13" fill="#ffffff">SQL → 语法解析成 AST（抽象语法树）→ 语义检查</text>
+
+  <line x1="480" y1="160" x2="480" y2="182" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 步骤2 -->
+  <rect x="60" y="182" width="840" height="64" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="100" y="210" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">② 逻辑优化</text>
+  <text x="100" y="230" text-anchor="middle" font-size="12" fill="#dff3e7">等价变换</text>
+  <text x="360" y="218" font-size="13" fill="#ffffff">常量折叠 · 条件化简 · 子查询转 join · 条件下推</text>
+
+  <line x1="480" y1="246" x2="480" y2="268" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 步骤3 -->
+  <rect x="60" y="268" width="840" height="64" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="100" y="296" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">③ 物理优化</text>
+  <text x="100" y="316" text-anchor="middle" font-size="12" fill="#fdecd8">枚举候选</text>
+  <text x="360" y="304" font-size="13" fill="#ffffff">访问方式(全表/索引/range/ref) · join 顺序 · join 算法</text>
+
+  <line x1="480" y1="332" x2="480" y2="354" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 步骤4 -->
+  <rect x="60" y="354" width="840" height="64" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="100" y="382" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">④ 成本估算</text>
+  <text x="100" y="402" text-anchor="middle" font-size="12" fill="#d7e8fa">CBO</text>
+  <text x="360" y="390" font-size="13" fill="#ffffff">统计信息(行数/基数) + 成本模型(IO+CPU) → 选成本最低的计划</text>
+
+  <rect x="60" y="436" width="840" height="40" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="461" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">用 EXPLAIN 查看优化器最终选择的执行计划（type / key / rows / Extra）</text>
+</svg>

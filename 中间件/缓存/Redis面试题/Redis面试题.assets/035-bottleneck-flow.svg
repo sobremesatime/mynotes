@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 性能瓶颈排查流程</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">先定位、再归因、后优化，单线程下重点是慢命令 / 大 key / 网络 / 内存 / 持久化</text>
+
+  <!-- 步骤 1 -->
+  <rect x="80" y="92" width="800" height="52" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">① 定位慢在哪：slowlog get ／ --bigkeys ／ --latency ／ info stats</text>
+  <text x="480" y="135" text-anchor="middle" font-size="12" fill="#d7e8fa">度量先行，找出真正的瓶颈，不拍脑袋</text>
+
+  <line x1="480" y1="144" x2="480" y2="164" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 步骤 2 归因：4 个卡片 -->
+  <rect x="80" y="166" width="800" height="34" rx="10" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="189" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">② 归因：常见四大瓶颈</text>
+
+  <rect x="80" y="212" width="186" height="74" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="173" y="240" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">慢命令 / 大 key</text>
+  <text x="173" y="264" text-anchor="middle" font-size="12" fill="#45688c">KEYS、HGETALL</text>
+
+  <rect x="286" y="212" width="186" height="74" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="379" y="240" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">网络 RTT</text>
+  <text x="379" y="264" text-anchor="middle" font-size="12" fill="#45688c">跨机房、命令零散</text>
+
+  <rect x="492" y="212" width="186" height="74" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="585" y="240" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">内存 / 碎片</text>
+  <text x="585" y="264" text-anchor="middle" font-size="12" fill="#45688c">淘汰、碎片率高</text>
+
+  <rect x="698" y="212" width="186" height="74" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="791" y="240" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">持久化阻塞</text>
+  <text x="791" y="264" text-anchor="middle" font-size="12" fill="#45688c">RDB fork、AOF 刷盘</text>
+
+  <line x1="480" y1="286" x2="480" y2="306" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 步骤 3 优化 -->
+  <rect x="80" y="308" width="800" height="104" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="332" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">③ 针对性优化</text>
+  <text x="480" y="356" text-anchor="middle" font-size="12.5" fill="#dff3e7">慢命令：KEYS→SCAN、拆大 key ｜ 网络：Pipeline / Lua / MGET 合批</text>
+  <text x="480" y="376" text-anchor="middle" font-size="12.5" fill="#dff3e7">内存：合理 maxmemory-policy、开启 activedefrag ｜ 持久化：everysec、关 THP</text>
+  <text x="480" y="396" text-anchor="middle" font-size="12.5" fill="#dff3e7">单核打满：拆分实例上集群 / 读写分离，多核利用</text>
+
+  <text x="480" y="448" text-anchor="middle" font-size="12" fill="#45688c">很多性能问题来自业务误用（KEYS 扫库、大 key），先改代码，再谈调参</text>
+</svg>

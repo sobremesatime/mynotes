@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">TEXT 四种类型的长度阶梯</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">TEXT 是一族类型，从小到大四档，最大 LONGTEXT 理论上限 4GB</text>
+
+  <!-- TINYTEXT -->
+  <rect x="70" y="105" width="160" height="72" rx="12" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="150" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">TINYTEXT</text>
+  <text x="150" y="158" text-anchor="middle" font-size="12" fill="#e6ebf1">255 B</text>
+
+  <!-- TEXT -->
+  <rect x="250" y="105" width="160" height="72" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="330" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">TEXT</text>
+  <text x="330" y="158" text-anchor="middle" font-size="12" fill="#d7e8fa">64 KB</text>
+
+  <!-- MEDIUMTEXT -->
+  <rect x="430" y="105" width="160" height="72" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="510" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">MEDIUMTEXT</text>
+  <text x="510" y="158" text-anchor="middle" font-size="12" fill="#fbe6d2">16 MB</text>
+
+  <!-- LONGTEXT -->
+  <rect x="610" y="105" width="160" height="72" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="690" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">LONGTEXT</text>
+  <text x="690" y="158" text-anchor="middle" font-size="12" fill="#dff3e7">4 GB</text>
+
+  <!-- 递增箭头 -->
+  <text x="480" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#45688c">↑ 长度逐级递增（每档 256 倍）</text>
+
+  <!-- 关键补充 -->
+  <rect x="70" y="225" width="820" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="256" text-anchor="middle" font-size="15" font-weight="700" fill="#33475c">三个容易忽略的关键点</text>
+
+  <text x="130" y="292" font-size="13" font-weight="700" fill="#1a5ca8">① 单位是字节</text>
+  <text x="130" y="314" font-size="12.5" fill="#45688c">UTF8MB4 一个字符最多 4 字节</text>
+  <text x="130" y="334" font-size="12.5" fill="#45688c">64KB ≈ 16383 个字符左右</text>
+
+  <text x="400" y="292" font-size="13" font-weight="700" fill="#1a5ca8">② max_allowed_packet</text>
+  <text x="400" y="314" font-size="12.5" fill="#45688c">默认 4MB ~ 64MB</text>
+  <text x="400" y="334" font-size="12.5" fill="#45688c">实际写入受它硬限制</text>
+
+  <text x="660" y="292" font-size="13" font-weight="700" fill="#1a5ca8">③ 建索引要前缀</text>
+  <text x="660" y="314" font-size="12.5" fill="#45688c">TEXT 不能整列建索引</text>
+  <text x="660" y="334" font-size="12.5" fill="#45688c">INDEX idx (col(100))</text>
+
+  <text x="480" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">超大文本（几 MB 以上）不建议塞数据库：走对象存储，库里只存路径</text>
+</svg>

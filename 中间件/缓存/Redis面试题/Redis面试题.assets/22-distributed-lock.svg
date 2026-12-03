@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 分布式锁流程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">SET key value NX PX 原子加锁，业务完成用 Lua 脚本原子释放</text>
+
+  <!-- Redis -->
+  <rect x="390" y="110" width="180" height="70" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Redis</text>
+  <text x="480" y="164" text-anchor="middle" font-size="12" fill="#d7e8fa">lock_key</text>
+
+  <!-- 客户端A -->
+  <rect x="80" y="110" width="220" height="70" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="190" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">客户端 A</text>
+  <text x="190" y="164" text-anchor="middle" font-size="12" fill="#dff3e7">SET key ua NX PX 30000</text>
+
+  <!-- 客户端B -->
+  <rect x="80" y="250" width="220" height="70" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="190" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">客户端 B</text>
+  <text x="190" y="304" text-anchor="middle" font-size="12" fill="#45688c">SET 失败 → 自旋重试</text>
+
+  <!-- A 加锁成功 -->
+  <line x1="300" y1="145" x2="388" y2="145" stroke="#2c7d4d" stroke-width="3" marker-end="url(#arg)"/>
+  <text x="344" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">加锁成功</text>
+
+  <!-- B 加锁失败 -->
+  <line x1="300" y1="285" x2="388" y2="200" stroke="#c76f23" stroke-width="2.5" marker-end="url(#aro)"/>
+  <text x="330" y="270" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c76f23">加锁失败</text>
+
+  <!-- A 执行业务 -->
+  <rect x="690" y="110" width="200" height="70" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="790" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">执行业务逻辑</text>
+  <text x="790" y="164" text-anchor="middle" font-size="12" fill="#fdeeda">写库 / 扣库存…</text>
+
+  <line x1="572" y1="145" x2="688" y2="145" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- A 释放锁 -->
+  <rect x="690" y="250" width="200" height="70" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="790" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">释放锁（Lua）</text>
+  <text x="790" y="304" text-anchor="middle" font-size="12" fill="#dff3e7">value 是自己才 DEL</text>
+
+  <line x1="790" y1="180" x2="790" y2="248" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="692" y1="285" x2="572" y2="180" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+
+  <text x="480" y="386" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">加锁用 SET NX PX（原子 + 防死锁），释放用 Lua（防误删别人的锁）</text>
+  <text x="480" y="412" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">隐患：锁过期但业务未完成 → 需要续期（watchdog）</text>
+</svg>

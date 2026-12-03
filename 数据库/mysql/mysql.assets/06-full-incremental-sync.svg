@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">全量同步 vs 增量同步</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">全量搬全部（完整但重），增量搬变化（轻快实时但依赖全量基准）</text>
+
+  <!-- 左：全量 -->
+  <rect x="40" y="96" width="420" height="300" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="96" width="420" height="46" rx="14" fill="url(#blue)"/>
+  <rect x="40" y="128" width="420" height="14" fill="url(#blue)"/>
+  <text x="250" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">全量同步（快照式）</text>
+
+  <text x="250" y="176" text-anchor="middle" font-size="13" fill="#33475c">一次性把全部数据搬过去</text>
+  <text x="250" y="204" text-anchor="middle" font-size="13" fill="#33475c">（mysqldump / XtraBackup）</text>
+  <text x="250" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">优点：数据完整、某一时刻一致</text>
+  <text x="250" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">缺点：耗时长、占资源、不实时</text>
+  <text x="250" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">可能锁表 / 影响源库性能</text>
+
+  <!-- 右：增量 -->
+  <rect x="500" y="96" width="420" height="300" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="500" y="96" width="420" height="46" rx="14" fill="url(#orange)"/>
+  <rect x="500" y="128" width="420" height="14" fill="url(#orange)"/>
+  <text x="710" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">增量同步（变化式）</text>
+
+  <text x="710" y="176" text-anchor="middle" font-size="13" fill="#33475c">只同步变化的数据</text>
+  <text x="710" y="204" text-anchor="middle" font-size="13" fill="#33475c">（binlog / 时间戳 / 自增 id）</text>
+  <text x="710" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">优点：实时性高、开销小</text>
+  <text x="710" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">缺点：依赖全量基准、需幂等</text>
+  <text x="710" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">中间漏变更会不一致</text>
+
+  <!-- 底部流程 -->
+  <rect x="230" y="406" width="500" height="44" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="434" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">实战：先全量打底 → 再从 binlog 位点增量追平</text>
+</svg>

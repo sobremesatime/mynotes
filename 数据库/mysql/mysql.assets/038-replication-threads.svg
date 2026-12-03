@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">MySQL 主从同步：三个线程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">主库 Dump 线程发 binlog → 从库 I/O 线程写 relay log → 从库 SQL 线程重放</text>
+
+  <!-- 主库 -->
+  <rect x="60" y="100" width="320" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="60" y="100" width="320" height="42" rx="16" fill="url(#green)"/>
+  <rect x="60" y="126" width="320" height="16" fill="url(#green)"/>
+  <text x="220" y="128" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">主库 Master</text>
+
+  <rect x="84" y="156" width="272" height="44" rx="10" fill="#e8f5ee" stroke="#bfe3cd"/>
+  <text x="220" y="174" text-anchor="middle" font-size="12.5" fill="#33475c">写操作 → 记录 binlog</text>
+  <text x="220" y="192" text-anchor="middle" font-size="12" fill="#45688c">（二进制日志）</text>
+
+  <rect x="84" y="208" width="272" height="34" rx="10" fill="url(#blue)"/>
+  <text x="220" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Binlog Dump 线程</text>
+
+  <!-- binlog 传输 -->
+  <line x1="380" y1="225" x2="470" y2="225" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="425" y="215" text-anchor="middle" font-size="12" fill="#1a5ca8">binlog</text>
+
+  <!-- 从库 -->
+  <rect x="474" y="100" width="430" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="474" y="100" width="430" height="42" rx="16" fill="url(#orange)"/>
+  <rect x="474" y="126" width="430" height="16" fill="url(#orange)"/>
+  <text x="689" y="128" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">从库 Slave</text>
+
+  <rect x="498" y="156" width="180" height="72" rx="10" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="588" y="178" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">I/O 线程</text>
+  <text x="588" y="198" text-anchor="middle" font-size="11.5" fill="#45688c">收 binlog 写入</text>
+  <text x="588" y="216" text-anchor="middle" font-size="11.5" fill="#45688c">relay log 中继日志</text>
+
+  <rect x="700" y="156" width="180" height="72" rx="10" fill="#eef2f7" stroke="#c8dcf2"/>
+  <text x="790" y="178" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">SQL 线程</text>
+  <text x="790" y="198" text-anchor="middle" font-size="11.5" fill="#45688c">读 relay log</text>
+  <text x="790" y="216" text-anchor="middle" font-size="11.5" fill="#45688c">重放到从库数据</text>
+
+  <line x1="678" y1="192" x2="698" y2="192" stroke="#c76f23" stroke-width="2.5" marker-end="url(#aro)"/>
+
+  <text x="480" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#14314f">binlog 三种格式</text>
+  <rect x="90" y="316" width="240" height="72" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="210" y="344" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">statement</text>
+  <text x="210" y="366" text-anchor="middle" font-size="11.5" fill="#d7e8fa">记 SQL 语句，日志小，可能不一致</text>
+
+  <rect x="360" y="316" width="240" height="72" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="344" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">row（5.7 默认）</text>
+  <text x="480" y="366" text-anchor="middle" font-size="11.5" fill="#dff3e7">记行变更，最精确，日志大</text>
+
+  <rect x="630" y="316" width="240" height="72" rx="12" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="750" y="344" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">mixed</text>
+  <text x="750" y="366" text-anchor="middle" font-size="11.5" fill="#e6ebf1">默认 statement，不确定转 row</text>
+
+  <text x="480" y="430" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">异步复制默认：主库写完不等从库；半同步复制：至少一个从库 ACK 才返回</text>
+</svg>

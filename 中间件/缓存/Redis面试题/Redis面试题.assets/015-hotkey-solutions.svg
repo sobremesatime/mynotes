@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">热点 key 的解决方案</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">某 key 被超高 QPS 集中访问 → 单点压力 / 缓存击穿 / 数据倾斜</text>
+
+  <rect x="70" y="96" width="820" height="52" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">海量请求 → 同一个热点 key（只落在一个节点）</text>
+  <text x="480" y="140" text-anchor="middle" font-size="12" fill="#fdecdd">先识别热点（客户端埋点 / 代理统计 / redis-cli --hotkeys 依赖 LFU）</text>
+
+  <line x1="480" y1="148" x2="480" y2="182" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 方案 1 -->
+  <rect x="70" y="182" width="255" height="110" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="197" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">多级缓存 / 本地缓存</text>
+  <text x="197" y="232" text-anchor="middle" font-size="11.5" fill="#d7e8fa">Caffeine / 进程内 map</text>
+  <text x="197" y="252" text-anchor="middle" font-size="11.5" fill="#d7e8fa">请求先在本地命中</text>
+  <text x="197" y="272" text-anchor="middle" font-size="11.5" fill="#d7e8fa">大幅减少打到 Redis</text>
+
+  <!-- 方案 2 -->
+  <rect x="352" y="182" width="255" height="110" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="479" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">热点 key 复制多份</text>
+  <text x="479" y="232" text-anchor="middle" font-size="11.5" fill="#dff3e7">hot:key:1 ... hot:key:N</text>
+  <text x="479" y="252" text-anchor="middle" font-size="11.5" fill="#dff3e7">随机选一份读，分散到 N 节点</text>
+  <text x="479" y="272" text-anchor="middle" font-size="11.5" fill="#dff3e7">写时同步/异步刷新副本</text>
+
+  <!-- 方案 3 -->
+  <rect x="634" y="182" width="256" height="110" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="762" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">读写分离</text>
+  <text x="762" y="232" text-anchor="middle" font-size="11.5" fill="#d7e8fa">读流量分散到多个从节点</text>
+  <text x="762" y="252" text-anchor="middle" font-size="11.5" fill="#d7e8fa">减轻主节点读压力</text>
+
+  <!-- 方案 4 -->
+  <rect x="70" y="308" width="255" height="110" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="197" y="334" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">限流 / 降级</text>
+  <text x="197" y="358" text-anchor="middle" font-size="11.5" fill="#45688c">热点接口限流</text>
+  <text x="197" y="378" text-anchor="middle" font-size="11.5" fill="#45688c">必要时降级返回兜底数据</text>
+
+  <!-- 方案 5 -->
+  <rect x="352" y="308" width="255" height="110" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="479" y="334" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">缓存预热 + 防击穿</text>
+  <text x="479" y="358" text-anchor="middle" font-size="11.5" fill="#45688c">大促前提前加载热点数据</text>
+  <text x="479" y="378" text-anchor="middle" font-size="11.5" fill="#45688c">互斥锁 / 逻辑过期防击穿</text>
+
+  <!-- 方案 6 -->
+  <rect x="634" y="308" width="256" height="110" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="762" y="334" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">重新选 key 分布</text>
+  <text x="762" y="358" text-anchor="middle" font-size="11.5" fill="#45688c">避免热点数据落同一节点</text>
+
+  <text x="480" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">核心思路：把「单点集中流量」打散到「多副本 / 多节点 / 多级缓存」</text>
+  <text x="480" y="472" text-anchor="middle" font-size="12" fill="#45688c">复制多份是「用空间和一致性换性能」，适合读多写少、可容忍最终一致的热点场景</text>
+</svg>

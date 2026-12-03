@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">流控 Flow Control：Broker 的自我保护</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">内存/磁盘达到阈值时，暂停接收新消息，防止 OOM / 磁盘写满</text>
+
+  <!-- 两个阈值 -->
+  <rect x="50" y="100" width="410" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="410" height="42" rx="14" fill="url(#blue)"/>
+  <rect x="50" y="120" width="410" height="22" fill="url(#blue)"/>
+  <text x="255" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">内存告警</text>
+  <text x="70" y="172" font-size="12.5" fill="#33475c">vm_memory_high_watermark</text>
+  <text x="70" y="198" font-size="12.5" fill="#33475c">默认 0.4（物理内存 40%）</text>
+  <text x="70" y="222" font-size="12.5" font-weight="700" fill="#1a5ca8">超过 → 触发流控</text>
+
+  <rect x="500" y="100" width="410" height="130" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="500" y="100" width="410" height="42" rx="14" fill="url(#orange)"/>
+  <rect x="500" y="120" width="410" height="22" fill="url(#orange)"/>
+  <text x="705" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">磁盘告警</text>
+  <text x="520" y="172" font-size="12.5" fill="#33475c">disk_free_limit</text>
+  <text x="520" y="198" font-size="12.5" fill="#33475c">默认 50MB（或按 RAM 比例）</text>
+  <text x="520" y="222" font-size="12.5" font-weight="700" fill="#c76f23">低于 → 触发流控</text>
+
+  <!-- 表现 -->
+  <rect x="50" y="270" width="860" height="120" rx="14" fill="#ffffff" stroke="#c0392b" filter="url(#sh)"/>
+  <text x="90" y="302" font-size="13.5" font-weight="700" fill="#c0392b">触发后的表现：</text>
+  <text x="90" y="330" font-size="12.5" fill="#33475c">• Broker 暂停读取生产者连接 → basicPublish 阻塞</text>
+  <text x="90" y="356" font-size="12.5" fill="#33475c">• 客户端表现为发送超时/变慢（confirm ack 迟迟不来）</text>
+  <text x="90" y="380" font-size="12.5" fill="#33475c">• 资源回落到安全水位 → 自动恢复接收</text>
+
+  <!-- 结论 -->
+  <rect x="50" y="410" width="860" height="60" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="438" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">流控是"保护"不是"故障"：暂停 ≠ 丢弃，消息不会丢</text>
+  <text x="480" y="460" text-anchor="middle" font-size="11.5" fill="#dff3e7">但长时间阻塞可能触发生产者超时重发 → 带来重复</text>
+
+  <text x="480" y="488" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">避免频繁流控：提消费速度 + 惰性队列 + 监控内存磁盘</text>
+</svg>

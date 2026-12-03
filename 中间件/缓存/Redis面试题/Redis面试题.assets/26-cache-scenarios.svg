@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d1544a"/><stop offset="1" stop-color="#a83a32"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#a83a32"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">缓存穿透 / 击穿 / 雪崩对比</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">三种经典缓存问题：触发原因不同，解法也不同</text>
+
+  <!-- 穿透 -->
+  <rect x="40" y="100" width="280" height="300" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="100" width="280" height="52" rx="14" fill="url(#orange)"/>
+  <text x="180" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">① 缓存穿透</text>
+  <text x="180" y="172" text-anchor="middle" font-size="12.5" fill="#33475c">查询不存在的 key</text>
+  <text x="180" y="194" text-anchor="middle" font-size="12.5" fill="#33475c">缓存 miss → DB 也无</text>
+  <text x="180" y="216" text-anchor="middle" font-size="12.5" fill="#45688c">每次请求都打 DB</text>
+  <rect x="64" y="240" width="232" height="52" rx="10" fill="#eef4fb"/>
+  <text x="180" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#1a5ca8">解法：空值缓存</text>
+  <text x="180" y="282" text-anchor="middle" font-size="12" fill="#1a5ca8">+ 布隆过滤器</text>
+  <text x="180" y="322" text-anchor="middle" font-size="12" fill="#45688c">场景：恶意攻击</text>
+  <text x="180" y="344" text-anchor="middle" font-size="12" fill="#45688c">伪造不存在的 id</text>
+
+  <!-- 击穿 -->
+  <rect x="340" y="100" width="280" height="300" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="340" y="100" width="280" height="52" rx="14" fill="url(#green)"/>
+  <text x="480" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">② 缓存击穿</text>
+  <text x="480" y="172" text-anchor="middle" font-size="12.5" fill="#33475c">单个热点 key 刚好过期</text>
+  <text x="480" y="194" text-anchor="middle" font-size="12.5" fill="#33475c">瞬间大量并发打 DB</text>
+  <text x="480" y="216" text-anchor="middle" font-size="12.5" fill="#45688c">数据存在但缓存失效</text>
+  <rect x="364" y="240" width="232" height="52" rx="10" fill="#eef4fb"/>
+  <text x="480" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#2c7d4d">解法：互斥锁</text>
+  <text x="480" y="282" text-anchor="middle" font-size="12" fill="#2c7d4d">+ 逻辑过期 / 永不过期</text>
+  <text x="480" y="322" text-anchor="middle" font-size="12" fill="#45688c">场景：秒杀、热点新闻</text>
+
+  <!-- 雪崩 -->
+  <rect x="640" y="100" width="280" height="300" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="640" y="100" width="280" height="52" rx="14" fill="url(#red)"/>
+  <text x="780" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">③ 缓存雪崩</text>
+  <text x="780" y="172" text-anchor="middle" font-size="12.5" fill="#33475c">大量 key 同时过期</text>
+  <text x="780" y="194" text-anchor="middle" font-size="12.5" fill="#33475c">或 Redis 整体宕机</text>
+  <text x="780" y="216" text-anchor="middle" font-size="12.5" fill="#45688c">请求全部涌向 DB</text>
+  <rect x="664" y="240" width="232" height="52" rx="10" fill="#eef4fb"/>
+  <text x="780" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#a83a32">解法：过期加随机</text>
+  <text x="780" y="282" text-anchor="middle" font-size="12" fill="#a83a32">+ 高可用 + 限流降级</text>
+  <text x="780" y="322" text-anchor="middle" font-size="12" fill="#45688c">场景：集中预热缓存</text>
+  <text x="780" y="344" text-anchor="middle" font-size="12" fill="#45688c">同一时刻大量过期</text>
+
+  <!-- 箭头到 DB -->
+  <line x1="180" y1="400" x2="180" y2="450" stroke="#c76f23" stroke-width="2.5" marker-end="url(#aro)"/>
+  <line x1="480" y1="400" x2="480" y2="450" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="780" y1="400" x2="780" y2="450" stroke="#a83a32" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="240" y="450" width="480" height="44" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="478" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">数据库 DB（最终都是请求打到 DB 被打挂）</text>
+
+  <text x="480" y="520" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">穿透查不存在 · 击穿热点过期 · 雪崩批量失效/宕机 —— 三者触发点不同，解法别记混</text>
+</svg>

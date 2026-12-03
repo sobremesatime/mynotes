@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">MySQL 锁分类</text>
+  <text x="480" y="68" text-anchor="middle" font-size="14" fill="#45688c">按三个维度划分：粒度（锁多大范围）、模式（能否共存）、算法（InnoDB 行锁怎么锁）</text>
+
+  <rect x="400" y="86" width="160" height="46" rx="14" fill="#14314f" filter="url(#sh)"/>
+  <text x="480" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">MySQL 锁</text>
+
+  <line x1="480" y1="132" x2="180" y2="168" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="132" x2="480" y2="168" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="480" y1="132" x2="780" y2="168" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 按粒度 -->
+  <rect x="40" y="170" width="280" height="44" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="180" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">按粒度分</text>
+  <rect x="40" y="226" width="280" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="180" y="255" text-anchor="middle" font-size="12.5" fill="#33475c">全局锁（FTWRL，全库只读）</text>
+  <rect x="40" y="284" width="280" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="180" y="313" text-anchor="middle" font-size="12.5" fill="#33475c">表级锁（表锁 + MDL）</text>
+  <rect x="40" y="342" width="280" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="180" y="371" text-anchor="middle" font-size="12.5" fill="#33475c">行级锁（InnoDB，锁行）</text>
+
+  <!-- 按模式 -->
+  <rect x="340" y="170" width="280" height="44" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">按互斥模式分</text>
+  <rect x="340" y="226" width="280" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="480" y="255" text-anchor="middle" font-size="12.5" fill="#33475c">共享锁 S（FOR SHARE）</text>
+  <rect x="340" y="284" width="280" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="480" y="313" text-anchor="middle" font-size="12.5" fill="#33475c">排他锁 X（FOR UPDATE）</text>
+  <rect x="340" y="342" width="280" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="480" y="371" text-anchor="middle" font-size="12.5" fill="#33475c">意向锁 IS / IX</text>
+
+  <!-- 按算法 -->
+  <rect x="640" y="170" width="280" height="44" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="780" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">按行锁算法分（InnoDB）</text>
+  <rect x="640" y="226" width="280" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="780" y="255" text-anchor="middle" font-size="12.5" fill="#33475c">记录锁 Record Lock</text>
+  <rect x="640" y="284" width="280" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="780" y="313" text-anchor="middle" font-size="12.5" fill="#33475c">间隙锁 Gap Lock</text>
+  <rect x="640" y="342" width="280" height="48" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="780" y="371" text-anchor="middle" font-size="12.5" fill="#33475c">临键锁 Next-Key Lock</text>
+
+  <text x="480" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">行锁依赖索引：不命中索引会退化为锁全表，加锁语句务必命中索引</text>
+</svg>

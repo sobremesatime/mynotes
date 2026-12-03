@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#14314f">进程间通信（IPC）六种方式</text>
+  <text x="480" y="70" text-anchor="middle" font-size="13.5" fill="#45688c">数据传输 vs 同步 · 是否跨主机</text>
+
+  <!-- 进程 A -->
+  <rect x="40" y="95" width="180" height="80" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="130" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">进程 A</text>
+  <text x="130" y="154" text-anchor="middle" font-size="11" fill="#dcebfa">发送方</text>
+
+  <!-- 进程 B -->
+  <rect x="740" y="95" width="180" height="80" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="830" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">进程 B</text>
+  <text x="830" y="154" text-anchor="middle" font-size="11" fill="#dcebfa">接收方</text>
+
+  <!-- 中间 6 种方式 -->
+  <rect x="300" y="92" width="360" height="46" rx="9" fill="url(#green)" filter="url(#sh)"/><text x="480" y="120" text-anchor="middle" font-size="12.5" fill="#fff">Socket：跨主机/跨进程，后端主流</text>
+  <rect x="300" y="148" width="360" height="46" rx="9" fill="url(#blue)" filter="url(#sh)"/><text x="480" y="176" text-anchor="middle" font-size="12.5" fill="#fff">管道 Pipe：命令串联（半双工）</text>
+  <rect x="300" y="204" width="360" height="46" rx="9" fill="url(#orange)" filter="url(#sh)"/><text x="480" y="232" text-anchor="middle" font-size="12.5" fill="#fff">消息队列：按类型收发，有边界</text>
+  <rect x="300" y="260" width="360" height="46" rx="9" fill="url(#green)" filter="url(#sh)"/><text x="480" y="288" text-anchor="middle" font-size="12.5" fill="#fff">共享内存：直接映射，最快（需同步）</text>
+  <rect x="300" y="316" width="360" height="46" rx="9" fill="url(#orange)" filter="url(#sh)"/><text x="480" y="344" text-anchor="middle" font-size="12.5" fill="#fff">信号量：计数器，同步/互斥</text>
+  <rect x="300" y="372" width="360" height="46" rx="9" fill="url(#blue)" filter="url(#sh)"/><text x="480" y="400" text-anchor="middle" font-size="12.5" fill="#fff">信号 Signal：异步通知（SIGTERM 优雅退出）</text>
+
+  <!-- 连接线 -->
+  <line x1="220" y1="135" x2="298" y2="115" stroke="#4a7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+  <line x1="220" y1="135" x2="298" y2="290" stroke="#4a7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+  <line x1="740" y1="135" x2="662" y2="115" stroke="#4a7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+  <line x1="740" y1="135" x2="662" y2="290" stroke="#4a7ba8" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <text x="480" y="440" text-anchor="middle" font-size="12" fill="#45688c">速度：共享内存 最快（无复制）· Socket/管道/消息队列 需在内核态复制 · 信号量/信号 不传数据</text>
+  <text x="480" y="462" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">跨主机：只有 Socket · 同步：信号量/信号 · 高性能共享：共享内存 + 信号量</text>
+</svg>
