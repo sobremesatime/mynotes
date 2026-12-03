@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Lua 脚本执行流程</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">脚本整体由单线程原子执行，执行期间其他命令排队等待</text>
+
+  <rect x="60" y="110" width="220" height="90" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="170" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">客户端</text>
+  <text x="170" y="174" text-anchor="middle" font-size="12" fill="#d7e8fa">EVAL 脚本正文</text>
+  <text x="172" y="192" text-anchor="middle" font-size="12" fill="#d7e8fa">或 EVALSHA &lt;sha1&gt;</text>
+
+  <rect x="390" y="110" width="500" height="120" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="640" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Redis 服务端（单线程）</text>
+  <text x="640" y="166" text-anchor="middle" font-size="12.5" fill="#dff3e7">1. 编译并缓存脚本（生成 SHA1）</text>
+  <text x="640" y="188" text-anchor="middle" font-size="12.5" fill="#dff3e7">2. 原子执行：逐条 redis.call 执行命令</text>
+  <text x="640" y="210" text-anchor="middle" font-size="12.5" fill="#dff3e7">3. 返回结果</text>
+
+  <line x1="280" y1="155" x2="388" y2="155" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="60" y="290" width="220" height="90" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="170" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">其他客户端命令</text>
+  <text x="170" y="350" text-anchor="middle" font-size="12" fill="#45688c">排队等待（不插队）</text>
+
+  <rect x="390" y="290" width="500" height="90" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="640" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">原子性保证</text>
+  <text x="640" y="350" text-anchor="middle" font-size="12.5" fill="#fdecdd">脚本执行期间主线程不被抢占，整个脚本是一个整体</text>
+
+  <line x1="280" y1="335" x2="388" y2="335" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <text x="480" y="428" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">脚本要短、要确定性：长脚本阻塞主线程（默认超时 5 秒），随机/时间命令会导致主从不一致</text>
+</svg>

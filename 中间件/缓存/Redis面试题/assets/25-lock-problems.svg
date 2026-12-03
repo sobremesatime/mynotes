@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 分布式锁常见问题</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">五类典型问题及对应解法</text>
+
+  <!-- 问题1 -->
+  <rect x="60" y="100" width="260" height="100" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="190" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#c76f23">① 锁误删</text>
+  <text x="190" y="154" text-anchor="middle" font-size="12" fill="#33475c">删了别人的锁</text>
+  <text x="190" y="178" text-anchor="middle" font-size="12" fill="#45688c">→ 唯一 value + Lua 原子删</text>
+
+  <!-- 问题2 -->
+  <rect x="350" y="100" width="260" height="100" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#c76f23">② 锁提前过期</text>
+  <text x="480" y="154" text-anchor="middle" font-size="12" fill="#33475c">业务没执行完锁就过期</text>
+  <text x="480" y="178" text-anchor="middle" font-size="12" fill="#45688c">→ watchdog 看门狗续期</text>
+
+  <!-- 问题3 -->
+  <rect x="640" y="100" width="260" height="100" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="770" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#c76f23">③ 单点 / 脑裂</text>
+  <text x="770" y="154" text-anchor="middle" font-size="12" fill="#33475c">主挂 / 异步复制丢锁</text>
+  <text x="770" y="178" text-anchor="middle" font-size="12" fill="#45688c">→ RedLock 多数派</text>
+
+  <!-- 问题4 -->
+  <rect x="60" y="230" width="260" height="100" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="190" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#c76f23">④ 不可重入</text>
+  <text x="190" y="284" text-anchor="middle" font-size="12" fill="#33475c">同线程重复加锁死锁</text>
+  <text x="190" y="308" text-anchor="middle" font-size="12" fill="#45688c">→ Redisson 可重入锁（Hash）</text>
+
+  <!-- 问题5 -->
+  <rect x="350" y="230" width="260" height="100" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#c0392b">⑤ GC 停顿 / 时钟跳跃</text>
+  <text x="480" y="284" text-anchor="middle" font-size="12" fill="#33475c">停顿期间锁过期却不知情</text>
+  <text x="480" y="308" text-anchor="middle" font-size="12" fill="#45688c">→ 无完美解，Fencing Token 缓解</text>
+
+  <!-- 总结 -->
+  <rect x="640" y="230" width="260" height="100" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="770" y="258" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">选型建议</text>
+  <text x="770" y="282" text-anchor="middle" font-size="12" fill="#fdeeda">能容忍极小概率冲突：</text>
+  <text x="770" y="300" text-anchor="middle" font-size="12" fill="#fdeeda">Redis + watchdog</text>
+  <text x="770" y="318" text-anchor="middle" font-size="12" fill="#fdeeda">绝不允许并发：ZK / etcd</text>
+
+  <text x="480" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">前四类有成熟解法，第五类只能缓解；本质是分布式锁依赖「时间 + 单点状态」</text>
+  <text x="480" y="416" text-anchor="middle" font-size="13" fill="#45688c">面试答法：问题 + 一句解法 + 一句选型收尾</text>
+</svg>

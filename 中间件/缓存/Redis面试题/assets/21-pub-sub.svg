@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 发布订阅（Pub/Sub）架构</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">发布者经 channel 广播，所有订阅者收到消息，发布者与订阅者互不感知</text>
+
+  <!-- 发布者 -->
+  <rect x="70" y="130" width="200" height="86" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="170" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">发布者 Publisher</text>
+  <text x="170" y="192" text-anchor="middle" font-size="12" fill="#fdeeda">PUBLISH ch msg</text>
+
+  <!-- 频道 -->
+  <rect x="390" y="120" width="180" height="120" rx="16" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">频道 Channel</text>
+  <text x="480" y="188" text-anchor="middle" font-size="12" fill="#d7e8fa">pubsub_channels</text>
+  <text x="480" y="208" text-anchor="middle" font-size="12" fill="#d7e8fa">channel → 订阅者列表</text>
+
+  <!-- 订阅者1 -->
+  <rect x="690" y="80" width="200" height="72" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="790" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">订阅者 Subscriber 1</text>
+  <text x="790" y="134" text-anchor="middle" font-size="12" fill="#dff3e7">SUBSCRIBE ch</text>
+
+  <!-- 订阅者2 -->
+  <rect x="690" y="190" width="200" height="72" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="790" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">订阅者 Subscriber 2</text>
+  <text x="790" y="244" text-anchor="middle" font-size="12" fill="#45688c">SUBSCRIBE ch</text>
+
+  <!-- 订阅者3 -->
+  <rect x="690" y="300" width="200" height="72" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="790" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">订阅者 Subscriber 3</text>
+  <text x="790" y="354" text-anchor="middle" font-size="12" fill="#45688c">SUBSCRIBE ch</text>
+
+  <!-- 发布 -->
+  <line x1="272" y1="172" x2="388" y2="180" stroke="#c76f23" stroke-width="3" marker-end="url(#aro)"/>
+  <text x="330" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">发布</text>
+
+  <!-- 广播 -->
+  <line x1="572" y1="150" x2="688" y2="118" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="572" y1="180" x2="688" y2="226" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="572" y1="205" x2="688" y2="330" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <text x="632" y="170" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">广播</text>
+
+  <text x="480" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">消息不落盘、无 ACK，订阅者离线就收不到 → 只适合不重要的实时广播</text>
+</svg>

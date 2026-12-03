@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">HyperLogLog 基数估计原理</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">不存元素本身，用哈希前导零 + 分桶估计去重数量，固定 12KB</text>
+
+  <!-- 元素 -->
+  <rect x="120" y="92" width="220" height="58" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="230" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">元素 user:123</text>
+  <text x="230" y="139" text-anchor="middle" font-size="12" fill="#d7e8fa">PFADD 写入</text>
+
+  <!-- 哈希 -->
+  <rect x="380" y="92" width="240" height="58" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="500" y="117" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">哈希 → 64 bit 二进制串</text>
+  <text x="500" y="139" text-anchor="middle" font-size="12" fill="#45688c">010011…0001</text>
+
+  <line x1="340" y1="121" x2="378" y2="121" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 分桶 -->
+  <rect x="660" y="92" width="200" height="58" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="760" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">前 14 位 → 选桶</text>
+  <text x="760" y="134" text-anchor="middle" font-size="12" fill="#45688c">后 50 位 → 算前导零</text>
+
+  <line x1="620" y1="121" x2="658" y2="121" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 桶数组 -->
+  <text x="120" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">16384 个桶</text>
+  <text x="120" y="218" text-anchor="middle" font-size="12" fill="#45688c">每个 6 bit</text>
+
+  <g font-size="12" fill="#45688c">
+    <rect x="180" y="180" width="46" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="234" y="180" width="46" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="288" y="180" width="46" height="50" rx="8" fill="url(#green)"/>
+    <rect x="342" y="180" width="46" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="396" y="180" width="46" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="450" y="180" width="46" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="504" y="180" width="46" height="50" rx="8" fill="url(#green)"/>
+    <rect x="558" y="180" width="46" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="612" y="180" width="46" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="666" y="180" width="46" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+    <rect x="720" y="180" width="46" height="50" rx="8" fill="url(#green)"/>
+    <rect x="774" y="180" width="46" height="50" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  </g>
+  <text x="203" y="202" text-anchor="middle" font-size="12" fill="#45688c">0</text>
+  <text x="257" y="202" text-anchor="middle" font-size="12" fill="#45688c">1</text>
+  <text x="311" y="202" text-anchor="middle" font-size="12" fill="#ffffff">2</text>
+  <text x="365" y="202" text-anchor="middle" font-size="12" fill="#45688c">3</text>
+  <text x="419" y="202" text-anchor="middle" font-size="12" fill="#45688c">4</text>
+  <text x="473" y="202" text-anchor="middle" font-size="12" fill="#45688c">5</text>
+  <text x="527" y="202" text-anchor="middle" font-size="12" fill="#ffffff">6</text>
+  <text x="581" y="202" text-anchor="middle" font-size="12" fill="#45688c">7</text>
+  <text x="635" y="202" text-anchor="middle" font-size="12" fill="#45688c">8</text>
+  <text x="689" y="202" text-anchor="middle" font-size="12" fill="#45688c">9</text>
+  <text x="743" y="202" text-anchor="middle" font-size="12" fill="#ffffff">10</text>
+  <text x="797" y="202" text-anchor="middle" font-size="12" fill="#45688c">11</text>
+
+  <text x="830" y="205" font-size="14" fill="#45688c">…</text>
+
+  <!-- 记录内容说明 -->
+  <rect x="120" y="252" width="500" height="66" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="370" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">每个桶记录：本桶见过的「最大前导零 + 1」</text>
+  <text x="370" y="302" text-anchor="middle" font-size="12" fill="#45688c">出现前导零 k 的概率约 1/2^k → 看到 k 说明大约有 2^k 个不同元素</text>
+
+  <!-- PFCOUNT 估计 -->
+  <rect x="660" y="252" width="200" height="66" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="760" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">PFCOUNT</text>
+  <text x="760" y="300" text-anchor="middle" font-size="12" fill="#fbead6">调和平均 + 偏差修正</text>
+
+  <line x1="620" y1="285" x2="658" y2="285" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 底部结论 -->
+  <rect x="120" y="344" width="720" height="62" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="480" y="370" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">固定内存 12KB = 16384 桶 × 6 bit</text>
+  <text x="480" y="394" text-anchor="middle" font-size="12.5" fill="#dff3e7">标准误差 ≈ 0.81%，与数据量无关，可估算上亿级基数</text>
+
+  <text x="480" y="438" text-anchor="middle" font-size="12" fill="#45688c">只统计「有多少种」，不保存具体元素，也无法取回明细</text>
+</svg>

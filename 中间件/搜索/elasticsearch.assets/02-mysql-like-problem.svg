@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">MySQL 模糊查询的四大痛点</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">LIKE '%关键词%' 看似能搜，实则数据量一大就不可用</text>
+
+  <!-- 卡片1 -->
+  <rect x="50" y="105" width="415" height="155" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="105" width="6" height="155" rx="3" fill="#c0392b"/>
+  <text x="80" y="143" font-size="16" font-weight="700" fill="#14314f">① 全表扫描，用不上索引</text>
+  <text x="80" y="180" font-size="12.5" fill="#45688c">前置通配符 % 无法走 B+ 树索引</text>
+  <text x="80" y="208" font-size="12.5" fill="#45688c">只能逐行做字符串匹配，复杂度 O(N)</text>
+  <text x="80" y="236" font-size="12.5" fill="#45688c">数据量一大，延迟就不可控</text>
+
+  <!-- 卡片2 -->
+  <rect x="495" y="105" width="415" height="155" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="495" y="105" width="6" height="155" rx="3" fill="#c0392b"/>
+  <text x="525" y="143" font-size="16" font-weight="700" fill="#14314f">② 没有「语义」，只有子串</text>
+  <text x="525" y="180" font-size="12.5" fill="#45688c">只能匹配连续字符子串</text>
+  <text x="525" y="208" font-size="12.5" fill="#45688c">搜「快充手机」匹配不到「手机 快充」</text>
+  <text x="525" y="236" font-size="12.5" fill="#45688c">不支持分词 / 同义词 / 拼写纠错</text>
+
+  <!-- 卡片3 -->
+  <rect x="50" y="290" width="415" height="155" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="290" width="6" height="155" rx="3" fill="#c0392b"/>
+  <text x="80" y="328" font-size="16" font-weight="700" fill="#14314f">③ 没有相关性排序</text>
+  <text x="80" y="365" font-size="12.5" fill="#45688c">结果按主键顺序返回，不是「最相关」</text>
+  <text x="80" y="393" font-size="12.5" fill="#45688c">用户翻好几页也找不到想要的结果</text>
+  <text x="80" y="421" font-size="12.5" fill="#45688c">无法给标题、正文等字段分别加权</text>
+
+  <!-- 卡片4 -->
+  <rect x="495" y="290" width="415" height="155" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="495" y="290" width="6" height="155" rx="3" fill="#c0392b"/>
+  <text x="525" y="328" font-size="16" font-weight="700" fill="#14314f">④ 没有分析与高亮</text>
+  <text x="525" y="365" font-size="12.5" fill="#45688c">做不了聚合统计、分组分析</text>
+  <text x="525" y="393" font-size="12.5" fill="#45688c">没有关键词高亮、搜索建议</text>
+  <text x="525" y="421" font-size="12.5" fill="#45688c">拼音搜索、纠错更是奢望</text>
+</svg>

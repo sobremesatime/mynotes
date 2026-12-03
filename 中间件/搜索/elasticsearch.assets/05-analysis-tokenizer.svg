@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="430" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">分词（Analysis）：把文本拆成词条</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">写入时拆文档，检索时拆查询串 —— 两边必须走同一套流程</text>
+
+  <rect x="40" y="120" width="190" height="66" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="135" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">① 原始文本</text>
+  <text x="135" y="173" text-anchor="middle" font-size="11.5" fill="#d7e8fa">The FOXes 快充</text>
+
+  <rect x="270" y="120" width="190" height="66" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="365" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">② Tokenizer</text>
+  <text x="365" y="173" text-anchor="middle" font-size="11.5" fill="#d7e8fa">切分成一个个词元</text>
+
+  <rect x="500" y="120" width="190" height="66" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="595" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">③ Token Filter</text>
+  <text x="595" y="173" text-anchor="middle" font-size="11.5" fill="#d7e8fa">小写 / 去停用词</text>
+
+  <rect x="730" y="120" width="190" height="66" rx="12" fill="#3fa86a" filter="url(#sh)"/>
+  <text x="825" y="150" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">④ 词条 Term</text>
+  <text x="825" y="173" text-anchor="middle" font-size="11.5" fill="#dff3e7">写入倒排索引</text>
+
+  <line x1="230" y1="153" x2="268" y2="153" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="460" y1="153" x2="498" y2="153" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="690" y1="153" x2="728" y2="153" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+
+  <text x="135" y="220" text-anchor="middle" font-size="12" fill="#45688c">"The FOXes 快充"</text>
+  <text x="365" y="220" text-anchor="middle" font-size="12" fill="#45688c">[The] [FOXes] [快充]</text>
+  <text x="595" y="220" text-anchor="middle" font-size="12" fill="#45688c">[the] [fox] [快充]</text>
+  <text x="825" y="220" text-anchor="middle" font-size="12" fill="#2c5a41">可被检索的词条</text>
+
+  <rect x="40" y="255" width="880" height="140" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="64" y="285" font-size="14" font-weight="700" fill="#14314f">两个关键点</text>
+  <text x="64" y="317" font-size="12.5" fill="#45688c">· Character Filter（可选）：分词前做字符级处理，如去 HTML 标签、&amp; → and</text>
+  <text x="64" y="347" font-size="12.5" fill="#45688c">· 中文要换分词器：默认分词器对中文按单字切，生产用 IK 分词器（ik_smart / ik_max_word）</text>
+  <text x="64" y="377" font-size="12.5" fill="#2c5a41">· 只有 text 字段会分词；keyword 字段整体作为一个词，不分词（适合精确匹配与聚合）</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">从单体到微服务：架构的演进</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">单体时代模块间直接调用；微服务时代服务独立部署、可水平扩容，地址动态变化</text>
+
+  <!-- 单体 -->
+  <rect x="40" y="120" width="330" height="300" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="120" width="330" height="52" rx="16" fill="url(#gray)"/>
+  <rect x="40" y="148" width="330" height="24" fill="url(#gray)"/>
+  <text x="205" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">单体应用（一个进程）</text>
+  <rect x="60" y="196" width="290" height="44" rx="10" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="205" y="223" text-anchor="middle" font-size="14" fill="#33475c">用户模块</text>
+  <rect x="60" y="248" width="290" height="44" rx="10" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="205" y="275" text-anchor="middle" font-size="14" fill="#33475c">订单模块</text>
+  <rect x="60" y="300" width="290" height="44" rx="10" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="205" y="327" text-anchor="middle" font-size="14" fill="#33475c">库存模块</text>
+  <text x="205" y="380" text-anchor="middle" font-size="12.5" fill="#45688c">模块间直接函数调用，共享同一数据库</text>
+
+  <!-- 箭头 -->
+  <line x1="378" y1="270" x2="450" y2="270" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="414" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#2b7fd4">拆分 / 独立部署</text>
+
+  <!-- 微服务 -->
+  <rect x="560" y="120" width="360" height="300" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="560" y="120" width="360" height="52" rx="16" fill="url(#blue)"/>
+  <rect x="560" y="148" width="360" height="24" fill="url(#blue)"/>
+  <text x="740" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">微服务（多实例部署）</text>
+
+  <text x="585" y="202" font-size="13" font-weight="700" fill="#1a5ca8">用户服务</text>
+  <rect x="585" y="212" width="66" height="34" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="618" y="233" text-anchor="middle" font-size="11" fill="#1a5ca8">实例1</text>
+  <rect x="659" y="212" width="66" height="34" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="692" y="233" text-anchor="middle" font-size="11" fill="#1a5ca8">实例2</text>
+
+  <text x="585" y="272" font-size="13" font-weight="700" fill="#1a5ca8">订单服务</text>
+  <rect x="585" y="282" width="66" height="34" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="618" y="303" text-anchor="middle" font-size="11" fill="#1a5ca8">实例1</text>
+  <rect x="659" y="282" width="66" height="34" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="692" y="303" text-anchor="middle" font-size="11" fill="#1a5ca8">实例2</text>
+  <rect x="733" y="282" width="66" height="34" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="766" y="303" text-anchor="middle" font-size="11" fill="#1a5ca8">实例3</text>
+
+  <text x="585" y="342" font-size="13" font-weight="700" fill="#1a5ca8">库存服务</text>
+  <rect x="585" y="352" width="66" height="34" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="618" y="373" text-anchor="middle" font-size="11" fill="#1a5ca8">实例1</text>
+  <rect x="659" y="352" width="66" height="34" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="692" y="373" text-anchor="middle" font-size="11" fill="#1a5ca8">实例2</text>
+
+  <text x="740" y="410" text-anchor="middle" font-size="12.5" fill="#45688c">每个服务独立部署，实例 IP/端口动态变化</text>
+</svg>

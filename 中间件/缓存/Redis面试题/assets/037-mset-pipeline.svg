@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">原生批处理命令 vs Pipeline</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">都能把 N 次网络往返压成 1 次，但一个是单命令原子、一个是多命令打包</text>
+
+  <!-- 左：MSET/MGET -->
+  <rect x="60" y="92" width="400" height="86" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="260" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">MSET / MGET（原生批处理）</text>
+  <text x="260" y="146" text-anchor="middle" font-size="12.5" fill="#d7e8fa">服务端单条命令，一次处理多个 key</text>
+  <text x="260" y="166" text-anchor="middle" font-size="12.5" fill="#d7e8fa">MSET 原子：全有或全无</text>
+
+  <!-- 右：Pipeline -->
+  <rect x="500" y="92" width="400" height="86" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="700" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Pipeline（客户端打包）</text>
+  <text x="700" y="146" text-anchor="middle" font-size="12.5" fill="#dff3e7">客户端攒多条命令，一次性发送</text>
+  <text x="700" y="166" text-anchor="middle" font-size="12.5" fill="#dff3e7">不保证原子，逐条顺序执行</text>
+
+  <!-- RTT 对比：左 逐条 -->
+  <text x="260" y="212" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">普通逐条：N 条命令 = N 次 RTT</text>
+  <rect x="90" y="228" width="120" height="40" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="150" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">客户端</text>
+  <rect x="310" y="228" width="120" height="40" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="370" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">服务端</text>
+  <line x1="150" y1="248" x2="308" y2="248" stroke="#c76f23" stroke-width="2" marker-end="url(#arb)"/>
+  <line x1="308" y1="262" x2="150" y2="262" stroke="#4a7ba8" stroke-width="2" marker-end="url(#arb)"/>
+  <line x1="150" y1="276" x2="308" y2="276" stroke="#c76f23" stroke-width="2" marker-end="url(#arb)"/>
+  <line x1="308" y1="290" x2="150" y2="290" stroke="#4a7ba8" stroke-width="2" marker-end="url(#arb)"/>
+  <line x1="150" y1="304" x2="308" y2="304" stroke="#c76f23" stroke-width="2" marker-end="url(#arb)"/>
+  <line x1="308" y1="318" x2="150" y2="318" stroke="#4a7ba8" stroke-width="2" marker-end="url(#arb)"/>
+
+  <!-- RTT 对比：右 Pipeline -->
+  <text x="700" y="212" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">Pipeline：N 条命令 = 1 次 RTT</text>
+  <rect x="530" y="228" width="120" height="40" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="590" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">客户端</text>
+  <rect x="750" y="228" width="120" height="40" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="810" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">服务端</text>
+  <line x1="590" y1="248" x2="748" y2="248" stroke="#2c7d4d" stroke-width="3" marker-end="url(#arg)"/>
+  <text x="669" y="240" text-anchor="middle" font-size="11.5" fill="#2c7d4d">cmd1 cmd2 cmd3</text>
+  <line x1="748" y1="262" x2="590" y2="262" stroke="#2c7d4d" stroke-width="3" marker-end="url(#arg)"/>
+  <text x="669" y="284" text-anchor="middle" font-size="11.5" fill="#2c7d4d">r1 r2 r3</text>
+
+  <!-- 底部结论 -->
+  <rect x="60" y="352" width="840" height="66" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="378" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">要原子批量 → MSET / MGET；要灵活合批（混合命令）→ Pipeline</text>
+  <text x="480" y="400" text-anchor="middle" font-size="12.5" fill="#fbead6">既要合批又要原子：用 MULTI/EXEC 事务或 Lua 脚本</text>
+
+  <text x="480" y="438" text-anchor="middle" font-size="12" fill="#45688c">Pipeline 命令过多会占服务端回复缓冲，需分批发送</text>
+</svg>

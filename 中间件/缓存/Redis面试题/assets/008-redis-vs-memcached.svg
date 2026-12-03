@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis vs Memcached</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">Redis 是数据结构服务器，Memcached 是纯 KV 缓存</text>
+
+  <!-- 左列 Redis -->
+  <rect x="40" y="100" width="430" height="330" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="100" width="430" height="48" rx="16" fill="url(#blue)"/>
+  <rect x="40" y="124" width="430" height="24" fill="url(#blue)"/>
+  <text x="255" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Redis（数据结构服务器）</text>
+
+  <text x="60" y="184" font-size="12.5" font-weight="700" fill="#1a5ca8">数据类型：</text>
+  <text x="150" y="184" font-size="12.5" fill="#33475c">String/List/Hash/Set/ZSet 等丰富类型</text>
+  <text x="60" y="216" font-size="12.5" font-weight="700" fill="#1a5ca8">持久化：</text>
+  <text x="150" y="216" font-size="12.5" fill="#33475c">支持 RDB / AOF，可恢复</text>
+  <text x="60" y="248" font-size="12.5" font-weight="700" fill="#1a5ca8">线程模型：</text>
+  <text x="150" y="248" font-size="12.5" fill="#33475c">命令执行单线程（6.0 IO 多线程）</text>
+  <text x="60" y="280" font-size="12.5" font-weight="700" fill="#1a5ca8">集群：</text>
+  <text x="150" y="280" font-size="12.5" fill="#33475c">原生 Redis Cluster（hash slot 分片）</text>
+  <text x="60" y="312" font-size="12.5" font-weight="700" fill="#1a5ca8">内存管理：</text>
+  <text x="150" y="312" font-size="12.5" fill="#33475c">8 种淘汰策略 + 紧凑数据结构</text>
+  <text x="60" y="344" font-size="12.5" font-weight="700" fill="#1a5ca8">value 上限：</text>
+  <text x="150" y="344" font-size="12.5" fill="#33475c">最大 512MB</text>
+  <text x="60" y="376" font-size="12.5" font-weight="700" fill="#1a5ca8">附加能力：</text>
+  <text x="150" y="376" font-size="12.5" fill="#33475c">事务、Lua、pub/sub、锁、排行榜</text>
+  <text x="60" y="408" font-size="12.5" font-weight="700" fill="#1a5ca8">底层结构：</text>
+  <text x="150" y="408" font-size="12.5" fill="#33475c">SDS、跳表、listpack、dict</text>
+
+  <!-- 右列 Memcached -->
+  <rect x="490" y="100" width="430" height="330" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="490" y="100" width="430" height="48" rx="16" fill="url(#gray)"/>
+  <rect x="490" y="124" width="430" height="24" fill="url(#gray)"/>
+  <text x="705" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Memcached（纯 KV 缓存）</text>
+
+  <text x="510" y="184" font-size="12.5" font-weight="700" fill="#5a6a82">数据类型：</text>
+  <text x="600" y="184" font-size="12.5" fill="#33475c">仅 String（key-value 二进制）</text>
+  <text x="510" y="216" font-size="12.5" font-weight="700" fill="#5a6a82">持久化：</text>
+  <text x="600" y="216" font-size="12.5" fill="#33475c">不支持，重启即丢</text>
+  <text x="510" y="248" font-size="12.5" font-weight="700" fill="#5a6a82">线程模型：</text>
+  <text x="600" y="248" font-size="12.5" fill="#33475c">多线程，多核利用率高</text>
+  <text x="510" y="280" font-size="12.5" font-weight="700" fill="#5a6a82">集群：</text>
+  <text x="600" y="280" font-size="12.5" fill="#33475c">无原生集群，靠客户端一致性哈希</text>
+  <text x="510" y="312" font-size="12.5" font-weight="700" fill="#5a6a82">内存管理：</text>
+  <text x="600" y="312" font-size="12.5" fill="#33475c">slab 分配器（固定 chunk，有碎片）</text>
+  <text x="510" y="344" font-size="12.5" font-weight="700" fill="#5a6a82">value 上限：</text>
+  <text x="600" y="344" font-size="12.5" fill="#33475c">默认 1MB（可调）</text>
+  <text x="510" y="376" font-size="12.5" font-weight="700" fill="#5a6a82">附加能力：</text>
+  <text x="600" y="376" font-size="12.5" fill="#33475c">仅 LRU 淘汰，无事务/脚本</text>
+  <text x="510" y="408" font-size="12.5" font-weight="700" fill="#5a6a82">底层结构：</text>
+  <text x="600" y="408" font-size="12.5" fill="#33475c">slab allocator</text>
+
+  <text x="480" y="456" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">选型：要数据结构/持久化/集群 → Redis；纯 KV 缓存 + 极限吞吐 → Memcached</text>
+</svg>

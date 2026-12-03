@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">分布式锁看门狗（Watchdog）续期</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">锁默认 30s 有效，watchdog 每 10s 检查并重置回 30s，业务结束才停止</text>
+
+  <!-- 时间轴 -->
+  <line x1="80" y1="200" x2="880" y2="200" stroke="#4a7ba8" stroke-width="2.5"/>
+  <text x="80" y="230" text-anchor="middle" font-size="12" fill="#45688c">0s 加锁</text>
+  <text x="240" y="230" text-anchor="middle" font-size="12" fill="#45688c">10s 续期</text>
+  <text x="400" y="230" text-anchor="middle" font-size="12" fill="#45688c">20s 续期</text>
+  <text x="560" y="230" text-anchor="middle" font-size="12" fill="#45688c">30s 续期</text>
+  <text x="800" y="230" text-anchor="middle" font-size="12" fill="#45688c">业务完成</text>
+
+  <!-- 加锁点 -->
+  <circle cx="80" cy="200" r="8" fill="#2c7d4d"/>
+  <!-- 续期点 -->
+  <circle cx="240" cy="200" r="7" fill="#c76f23"/>
+  <circle cx="400" cy="200" r="7" fill="#c76f23"/>
+  <circle cx="560" cy="200" r="7" fill="#c76f23"/>
+  <!-- 释放点 -->
+  <circle cx="800" cy="200" r="8" fill="#c0392b"/>
+
+  <!-- 有效期条 -->
+  <rect x="80" y="120" width="560" height="40" rx="10" fill="url(#green)" filter="url(#sh)"/>
+  <text x="360" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">锁有效期（每次续期都重置为 30s，不断向前滚动）</text>
+
+  <!-- 续期箭头 -->
+  <line x1="240" y1="164" x2="240" y2="196" stroke="#c76f23" stroke-width="2" marker-end="url(#arg)"/>
+  <line x1="400" y1="164" x2="400" y2="196" stroke="#c76f23" stroke-width="2" marker-end="url(#arg)"/>
+  <line x1="560" y1="164" x2="560" y2="196" stroke="#c76f23" stroke-width="2" marker-end="url(#arg)"/>
+
+  <!-- 无续期的对比条 -->
+  <rect x="80" y="290" width="240" height="40" rx="10" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="200" y="315" text-anchor="middle" font-size="12.5" font-weight="700" fill="#33475c">无续期：30s 到期即释放</text>
+  <line x1="320" y1="310" x2="360" y2="310" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arg)"/>
+  <text x="420" y="315" text-anchor="middle" font-size="12.5" fill="#c0392b">业务还没执行完 → 锁被抢走 → 并发</text>
+
+  <text x="480" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">Redisson：lock() 不指定 leaseTime → 默认 30s，watchdog 每 10s（1/3）续期</text>
+  <text x="480" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">显式指定 leaseTime 则不续期；unlock() 后看门狗停止</text>
+</svg>

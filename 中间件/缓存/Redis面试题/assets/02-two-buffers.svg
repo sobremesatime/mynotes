@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">两个缓冲区：replication buffer vs repl_backlog_buffer</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">一个管「正在连接」的从节点，一个管「断线重连」的从节点</text>
+
+  <!-- 左：replication buffer -->
+  <rect x="40" y="110" width="420" height="300" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="110" width="420" height="48" rx="16" fill="url(#blue)"/>
+  <rect x="40" y="134" width="420" height="24" fill="url(#blue)"/>
+  <text x="250" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">replication buffer（复制缓冲区）</text>
+
+  <text x="60" y="196" font-size="12.5" font-weight="700" fill="#1a5ca8">用途：给「正在连接」的从节点用</text>
+  <text x="60" y="238" font-size="12.5" fill="#33475c">归属：每个从节点一个（N 个从 = N 个）</text>
+  <text x="60" y="278" font-size="12.5" fill="#33475c">内容：全量同步期间暂存新写命令，</text>
+  <text x="60" y="304" font-size="12.5" fill="#33475c">　　　以及命令传播阶段的写命令</text>
+  <text x="60" y="348" font-size="12.5" fill="#33475c">控制：client-output-buffer-limit</text>
+  <text x="60" y="386" font-size="12.5" font-weight="700" fill="#1a5ca8">特点：一对一，从节点断开即回收</text>
+
+  <!-- 右：repl_backlog_buffer -->
+  <rect x="520" y="110" width="400" height="300" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="520" y="110" width="400" height="48" rx="16" fill="url(#green)"/>
+  <rect x="520" y="134" width="400" height="24" fill="url(#green)"/>
+  <text x="720" y="141" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">repl_backlog_buffer（积压缓冲区）</text>
+
+  <text x="540" y="196" font-size="12.5" font-weight="700" fill="#2c7d4d">用途：给「断线重连」的从节点做增量同步</text>
+  <text x="540" y="238" font-size="12.5" fill="#33475c">归属：主节点只有一个，所有从共用</text>
+  <text x="540" y="278" font-size="12.5" fill="#33475c">内容：环形结构，记录最近一段写命令</text>
+  <text x="540" y="318" font-size="12.5" fill="#33475c">　　　写满后覆盖最早的数据</text>
+  <text x="540" y="362" font-size="12.5" fill="#33475c">控制：repl-backlog-size（默认 1MB）</text>
+  <text x="540" y="398" font-size="12.5" font-weight="700" fill="#2c7d4d">特点：一对多，环形写满覆盖旧数据</text>
+
+  <text x="480" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">别搞混：replication buffer 是「一对一」的，backlog 是「一对多」共享的</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">dict 渐进式 rehash</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">扩容时不一次性搬完，用 rehashidx 游标每次操作搬一小批，避免卡顿</text>
+
+  <!-- 旧表 ht[0] -->
+  <rect x="90" y="120" width="360" height="220" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="270" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">ht[0] 旧表（size = 4）</text>
+  <rect x="118" y="166" width="70" height="56" rx="8" fill="url(#blue)"/>
+  <text x="153" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">桶 0</text>
+  <text x="153" y="210" text-anchor="middle" font-size="11" fill="#d7e8fa">已搬</text>
+  <rect x="200" y="166" width="70" height="56" rx="8" fill="url(#blue)"/>
+  <text x="235" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">桶 1</text>
+  <text x="235" y="210" text-anchor="middle" font-size="11" fill="#d7e8fa">已搬</text>
+  <rect x="282" y="166" width="70" height="56" rx="8" fill="url(#orange)"/>
+  <text x="317" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">桶 2</text>
+  <text x="317" y="210" text-anchor="middle" font-size="11" fill="#fdebd0">正在搬</text>
+  <rect x="364" y="166" width="70" height="56" rx="8" fill="#e8edf3"/>
+  <text x="399" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6a82">桶 3</text>
+  <text x="399" y="210" text-anchor="middle" font-size="11" fill="#7d8ba0">未搬</text>
+
+  <text x="270" y="252" text-anchor="middle" font-size="12" fill="#c0392b">rehashidx = 2（游标记录搬到哪）</text>
+  <text x="270" y="274" text-anchor="middle" font-size="12" fill="#45688c">查找：先查 ht[0]，再查 ht[1]</text>
+  <text x="270" y="296" text-anchor="middle" font-size="12" fill="#45688c">新写入：直接进 ht[1]</text>
+  <text x="270" y="318" text-anchor="middle" font-size="12" fill="#45688c">空闲时定时任务也会主动搬</text>
+
+  <!-- 新表 ht[1] -->
+  <rect x="510" y="120" width="360" height="220" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="690" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#2c7d4d">ht[1] 新表（size = 8）</text>
+  <rect x="538" y="166" width="70" height="56" rx="8" fill="url(#green)"/>
+  <text x="573" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">桶 0</text>
+  <text x="573" y="210" text-anchor="middle" font-size="11" fill="#dff3e7">有数据</text>
+  <rect x="620" y="166" width="70" height="56" rx="8" fill="url(#green)"/>
+  <text x="655" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">桶 1</text>
+  <text x="655" y="210" text-anchor="middle" font-size="11" fill="#dff3e7">有数据</text>
+  <rect x="702" y="166" width="70" height="56" rx="8" fill="url(#green)"/>
+  <text x="737" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">桶 2</text>
+  <text x="737" y="210" text-anchor="middle" font-size="11" fill="#dff3e7">有数据</text>
+  <rect x="784" y="166" width="70" height="56" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="819" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">桶 3</text>
+  <text x="819" y="210" text-anchor="middle" font-size="11" fill="#45688c">空</text>
+  <rect x="538" y="234" width="70" height="56" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="573" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">桶 4</text>
+  <rect x="620" y="234" width="70" height="56" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="655" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">桶 5</text>
+  <rect x="702" y="234" width="70" height="56" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="737" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">桶 6</text>
+  <rect x="784" y="234" width="70" height="56" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="819" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">桶 7</text>
+
+  <text x="690" y="318" text-anchor="middle" font-size="12" fill="#2c7d4d">新表槽位翻倍，数据重新取模散列</text>
+
+  <!-- 搬移箭头 -->
+  <line x1="317" y1="194" x2="508" y2="194" stroke="#c76f23" stroke-width="2.5" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+  <text x="412" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#c76f23">搬一小批</text>
+
+  <text x="480" y="400" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">单次操作只多搬几桶，把大表搬迁的成本摊薄到每次请求，避免主线程长时间阻塞</text>
+  <text x="480" y="428" text-anchor="middle" font-size="12.5" fill="#45688c">搬完：交换 ht[0]/ht[1]，释放旧表，rehashidx 置回 -1</text>
+</svg>

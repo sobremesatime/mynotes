@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="450" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">分片与副本：水平扩展 + 高可用</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">一个索引拆成多个主分片，每个主分片带副本，且分散在不同节点上</text>
+
+  <!-- Node1 -->
+  <rect x="60" y="140" width="240" height="200" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="60" y="140" width="240" height="44" rx="14" fill="url(#green)"/>
+  <rect x="60" y="164" width="240" height="20" fill="url(#green)"/>
+  <text x="180" y="169" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Node 1</text>
+  <rect x="85" y="205" width="190" height="52" rx="10" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="180" y="237" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">P0  主分片</text>
+  <rect x="85" y="275" width="190" height="52" rx="10" fill="#eef1f4" stroke="#cdd5dd"/>
+  <text x="180" y="307" text-anchor="middle" font-size="13" fill="#5a6a82">R1  副本分片</text>
+
+  <!-- Node2 -->
+  <rect x="360" y="140" width="240" height="200" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="360" y="140" width="240" height="44" rx="14" fill="url(#green)"/>
+  <rect x="360" y="164" width="240" height="20" fill="url(#green)"/>
+  <text x="480" y="169" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Node 2</text>
+  <rect x="385" y="205" width="190" height="52" rx="10" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="480" y="237" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">P1  主分片</text>
+  <rect x="385" y="275" width="190" height="52" rx="10" fill="#eef1f4" stroke="#cdd5dd"/>
+  <text x="480" y="307" text-anchor="middle" font-size="13" fill="#5a6a82">R2  副本分片</text>
+
+  <!-- Node3 -->
+  <rect x="660" y="140" width="240" height="200" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="660" y="140" width="240" height="44" rx="14" fill="url(#green)"/>
+  <rect x="660" y="164" width="240" height="20" fill="url(#green)"/>
+  <text x="780" y="169" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Node 3</text>
+  <rect x="685" y="205" width="190" height="52" rx="10" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="780" y="237" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">P2  主分片</text>
+  <rect x="685" y="275" width="190" height="52" rx="10" fill="#eef1f4" stroke="#cdd5dd"/>
+  <text x="780" y="307" text-anchor="middle" font-size="13" fill="#5a6a82">R0  副本分片</text>
+
+  <text x="480" y="385" text-anchor="middle" font-size="13" fill="#33475c">副本绝不与它的主分片同节点 → 一台机器挂了，数据仍能从副本恢复</text>
+  <text x="480" y="413" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">主分片数创建后不可改；副本数可动态调整（容灾 + 分担读请求）</text>
+</svg>

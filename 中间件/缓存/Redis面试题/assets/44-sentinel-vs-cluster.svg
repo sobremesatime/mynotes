@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Sentinel vs Cluster 架构对比</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">Sentinel 管高可用（单主全量）；Cluster 管分片扩容（多主分片）</text>
+
+  <!-- 左：Sentinel -->
+  <text x="255" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#14314f">Sentinel 模式</text>
+  <rect x="200" y="120" width="110" height="44" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="255" y="147" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">哨兵集群</text>
+  <rect x="195" y="195" width="120" height="60" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="255" y="220" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">主节点</text>
+  <text x="255" y="240" text-anchor="middle" font-size="11" fill="#dff3e7">全量数据</text>
+  <rect x="105" y="290" width="110" height="54" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="160" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">从节点1</text>
+  <rect x="295" y="290" width="110" height="54" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="350" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">从节点2</text>
+  <line x1="255" y1="164" x2="255" y2="193" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <line x1="255" y1="255" x2="160" y2="288" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="255" y1="255" x2="350" y2="288" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="250" y1="164" x2="165" y2="288" stroke="#4a7ba8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="260" y1="164" x2="345" y2="288" stroke="#4a7ba8" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- 分隔线 -->
+  <line x1="480" y1="100" x2="480" y2="360" stroke="#c8dcf2" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- 右：Cluster -->
+  <text x="705" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#14314f">Cluster 模式</text>
+  <text x="705" y="128" text-anchor="middle" font-size="12" fill="#45688c">16384 个 slot 分片到 3 个主节点</text>
+  <rect x="555" y="145" width="100" height="60" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="605" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">主节点1</text>
+  <text x="605" y="190" text-anchor="middle" font-size="10" fill="#dff3e7">slot 0-5460</text>
+  <rect x="675" y="145" width="100" height="60" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="725" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">主节点2</text>
+  <text x="725" y="190" text-anchor="middle" font-size="10" fill="#dff3e7">5461-10922</text>
+  <rect x="795" y="145" width="100" height="60" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="845" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">主节点3</text>
+  <text x="845" y="190" text-anchor="middle" font-size="10" fill="#dff3e7">10923-16383</text>
+  <rect x="555" y="290" width="100" height="54" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="605" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">从节点1</text>
+  <rect x="675" y="290" width="100" height="54" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="725" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">从节点2</text>
+  <rect x="795" y="290" width="100" height="54" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="845" y="322" text-anchor="middle" font-weight="700" fill="#33475c">从节点3</text>
+  <line x1="605" y1="205" x2="605" y2="288" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="725" y1="205" x2="725" y2="288" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="845" y1="205" x2="845" y2="288" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+
+  <text x="480" y="424" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">Sentinel：单主全量 + 自动故障转移；Cluster：多主分片 + 各分片自带主从与故障转移</text>
+</svg>

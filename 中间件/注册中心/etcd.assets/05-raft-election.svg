@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="lead" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="fol" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="cand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b6bd0"/><stop offset="1" stop-color="#7a4bb0"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#7a4bb0"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Raft Leader 选举（多数派投票）</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">Leader 宕机后，超时的节点发起选举，拿到过半选票即成为新 Leader</text>
+
+  <!-- 第一步：原 Leader 宕机 -->
+  <rect x="40" y="110" width="210" height="90" rx="14" fill="#eef1f4" stroke="#cdd5dd" filter="url(#sh)"/>
+  <text x="145" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#8a97a5">原 Leader</text>
+  <text x="145" y="180" text-anchor="middle" font-size="12.5" fill="#c0392b">宕机 / 失联</text>
+
+  <rect x="300" y="110" width="290" height="90" rx="14" fill="url(#cand)" filter="url(#sh)"/>
+  <text x="445" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Candidate（候选者）</text>
+  <text x="445" y="176" text-anchor="middle" font-size="12.5" fill="#efe4f7">心跳超时 → 投自己一票 → 拉票</text>
+
+  <rect x="640" y="110" width="210" height="90" rx="14" fill="url(#fol)" filter="url(#sh)"/>
+  <text x="745" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Follower（跟随者）</text>
+  <text x="745" y="180" text-anchor="middle" font-size="12.5" fill="#d7e8fa">选我？投票给我</text>
+
+  <!-- 投票连线 -->
+  <line x1="445" y1="200" x2="445" y2="250" stroke="#7a4bb0" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="445" y1="250" x2="160" y2="250" stroke="#7a4bb0" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <line x1="445" y1="250" x2="730" y2="250" stroke="#7a4bb0" stroke-width="2.5"/>
+  <text x="300" y="242" text-anchor="middle" font-size="12" fill="#7a4bb0">请求投票</text>
+  <text x="620" y="242" text-anchor="middle" font-size="12" fill="#7a4bb0">赞成票</text>
+
+  <!-- 第二步：成为新 Leader -->
+  <rect x="300" y="290" width="290" height="100" rx="14" fill="url(#lead)" filter="url(#sh)"/>
+  <text x="445" y="330" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">成为新 Leader</text>
+  <text x="445" y="360" text-anchor="middle" font-size="12.5" fill="#fdeedd">拿到多数票（≥ 2/3）→ 当选</text>
+
+  <text x="480" y="430" text-anchor="middle" font-size="13.5" fill="#45688c">只有日志最新、获多数票的节点才能当选 → 保证已提交数据不丢失</text>
+</svg>

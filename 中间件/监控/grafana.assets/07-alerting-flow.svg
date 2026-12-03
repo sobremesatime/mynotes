@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Grafana 统一告警（Unified Alerting）流程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">告警规则 → 周期评估 → 状态判定 → 通知渠道 → 分组 / 静默</text>
+
+  <!-- ① 告警规则 -->
+  <rect x="40" y="150" width="180" height="120" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="130" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">① 告警规则</text>
+  <text x="130" y="216" text-anchor="middle" font-size="13" fill="#d7e8fa">Alert Rule</text>
+  <text x="130" y="246" text-anchor="middle" font-size="12" fill="#d7e8fa">复用面板查询</text>
+
+  <!-- ② 评估 -->
+  <rect x="250" y="150" width="180" height="120" rx="14" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="340" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">② 评估</text>
+  <text x="340" y="216" text-anchor="middle" font-size="13" fill="#e3e9f2">Evaluation</text>
+  <text x="340" y="246" text-anchor="middle" font-size="12" fill="#e3e9f2">周期执行查询</text>
+
+  <!-- ③ 状态 -->
+  <rect x="460" y="150" width="200" height="120" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="560" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">③ 状态 State</text>
+  <text x="560" y="216" text-anchor="middle" font-size="12" fill="#fdeedd">Alerting（命中）</text>
+  <text x="560" y="246" text-anchor="middle" font-size="12" fill="#fdeedd">No Data / Error</text>
+
+  <!-- ④ 通知 -->
+  <rect x="690" y="150" width="230" height="120" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="805" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">④ 通知渠道</text>
+  <text x="805" y="216" text-anchor="middle" font-size="12.5" fill="#d7f0e0">Contact Point</text>
+  <text x="805" y="246" text-anchor="middle" font-size="12" fill="#d7f0e0">钉钉/企微/邮件/Webhook</text>
+
+  <!-- 连线 -->
+  <line x1="220" y1="210" x2="246" y2="210" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="430" y1="210" x2="456" y2="210" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="660" y1="210" x2="686" y2="210" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- 分组 / 静默 -->
+  <rect x="40" y="300" width="880" height="64" rx="12" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="480" y="326" text-anchor="middle" font-size="12.5" fill="#33475c">分组 Grouping：同类告警合并成一条，避免风暴　｜　静默 Silence：维护窗口临时屏蔽</text>
+  <text x="480" y="350" text-anchor="middle" font-size="12.5" fill="#33475c">注意：No Data ≠ 正常 —— 需显式决定「无数据」「查询报错」如何处理</text>
+
+  <text x="480" y="404" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">与 Alertmanager 的关系：核心指标告警交给 Alertmanager（分组/抑制更成熟）</text>
+  <text x="480" y="436" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">Grafana 统一告警适合中小规模、追求统一入口，两者可并存</text>
+</svg>
