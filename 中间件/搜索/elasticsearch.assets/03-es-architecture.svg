@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Elasticsearch 整体架构</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">索引拆成多个分片，分布在多个节点上，对外表现为一个集群</text>
+
+  <!-- 客户端 -->
+  <rect x="40" y="225" width="170" height="90" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="125" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">客户端</text>
+  <text x="125" y="288" text-anchor="middle" font-size="12" fill="#d7e8fa">Kibana / Go 应用</text>
+
+  <line x1="212" y1="270" x2="246" y2="270" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- 集群 -->
+  <rect x="250" y="95" width="670" height="370" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="272" y="125" font-size="13" font-weight="700" fill="#1a5ca8">ES 集群（cluster.name 相同即可组网）</text>
+
+  <!-- Master -->
+  <rect x="280" y="150" width="182" height="118" rx="13" fill="url(#blue)"/>
+  <text x="371" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Master 节点</text>
+  <text x="371" y="210" text-anchor="middle" font-size="11.5" fill="#d7e8fa">管理元数据</text>
+  <text x="371" y="234" text-anchor="middle" font-size="11.5" fill="#d7e8fa">分片分配 / 集群状态</text>
+
+  <!-- Data1 -->
+  <rect x="494" y="150" width="182" height="118" rx="13" fill="url(#green)"/>
+  <text x="585" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Data 节点①</text>
+  <rect x="506" y="196" width="72" height="30" rx="8" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="542" y="216" text-anchor="middle" font-size="12" fill="#2c7d4d">P0</text>
+  <rect x="592" y="196" width="72" height="30" rx="8" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="628" y="216" text-anchor="middle" font-size="12" fill="#2c7d4d">P1</text>
+
+  <!-- Data2 -->
+  <rect x="708" y="150" width="182" height="118" rx="13" fill="url(#green)"/>
+  <text x="799" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Data 节点②</text>
+  <rect x="720" y="196" width="72" height="30" rx="8" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="756" y="216" text-anchor="middle" font-size="12" fill="#2c7d4d">R0</text>
+  <rect x="806" y="196" width="72" height="30" rx="8" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="842" y="216" text-anchor="middle" font-size="12" fill="#2c7d4d">R1</text>
+
+  <line x1="272" y1="292" x2="898" y2="292" stroke="#d3e2f2" stroke-width="1.5"/>
+
+  <text x="480" y="328" text-anchor="middle" font-size="13" fill="#33475c">索引 = 多个主分片（P）+ 副本分片（R）</text>
+  <text x="480" y="360" text-anchor="middle" font-size="13" fill="#33475c">分片分布在不同 Data 节点 → 水平扩展 + 高可用</text>
+  <text x="480" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">每个分片底层是一个 Lucene 索引（即倒排索引）</text>
+
+  <text x="480" y="440" text-anchor="middle" font-size="12.5" fill="#45688c">P = Primary 主分片（承接写入）　R = Replica 副本分片（容灾 + 分担查询）</text>
+</svg>

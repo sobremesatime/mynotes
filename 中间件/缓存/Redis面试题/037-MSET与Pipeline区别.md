@@ -36,7 +36,11 @@ cmds, err := pipe.Exec(ctx)  // 一次性发送，一次性返回
 
 ### 1）RTT 对比图
 
+<<<<<<< HEAD
 ![原生批处理 vs Pipeline](Redis面试题.assets/037-mset-pipeline.svg)
+=======
+![原生批处理 vs Pipeline](assets/037-mset-pipeline.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）四个维度的区别
 

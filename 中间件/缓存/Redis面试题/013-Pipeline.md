@@ -36,7 +36,11 @@ cmds, err := pipe.Exec(ctx) // 一次性发送并接收全部结果
 
 ### 1）有无 Pipeline 的 RTT 对比
 
+<<<<<<< HEAD
 ![Pipeline 减少 RTT](Redis面试题.assets/013-pipeline-rtt.svg)
+=======
+![Pipeline 减少 RTT](assets/013-pipeline-rtt.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）Pipeline 不是原子操作（重点）
 

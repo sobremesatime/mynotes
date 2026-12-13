@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">正排索引 vs 倒排索引</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">一个「按文档查词」，一个「按词查文档」——搜索要的是后者</text>
+
+  <!-- 左：正排 -->
+  <rect x="40" y="110" width="400" height="300" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="40" y="110" width="400" height="48" rx="16" fill="url(#gray)"/>
+  <rect x="40" y="134" width="400" height="24" fill="url(#gray)"/>
+  <text x="240" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">正排索引（Forward Index）</text>
+
+  <text x="60" y="192" font-size="12.5" font-weight="700" fill="#5a6a82">文档 → 它包含的词</text>
+  <rect x="60" y="206" width="360" height="42" rx="9" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="76" y="232" font-size="13" fill="#33475c">Doc1  →  苹果, 手机, 快充</text>
+  <rect x="60" y="258" width="360" height="42" rx="9" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="76" y="284" font-size="13" fill="#33475c">Doc2  →  华为, 手机, 5G</text>
+
+  <text x="240" y="336" text-anchor="middle" font-size="12.5" fill="#45688c">知道文档，能列出它有哪些词</text>
+  <text x="240" y="366" text-anchor="middle" font-size="12.5" fill="#c0392b">但「哪些文档含『手机』」仍要遍历所有文档</text>
+
+  <!-- 右：倒排 -->
+  <rect x="520" y="110" width="400" height="300" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="520" y="110" width="400" height="48" rx="16" fill="url(#green)"/>
+  <rect x="520" y="134" width="400" height="24" fill="url(#green)"/>
+  <text x="720" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">倒排索引（Inverted Index）</text>
+
+  <text x="540" y="192" font-size="12.5" font-weight="700" fill="#2c7d4d">词 → 包含它的文档列表</text>
+  <rect x="540" y="206" width="360" height="42" rx="9" fill="#e8f5ee" stroke="#a8d8bd"/>
+  <text x="556" y="232" font-size="13" fill="#2c5a41">手机  →  [Doc1, Doc2]</text>
+  <rect x="540" y="258" width="360" height="42" rx="9" fill="#e8f5ee" stroke="#a8d8bd"/>
+  <text x="556" y="284" font-size="13" fill="#2c5a41">快充  →  [Doc1]　5G → [Doc2]</text>
+
+  <text x="720" y="336" text-anchor="middle" font-size="12.5" fill="#45688c">每个词后挂一个 posting list（文档编号表）</text>
+  <text x="720" y="366" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5a41">按词直接定位文档 → 这才是搜索的基础</text>
+</svg>

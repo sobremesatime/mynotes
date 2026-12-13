@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+    <marker id="ard" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5a6a82"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 集群脑裂（Split-Brain）场景</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">网络分区把老主隔离，哨兵选出新主，两个主同时接收写入</text>
+
+  <!-- 客户端 -->
+  <rect x="370" y="92" width="220" height="62" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="480" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">客户端</text>
+  <text x="480" y="142" text-anchor="middle" font-size="12" fill="#d7e8fa">写请求</text>
+
+  <!-- 哨兵 -->
+  <rect x="640" y="150" width="180" height="56" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="730" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">哨兵集群</text>
+  <text x="730" y="194" text-anchor="middle" font-size="11.5" fill="#fdeeda">误判主节点下线</text>
+
+  <!-- 网络分区虚线 -->
+  <line x1="480" y1="92" x2="480" y2="330" stroke="#c0392b" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="480" y="356" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">网络分区（脑裂）</text>
+
+  <!-- 左侧：老主 -->
+  <rect x="80" y="180" width="230" height="92" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="195" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">老主节点 Master A</text>
+  <text x="195" y="242" text-anchor="middle" font-size="12" fill="#dff3e7">被隔离，仍在接收写</text>
+  <text x="195" y="260" text-anchor="middle" font-size="12" fill="#fde2d0">（这些写最终会丢）</text>
+
+  <!-- 左侧：老从 -->
+  <rect x="80" y="300" width="230" height="64" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="195" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">从节点 Slave A</text>
+  <text x="195" y="350" text-anchor="middle" font-size="12" fill="#45688c">与老主一起被隔离</text>
+
+  <!-- 右侧：新主 -->
+  <rect x="640" y="224" width="230" height="92" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="755" y="260" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">新主节点 Master B</text>
+  <text x="755" y="286" text-anchor="middle" font-size="12" fill="#d7e8fa">被哨兵提升为主</text>
+  <text x="755" y="304" text-anchor="middle" font-size="12" fill="#d7e8fa">开始接收写请求</text>
+
+  <!-- 右侧：新从 -->
+  <rect x="640" y="300" width="230" height="64" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="755" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">从节点 Slave B</text>
+  <text x="755" y="350" text-anchor="middle" font-size="12" fill="#45688c">跟随新主</text>
+
+  <!-- 写请求箭头 -->
+  <line x1="420" y1="154" x2="230" y2="180" stroke="#c76f23" stroke-width="3" marker-end="url(#aro)"/>
+  <text x="300" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">写</text>
+  <line x1="540" y1="154" x2="700" y2="224" stroke="#2c7d4d" stroke-width="3" marker-end="url(#arg)"/>
+  <text x="650" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">写</text>
+
+  <!-- 主从复制（老） -->
+  <line x1="195" y1="272" x2="195" y2="298" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ard)"/>
+  <!-- 主从复制（新） -->
+  <line x1="755" y1="316" x2="755" y2="298" stroke="#4a7ba8" stroke-width="2.5"/>
+
+  <text x="480" y="432" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">两个主并存 → 数据不一致；网络恢复后老主被降级，脑裂期间的写入全部丢失</text>
+  <text x="480" y="456" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">解法：min-slaves-to-write 让老主在无健康从节点时拒绝写</text>
+</svg>

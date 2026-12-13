@@ -66,7 +66,11 @@ end;
 
 ### 1）Redisson 锁的数据结构与加锁流程
 
+<<<<<<< HEAD
 ![Redisson 分布式锁原理](Redis面试题.assets/050-redisson-lock.svg)
+=======
+![Redisson 分布式锁原理](assets/050-redisson-lock.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）为什么用 Hash 而不是简单的 String？
 

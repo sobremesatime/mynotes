@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">跳表 vs 红黑树 vs B+树</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">Redis ZSet 选跳表：实现简单 + 范围/排名天然；红黑树太复杂、B+树为磁盘设计</text>
+
+  <!-- 跳表 -->
+  <rect x="70" y="96" width="260" height="330" rx="16" fill="url(#green)" filter="url(#sh)"/>
+  <text x="200" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">跳表 skiplist</text>
+  <text x="200" y="156" text-anchor="middle" font-size="12" fill="#dff3e7">✓ Redis 的选择</text>
+  <text x="200" y="192" text-anchor="middle" font-size="12.5" fill="#ffffff">实现简单（随机层高 + 指针）</text>
+  <text x="200" y="220" text-anchor="middle" font-size="12.5" fill="#ffffff">范围查询天然（有序链表）</text>
+  <text x="200" y="248" text-anchor="middle" font-size="12.5" fill="#ffffff">排名靠 span 累加 O(logN)</text>
+  <text x="200" y="276" text-anchor="middle" font-size="12.5" fill="#ffffff">可局部加锁 / 无锁</text>
+  <text x="200" y="304" text-anchor="middle" font-size="12.5" fill="#ffffff">内存略多（约 1.33 层指针）</text>
+  <text x="200" y="340" text-anchor="middle" font-size="12.5" fill="#ffffff">查找 O(logN)，常数稍大</text>
+  <text x="200" y="396" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dff3e7">内存场景综合最优</text>
+
+  <!-- 红黑树 -->
+  <rect x="350" y="96" width="260" height="330" rx="16" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">红黑树 RB-Tree</text>
+  <text x="480" y="156" text-anchor="middle" font-size="12" fill="#fdebd0">平衡二叉查找树</text>
+  <text x="480" y="192" text-anchor="middle" font-size="12.5" fill="#ffffff">实现复杂（旋转 + 染色）</text>
+  <text x="480" y="220" text-anchor="middle" font-size="12.5" fill="#ffffff">范围查询需中序遍历</text>
+  <text x="480" y="248" text-anchor="middle" font-size="12.5" fill="#ffffff">排名需维护子树 size</text>
+  <text x="480" y="276" text-anchor="middle" font-size="12.5" fill="#ffffff">全局 rebalance，难并发</text>
+  <text x="480" y="304" text-anchor="middle" font-size="12.5" fill="#ffffff">内存略省（2 指针 + 颜色）</text>
+  <text x="480" y="340" text-anchor="middle" font-size="12.5" fill="#ffffff">查找 O(logN)</text>
+  <text x="480" y="396" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fdebd0">代码重、易出错</text>
+
+  <!-- B+树 -->
+  <rect x="630" y="96" width="260" height="330" rx="16" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="760" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">B+树 B+Tree</text>
+  <text x="760" y="156" text-anchor="middle" font-size="12" fill="#e6ebf1">为磁盘设计</text>
+  <text x="760" y="192" text-anchor="middle" font-size="12.5" fill="#ffffff">节点大（对齐磁盘页）</text>
+  <text x="760" y="220" text-anchor="middle" font-size="12.5" fill="#ffffff">扇出高，减少磁盘 IO</text>
+  <text x="760" y="248" text-anchor="middle" font-size="12.5" fill="#ffffff">叶节点链支持顺序扫</text>
+  <text x="760" y="276" text-anchor="middle" font-size="12.5" fill="#ffffff">分裂/合并复杂</text>
+  <text x="760" y="304" text-anchor="middle" font-size="12.5" fill="#ffffff">中间节点存大量 key</text>
+  <text x="760" y="340" text-anchor="middle" font-size="12.5" fill="#ffffff">内存场景无 IO 可优化</text>
+  <text x="760" y="396" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e6ebf1">不合适全内存结构</text>
+
+  <text x="480" y="462" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">三者 O(logN) 同量级，Redis 的取舍是「工程复杂度」而非「性能」</text>
+  <text x="480" y="486" text-anchor="middle" font-size="12.5" fill="#45688c">小 ZSet 用 listpack 省内存，数据大才升级跳表，内存问题在小对象层已解决</text>
+</svg>

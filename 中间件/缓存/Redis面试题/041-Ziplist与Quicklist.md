@@ -26,7 +26,11 @@
 
 ### 1）Ziplist 与 Quicklist 结构对比
 
+<<<<<<< HEAD
 ![Ziplist 与 Quicklist 结构](Redis面试题.assets/41-ziplist-quicklist.svg)
+=======
+![Ziplist 与 Quicklist 结构](assets/41-ziplist-quicklist.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）为什么 Quicklist 每个节点不直接用一个大 ziplist？
 

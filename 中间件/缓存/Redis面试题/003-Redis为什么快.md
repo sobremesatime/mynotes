@@ -30,7 +30,11 @@ Redis 对每种类型都做了专门优化：`String` 用 **SDS**（简单动态
 
 ### 1）四个「快」的来源
 
+<<<<<<< HEAD
 ![Redis 为什么快](Redis面试题.assets/003-why-fast.svg)
+=======
+![Redis 为什么快](assets/003-why-fast.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）SDS 为什么比 C 字符串快/好用
 

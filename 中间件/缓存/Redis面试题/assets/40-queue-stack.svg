@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+    <marker id="aro" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#c76f23"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 队列与栈实现</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">队列：一端进另一端出（FIFO）；栈：同一端进出（LIFO）</text>
+
+  <!-- 左：队列 -->
+  <text x="270" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#14314f">队列 Queue（FIFO）</text>
+  <rect x="140" y="150" width="260" height="90" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <line x1="226" y1="150" x2="226" y2="240" stroke="#c8dcf2" stroke-width="1.5"/>
+  <line x1="313" y1="150" x2="313" y2="240" stroke="#c8dcf2" stroke-width="1.5"/>
+  <text x="183" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#33475c">a</text>
+  <text x="270" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#33475c">b</text>
+  <text x="356" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#33475c">c</text>
+  <text x="183" y="262" text-anchor="middle" font-size="11" fill="#7d8ba0">头 head</text>
+  <text x="356" y="262" text-anchor="middle" font-size="11" fill="#7d8ba0">尾 tail</text>
+  <line x1="470" y1="195" x2="402" y2="195" stroke="#c76f23" stroke-width="3" marker-end="url(#aro)"/>
+  <text x="435" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">RPUSH 入队</text>
+  <line x1="140" y1="195" x2="72" y2="195" stroke="#2c7d4d" stroke-width="3" marker-end="url(#arg)"/>
+  <text x="105" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">LPOP 出队</text>
+  <text x="270" y="300" text-anchor="middle" font-size="13" fill="#33475c">尾进 → 头出 = 先进先出</text>
+
+  <!-- 右：栈 -->
+  <text x="695" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#14314f">栈 Stack（LIFO）</text>
+  <line x1="655" y1="120" x2="655" y2="168" stroke="#c76f23" stroke-width="3" marker-end="url(#aro)"/>
+  <text x="600" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">LPUSH 入栈</text>
+  <line x1="735" y1="168" x2="735" y2="120" stroke="#2c7d4d" stroke-width="3" marker-end="url(#arg)"/>
+  <text x="788" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">LPOP 出栈</text>
+  <rect x="620" y="170" width="150" height="90" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <line x1="620" y1="200" x2="770" y2="200" stroke="#c8dcf2" stroke-width="1.5"/>
+  <line x1="620" y1="230" x2="770" y2="230" stroke="#c8dcf2" stroke-width="1.5"/>
+  <text x="695" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#33475c">c</text>
+  <text x="695" y="220" text-anchor="middle" font-size="16" font-weight="700" fill="#33475c">b</text>
+  <text x="695" y="250" text-anchor="middle" font-size="16" font-weight="700" fill="#33475c">a</text>
+  <text x="695" y="282" text-anchor="middle" font-size="11" fill="#7d8ba0">栈顶 top</text>
+  <text x="695" y="300" text-anchor="middle" font-size="13" fill="#33475c">同一端进出 = 后进先出</text>
+
+  <text x="480" y="424" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">队列 = 尾进头出（RPUSH + LPOP）；栈 = 同端进出（LPUSH + LPOP）</text>
+</svg>

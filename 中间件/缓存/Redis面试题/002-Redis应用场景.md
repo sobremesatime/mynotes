@@ -38,7 +38,11 @@ Redis 是一个基于内存的键值数据库，支持丰富的数据结构，�
 
 ### 1）六类场景速览
 
+<<<<<<< HEAD
 ![Redis 六大应用场景](Redis面试题.assets/002-application-scenarios.svg)
+=======
+![Redis 六大应用场景](assets/002-application-scenarios.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）每类场景的命令示例
 

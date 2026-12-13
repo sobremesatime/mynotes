@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis Geo 底层原理</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">Geo 不是新类型：底层是 ZSet，score 存 geohash 编码后的 52 位整数</text>
+
+  <!-- 输入 -->
+  <rect x="90" y="96" width="230" height="70" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="205" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">经纬度（二维）</text>
+  <text x="205" y="150" text-anchor="middle" font-size="12" fill="#d7e8fa">116.40, 39.90</text>
+
+  <!-- geohash -->
+  <rect x="365" y="96" width="230" height="70" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">geohash 交替二分编码</text>
+  <text x="480" y="150" text-anchor="middle" font-size="12" fill="#45688c">wx4g0ec…（52 bit）</text>
+
+  <!-- ZSet -->
+  <rect x="640" y="96" width="230" height="70" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="755" y="126" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">存入 ZSet（一维）</text>
+  <text x="755" y="150" text-anchor="middle" font-size="12" fill="#dff3e7">member=地点，score=geohash</text>
+
+  <line x1="320" y1="131" x2="363" y2="131" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+  <line x1="595" y1="131" x2="638" y2="131" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <!-- 二分网格示意 -->
+  <text x="160" y="204" font-size="13" font-weight="700" fill="#33475c">经度二分：[-180,180]</text>
+  <rect x="90" y="218" width="300" height="46" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <line x1="240" y1="218" x2="240" y2="264" stroke="#c76f23" stroke-width="2"/>
+  <text x="165" y="246" text-anchor="middle" font-size="13" fill="#33475c">0</text>
+  <text x="315" y="246" text-anchor="middle" font-size="13" fill="#33475c">1</text>
+  <text x="240" y="284" text-anchor="middle" font-size="12" fill="#c76f23">左半记 0，右半记 1</text>
+
+  <text x="560" y="204" font-size="13" font-weight="700" fill="#33475c">纬度二分：[-90,90]</text>
+  <rect x="490" y="218" width="300" height="46" rx="8" fill="#ffffff" stroke="#c8dcf2"/>
+  <line x1="640" y1="218" x2="640" y2="264" stroke="#c76f23" stroke-width="2"/>
+  <text x="565" y="246" text-anchor="middle" font-size="13" fill="#33475c">0</text>
+  <text x="715" y="246" text-anchor="middle" font-size="13" fill="#33475c">1</text>
+  <text x="640" y="284" text-anchor="middle" font-size="12" fill="#c76f23">交替编码，逐位逼近</text>
+
+  <!-- 查询复用 -->
+  <rect x="90" y="318" width="780" height="66" rx="12" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="346" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">「附近的人」= ZSet 的区间查询（ZRANGEBYSCORE / GEOSEARCH）</text>
+  <text x="480" y="370" text-anchor="middle" font-size="12.5" fill="#fbead6">空间相邻 → geohash 数值相邻 → 直接复用 ZSet 排序与范围能力</text>
+
+  <text x="480" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">Redis 用 52 位 geohash，精度误差约 0.6 米</text>
+  <text x="480" y="442" text-anchor="middle" font-size="12" fill="#45688c">相邻区块可能前缀不同，精确范围查询需同时检查 8 个邻域</text>
+</svg>

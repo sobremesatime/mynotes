@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">写入流程：先写主分片，再同步副本</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">协调节点按路由公式定位主分片，副本全部确认后才返回成功</text>
+
+  <rect x="40" y="115" width="155" height="70" rx="13" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="117" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">客户端</text>
+  <text x="117" y="170" text-anchor="middle" font-size="12" fill="#d7e8fa">写请求</text>
+
+  <rect x="255" y="115" width="175" height="70" rx="13" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="342" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">协调节点</text>
+  <text x="342" y="170" text-anchor="middle" font-size="12" fill="#45688c">路由到目标分片</text>
+
+  <rect x="490" y="115" width="185" height="70" rx="13" fill="url(#green)" filter="url(#sh)"/>
+  <text x="582" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">主分片 Primary</text>
+  <text x="582" y="170" text-anchor="middle" font-size="12" fill="#dff3e7">写 buffer + translog</text>
+
+  <rect x="735" y="115" width="185" height="70" rx="13" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="827" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#33475c">副本分片 Replica</text>
+  <text x="827" y="170" text-anchor="middle" font-size="12" fill="#45688c">同步写入</text>
+
+  <line x1="195" y1="150" x2="253" y2="150" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="430" y1="150" x2="488" y2="150" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="675" y1="150" x2="733" y2="150" stroke="#4a7ba8" stroke-width="3" marker-end="url(#ar)"/>
+
+  <path d="M827,185 L827,215 L117,215 L117,187" fill="none" stroke="#2c7d4d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arg)"/>
+  <text x="472" y="240" text-anchor="middle" font-size="12.5" fill="#2c7d4d">所有副本确认 → 返回客户端「写入成功」</text>
+
+  <text x="40" y="292" font-size="13" fill="#33475c">① 写入 memory buffer + translog（translog 保证宕机不丢数据）</text>
+  <text x="40" y="330" font-size="13" fill="#33475c">② refresh（默认 1s）→ 生成 segment，数据可被搜索（近实时 NRT）</text>
+  <text x="40" y="368" font-size="13" fill="#33475c">③ flush → segment 落盘，清空 translog，释放内存</text>
+</svg>

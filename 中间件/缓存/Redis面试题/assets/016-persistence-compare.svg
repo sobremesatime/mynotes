@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="url(#bg)"/>
+  <text x="480" y="42" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">RDB 与 AOF 对比</text>
+  <text x="480" y="70" text-anchor="middle" font-size="14" fill="#45688c">RDB 快照恢复快但可能丢数据；AOF 日志更安全但文件大恢复慢</text>
+
+  <!-- RDB -->
+  <rect x="60" y="92" width="415" height="52" rx="12" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="267" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">RDB（快照 dump.rdb）</text>
+
+  <rect x="60" y="156" width="415" height="200" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="80" y="182" font-size="12.5" font-weight="700" fill="#33475c">原理：某时刻内存数据的二进制快照</text>
+  <text x="80" y="206" font-size="12.5" fill="#45688c">触发：save / bgsave / save m n 自动</text>
+  <text x="80" y="230" font-size="12.5" font-weight="700" fill="#2c7d4d">优点：文件小、恢复快、适合备份</text>
+  <text x="80" y="254" font-size="12.5" font-weight="700" fill="#c0392b">缺点：两次快照间会丢数据</text>
+  <text x="80" y="278" font-size="12.5" font-weight="700" fill="#c0392b">　　　fork 大数据量下短暂阻塞</text>
+  <text x="80" y="306" font-size="12.5" fill="#45688c">机制：fork 子进程 + 写时复制（COW）</text>
+  <text x="80" y="330" font-size="12.5" fill="#45688c">丢数据：丢两次快照之间的全部写入</text>
+
+  <!-- AOF -->
+  <rect x="485" y="92" width="415" height="52" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="692" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">AOF（追加日志 appendonly.aof）</text>
+
+  <rect x="485" y="156" width="415" height="200" rx="12" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="505" y="182" font-size="12.5" font-weight="700" fill="#33475c">原理：每条写命令追加到日志文件</text>
+  <text x="505" y="206" font-size="12.5" fill="#45688c">刷盘：appendfsync always/everysec/no</text>
+  <text x="505" y="230" font-size="12.5" font-weight="700" fill="#2c7d4d">优点：更安全（everysec 最多丢 1 秒）</text>
+  <text x="505" y="254" font-size="12.5" font-weight="700" fill="#c0392b">缺点：文件大、恢复慢（逐条重放）</text>
+  <text x="505" y="278" font-size="12.5" fill="#45688c">文件变大靠 AOF 重写（bgrewriteaof）压缩</text>
+  <text x="505" y="306" font-size="12.5" fill="#45688c">重写：fork 子进程按当前内存生成新文件</text>
+  <text x="505" y="330" font-size="12.5" fill="#45688c">丢数据：always≈0 / everysec≤1 秒 / no 看 OS</text>
+
+  <!-- 混合 -->
+  <rect x="60" y="368" width="840" height="104" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="480" y="398" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">混合持久化（4.0+，aof-use-rdb-preamble yes）</text>
+  <text x="480" y="424" text-anchor="middle" font-size="12.5" fill="#fdecdd">AOF 重写时：前半段写成 RDB 快照 + 后半段接增量 AOF</text>
+  <text x="480" y="448" text-anchor="middle" font-size="12.5" fill="#fdecdd">兼顾 RDB 的恢复速度 与 AOF 的数据安全性 → 生产推荐</text>
+
+  <text x="480" y="498" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">只做缓存可关闭持久化；生产推荐 RDB + AOF（混合）双开</text>
+</svg>

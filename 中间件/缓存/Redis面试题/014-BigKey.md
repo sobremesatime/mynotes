@@ -27,7 +27,11 @@ Big Key 的危害主要有四点：
 
 ### 1）Big Key 的危害与排查手段
 
+<<<<<<< HEAD
 ![Big Key 危害与排查](Redis面试题.assets/014-bigkey-hazards.svg)
+=======
+![Big Key 危害与排查](assets/014-bigkey-hazards.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）如何发现 Big Key
 

@@ -38,7 +38,11 @@
 
 5 个独立 Redis 节点，客户端拿到 ≥3 个节点的锁才算成功：
 
+<<<<<<< HEAD
 ![RedLock 多实例多数派](Redis面试题.assets/24-redlock.svg)
+=======
+![RedLock 多实例多数派](assets/24-redlock.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）为什么是"多数派 + 耗时校验"两个条件
 

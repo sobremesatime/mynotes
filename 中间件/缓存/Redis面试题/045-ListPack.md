@@ -40,7 +40,11 @@ Redis 7.0 起，Hash（小数据）、ZSet（小数据）、Set（纯整数小�
 
 ### 1）Ziplist vs ListPack 结构对比
 
+<<<<<<< HEAD
 ![Ziplist 与 ListPack 结构对比](Redis面试题.assets/45-listpack.svg)
+=======
+![Ziplist 与 ListPack 结构对比](assets/45-listpack.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）为什么 backlen 能消除连锁更新
 

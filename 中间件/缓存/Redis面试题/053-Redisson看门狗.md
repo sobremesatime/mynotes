@@ -42,7 +42,11 @@ return 0;       -- 锁已不在（被释放/被删），停止续期
 
 ### 1）看门狗内部机制
 
+<<<<<<< HEAD
 ![Redisson 看门狗内部机制](Redis面试题.assets/053-watchdog-mechanism.svg)
+=======
+![Redisson 看门狗内部机制](assets/053-watchdog-mechanism.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）为什么是"1/3 有效期"这个节奏
 

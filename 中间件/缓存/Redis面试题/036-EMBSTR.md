@@ -28,7 +28,11 @@ redisObject 头 16 字节
 
 ### 1）64 字节内存布局图
 
+<<<<<<< HEAD
 ![embstr 编码 64 字节内存布局](Redis面试题.assets/036-sds-embstr.svg)
+=======
+![embstr 编码 64 字节内存布局](assets/036-sds-embstr.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）调整历史：39 → 44
 

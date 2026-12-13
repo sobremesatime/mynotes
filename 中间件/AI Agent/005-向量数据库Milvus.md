@@ -44,7 +44,11 @@ metric_type = "COSINE"                  # 相似度度量方式
 
 ### 1）COSINE 相似度图解
 
+<<<<<<< HEAD
 ![余弦相似度](AIAgent.assets/005-cosine-similarity.svg)
+=======
+![余弦相似度](assets/005-cosine-similarity.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）COSINE / L2 / IP 三者关系（重点）
 

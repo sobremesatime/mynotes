@@ -24,7 +24,11 @@ HGETALL user:1001        # 返回全部 field-value
 
 ### 1）hash 的底层编码
 
+<<<<<<< HEAD
 ![hash 底层编码与切换](Redis面试题.assets/007-hash-structure.svg)
+=======
+![hash 底层编码与切换](assets/007-hash-structure.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 hash 底层有两种编码，数据小/大时自动切换：
 

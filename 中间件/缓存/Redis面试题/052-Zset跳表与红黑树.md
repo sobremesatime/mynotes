@@ -34,7 +34,11 @@ B+树是为**磁盘**设计的：节点大（一页 4KB/16KB）、扇出高，�
 
 ### 1）三结构定位对比
 
+<<<<<<< HEAD
 ![跳表 vs 红黑树 vs B+树](Redis面试题.assets/052-skiplist-vs-tree.svg)
+=======
+![跳表 vs 红黑树 vs B+树](assets/052-skiplist-vs-tree.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）逐项展开：为什么"实现简单"这么重要
 

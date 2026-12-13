@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .title { font-size: 16px; font-weight: bold; fill: #2b3a55; }
+      .stage { font-size: 13px; fill: #ffffff; font-weight: bold; }
+      .box { fill: #3b82f6; rx: 8; }
+      .box-off { fill: #10b981; rx: 8; }
+      .box-on { fill: #f59e0b; rx: 8; }
+      .lbl { font-size: 12px; fill: #5b6472; }
+      .head { font-size: 14px; font-weight: bold; fill: #2b3a55; }
+    </style>
+  </defs>
+
+  <text x="430" y="30" text-anchor="middle" class="title">Atguigu Assistant 客服知识库 —— RAG 完整流程</text>
+
+  <!-- 离线建库 -->
+  <text x="40" y="70" class="head">① 离线建库（索引 Indexing）</text>
+  <g>
+    <rect x="40" y="85" width="150" height="46" class="box"/>
+    <text x="115" y="113" text-anchor="middle" class="stage">Load 加载</text>
+    <text x="115" y="146" text-anchor="middle" class="lbl">TextLoader</text>
+  </g>
+  <line x1="190" y1="108" x2="230" y2="108" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="232" y="85" width="150" height="46" class="box"/>
+    <text x="307" y="113" text-anchor="middle" class="stage">Split 切分</text>
+    <text x="307" y="146" text-anchor="middle" class="lbl">RecursiveCharacter</text>
+  </g>
+  <line x1="382" y1="108" x2="422" y2="108" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="424" y="85" width="150" height="46" class="box"/>
+    <text x="499" y="113" text-anchor="middle" class="stage">Embed 向量化</text>
+    <text x="499" y="146" text-anchor="middle" class="lbl">BGE-M3 · 1024维</text>
+  </g>
+  <line x1="574" y1="108" x2="614" y2="108" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="616" y="85" width="150" height="46" class="box"/>
+    <text x="691" y="113" text-anchor="middle" class="stage">Store 存储</text>
+    <text x="691" y="146" text-anchor="middle" class="lbl">Milvus · upsert</text>
+  </g>
+
+  <!-- 在线问答 -->
+  <text x="40" y="210" class="head">② 在线问答（检索 + 生成）</text>
+  <g>
+    <rect x="40" y="225" width="150" height="46" class="box-on"/>
+    <text x="115" y="253" text-anchor="middle" class="stage">Query Embed</text>
+    <text x="115" y="286" text-anchor="middle" class="lbl">embed_query</text>
+  </g>
+  <line x1="190" y1="248" x2="230" y2="248" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="232" y="225" width="150" height="46" class="box-on"/>
+    <text x="307" y="253" text-anchor="middle" class="stage">Retrieve 检索</text>
+    <text x="307" y="286" text-anchor="middle" class="lbl">search · COSINE · top-k</text>
+  </g>
+  <line x1="382" y1="248" x2="422" y2="248" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="424" y="225" width="150" height="46" class="box-on"/>
+    <text x="499" y="253" text-anchor="middle" class="stage">Prompt 构造</text>
+    <text x="499" y="286" text-anchor="middle" class="lbl">问题 + 上下文</text>
+  </g>
+  <line x1="574" y1="248" x2="614" y2="248" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="616" y="225" width="150" height="46" class="box-on"/>
+    <text x="691" y="253" text-anchor="middle" class="stage">Generate 生成</text>
+    <text x="691" y="286" text-anchor="middle" class="lbl">create_agent · LLM</text>
+  </g>
+
+  <text x="430" y="345" text-anchor="middle" class="lbl">离线建库一次性完成；在线问答每次用户提问都走一遍「向量化 → 检索 → 拼 Prompt → 生成」</text>
+</svg>

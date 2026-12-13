@@ -27,7 +27,11 @@ ZSet（有序集合，Sorted Set）是"**每个成员带一个 score，按 score
 
 ### 1）ZSet 的编码选择与双结构
 
+<<<<<<< HEAD
 ![ZSet 编码选择与双结构](Redis面试题.assets/051-zset-encoding.svg)
+=======
+![ZSet 编码选择与双结构](assets/051-zset-encoding.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）为什么要「跳表 + 哈希表」两个结构
 

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 六大应用场景</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">场景由「内存 + 对应数据结构」决定，每类对应一种核心类型</text>
+
+  <!-- 第一行 -->
+  <rect x="50" y="100" width="270" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="100" width="270" height="44" rx="16" fill="url(#blue)"/>
+  <rect x="50" y="120" width="270" height="24" fill="url(#blue)"/>
+  <text x="185" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">① 缓存</text>
+  <text x="185" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">String</text>
+  <text x="185" y="198" text-anchor="middle" font-size="12" fill="#33475c">热点数据缓存，减轻 DB 压力</text>
+  <text x="185" y="222" text-anchor="middle" font-size="12" fill="#45688c">SET k v EX / GET k</text>
+
+  <rect x="345" y="100" width="270" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="345" y="100" width="270" height="44" rx="16" fill="url(#green)"/>
+  <rect x="345" y="120" width="270" height="24" fill="url(#green)"/>
+  <text x="480" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">② 分布式锁</text>
+  <text x="480" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">String</text>
+  <text x="480" y="198" text-anchor="middle" font-size="12" fill="#33475c">跨进程互斥，原子加锁</text>
+  <text x="480" y="222" text-anchor="middle" font-size="12" fill="#45688c">SET lock:xxx uid NX EX</text>
+
+  <rect x="640" y="100" width="270" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="640" y="100" width="270" height="44" rx="16" fill="url(#orange)"/>
+  <rect x="640" y="120" width="270" height="24" fill="url(#orange)"/>
+  <text x="775" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">③ 计数器 / 限流</text>
+  <text x="775" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">String</text>
+  <text x="775" y="198" text-anchor="middle" font-size="12" fill="#33475c">原子自增，计数 / 限流</text>
+  <text x="775" y="222" text-anchor="middle" font-size="12" fill="#45688c">INCR / INCRBY</text>
+
+  <!-- 第二行 -->
+  <rect x="50" y="280" width="270" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="50" y="280" width="270" height="44" rx="16" fill="url(#blue)"/>
+  <rect x="50" y="300" width="270" height="24" fill="url(#blue)"/>
+  <text x="185" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">④ 排行榜 / TopN</text>
+  <text x="185" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#1a5ca8">ZSet</text>
+  <text x="185" y="378" text-anchor="middle" font-size="12" fill="#33475c">按分数排序，取 TopN</text>
+  <text x="185" y="402" text-anchor="middle" font-size="12" fill="#45688c">ZADD / ZREVRANGE</text>
+
+  <rect x="345" y="280" width="270" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="345" y="280" width="270" height="44" rx="16" fill="url(#green)"/>
+  <rect x="345" y="300" width="270" height="24" fill="url(#green)"/>
+  <text x="480" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">⑤ 会话存储</text>
+  <text x="480" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#2c7d4d">String / Hash</text>
+  <text x="480" y="378" text-anchor="middle" font-size="12" fill="#33475c">共享 Session，无状态扩展</text>
+  <text x="480" y="402" text-anchor="middle" font-size="12" fill="#45688c">HSET / HGETALL</text>
+
+  <rect x="640" y="280" width="270" height="150" rx="16" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <rect x="640" y="280" width="270" height="44" rx="16" fill="url(#orange)"/>
+  <rect x="640" y="300" width="270" height="24" fill="url(#orange)"/>
+  <text x="775" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">⑥ 消息队列</text>
+  <text x="775" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#c76f23">List / Stream</text>
+  <text x="775" y="378" text-anchor="middle" font-size="12" fill="#33475c">生产-消费，阻塞弹出</text>
+  <text x="775" y="402" text-anchor="middle" font-size="12" fill="#45688c">LPUSH + BRPOP / XADD</text>
+
+  <text x="480" y="456" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a41">本质都是「内存 + 合适的数据结构」：缓存 / 锁 / 计数 / 排行榜 / 会话 / 队列</text>
+</svg>

@@ -32,7 +32,11 @@
 
 ### 1）Sentinel 与 Cluster 架构对比
 
+<<<<<<< HEAD
 ![Sentinel 与 Cluster 对比](Redis面试题.assets/44-sentinel-vs-cluster.svg)
+=======
+![Sentinel 与 Cluster 对比](assets/44-sentinel-vs-cluster.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）Cluster 的数据路由
 

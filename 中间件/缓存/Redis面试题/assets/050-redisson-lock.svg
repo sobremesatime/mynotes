@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a3c"/><stop offset="1" stop-color="#c76f23"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+    <marker id="ard" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5a6a82"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redisson 分布式锁原理</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">锁存成 Hash：field=线程标识，value=重入次数；加锁/解锁都用 Lua 原子执行</text>
+
+  <!-- Hash 结构 -->
+  <rect x="120" y="92" width="300" height="120" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="270" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Redis Hash：myLock</text>
+  <rect x="140" y="132" width="260" height="36" rx="8" fill="#ffffff" opacity="0.94"/>
+  <text x="270" y="155" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">field = a3f2...:42（线程标识）</text>
+  <rect x="140" y="172" width="260" height="30" rx="8" fill="#ffffff" opacity="0.94"/>
+  <text x="270" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a5ca8">value = 2（重入次数）</text>
+
+  <!-- Lua 判断 -->
+  <rect x="540" y="92" width="300" height="120" rx="14" fill="url(#orange)" filter="url(#sh)"/>
+  <text x="690" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Lua 脚本原子判断</text>
+  <text x="690" y="148" text-anchor="middle" font-size="12.5" fill="#fdebd0">锁不存在 → hset + pexpire</text>
+  <text x="690" y="172" text-anchor="middle" font-size="12.5" fill="#fdebd0">是自己 → hincrby +1 重入</text>
+  <text x="690" y="196" text-anchor="middle" font-size="12.5" fill="#fdebd0">是别人 → 返回剩余 TTL</text>
+
+  <line x1="420" y1="152" x2="538" y2="152" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="479" y="142" text-anchor="middle" font-size="12" fill="#1a5ca8">锁状态</text>
+
+  <!-- 三个分支结果 -->
+  <line x1="540" y1="212" x2="320" y2="286" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <text x="400" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c7d4d">不存在 / 自己</text>
+
+  <line x1="690" y1="212" x2="690" y2="286" stroke="#2c7d4d" stroke-width="2.5" marker-end="url(#arg)"/>
+  <line x1="840" y1="212" x2="820" y2="286" stroke="#5a6a82" stroke-width="2.5" marker-end="url(#ard)"/>
+  <text x="850" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5a6a82">别人</text>
+
+  <rect x="150" y="288" width="340" height="66" rx="12" fill="url(#green)" filter="url(#sh)"/>
+  <text x="320" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">加锁成功 / 重入 +1</text>
+  <text x="320" y="338" text-anchor="middle" font-size="12" fill="#dff3e7">不指定 leaseTime → watchdog 自动续期</text>
+
+  <rect x="560" y="288" width="260" height="66" rx="12" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="690" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">加锁失败</text>
+  <text x="690" y="338" text-anchor="middle" font-size="12" fill="#e6ebf1">订阅 channel 等通知，再重试</text>
+
+  <!-- 解锁 -->
+  <rect x="130" y="396" width="700" height="60" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="480" y="422" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">解锁（Lua）：校验 field 是自己 → hincrby -1 → 归零才 del，并 publish 通知等待者</text>
+  <text x="480" y="444" text-anchor="middle" font-size="12" fill="#45688c">value 计数就是可重入的关键：加锁 +1，解锁 -1，减到 0 才真正释放</text>
+</svg>

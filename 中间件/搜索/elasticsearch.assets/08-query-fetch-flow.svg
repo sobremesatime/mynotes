@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="'Microsoft YaHei','PingFang SC','Hiragino Sans GB','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">查询流程：Query Phase + Fetch Phase</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">先在各分片选出候选文档编号，再按编号取回完整文档</text>
+
+  <!-- Phase 1 -->
+  <rect x="40" y="92" width="880" height="160" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="62" y="118" font-size="13" font-weight="700" fill="#1a5ca8">① Query Phase：各分片本地打分，只回传 doc_id + score</text>
+
+  <rect x="70" y="135" width="170" height="85" rx="12" fill="url(#blue)"/>
+  <text x="155" y="170" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">协调节点</text>
+  <text x="155" y="196" text-anchor="middle" font-size="11.5" fill="#d7e8fa">广播查询</text>
+
+  <line x1="240" y1="177" x2="394" y2="177" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="400" y="128" width="490" height="32" rx="8" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="420" y="149" font-size="12.5" fill="#33475c">分片① → top-N（doc_id, score）</text>
+  <rect x="400" y="170" width="490" height="32" rx="8" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="420" y="191" font-size="12.5" fill="#33475c">分片② → top-N（doc_id, score）</text>
+  <rect x="400" y="212" width="490" height="32" rx="8" fill="#eef3f9" stroke="#c8dcf2"/>
+  <text x="420" y="233" font-size="12.5" fill="#33475c">分片③ → top-N（doc_id, score）</text>
+
+  <!-- Phase 2 -->
+  <rect x="40" y="272" width="880" height="150" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="62" y="298" font-size="13" font-weight="700" fill="#1a5ca8">② Fetch Phase：归并排序后，按 doc_id 取回完整文档</text>
+
+  <rect x="70" y="315" width="180" height="85" rx="12" fill="url(#blue)"/>
+  <text x="160" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">协调节点</text>
+  <text x="160" y="376" text-anchor="middle" font-size="11.5" fill="#d7e8fa">归并取全局 top-N</text>
+
+  <line x1="250" y1="357" x2="444" y2="357" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="450" y="315" width="230" height="85" rx="12" fill="#ffffff" stroke="#c8dcf2"/>
+  <text x="565" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#33475c">按 _id 回各分片</text>
+  <text x="565" y="376" text-anchor="middle" font-size="11.5" fill="#45688c">取回 _source</text>
+
+  <line x1="680" y1="357" x2="714" y2="357" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <rect x="720" y="315" width="180" height="85" rx="12" fill="url(#green)"/>
+  <text x="810" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">返回客户端</text>
+  <text x="810" y="376" text-anchor="middle" font-size="11.5" fill="#dff3e7">高亮 + 排序结果</text>
+
+  <text x="480" y="450" text-anchor="middle" font-size="12.5" fill="#45688c">两阶段的意义：避免把所有文档都拉回协调节点，只回传 top-N 的编号，网络开销小</text>
+</svg>

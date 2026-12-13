@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#e8f0fb"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b7fd4"/><stop offset="1" stop-color="#1a5ca8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fa86a"/><stop offset="1" stop-color="#2c7d4d"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d8ba0"/><stop offset="1" stop-color="#5a6a82"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2c4a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4a7ba8"/>
+    </marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2c7d4d"/>
+    </marker>
+    <marker id="ard" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5a6a82"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" rx="18" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" font-size="23" font-weight="700" fill="#14314f">Redis 事务执行流程</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#45688c">MULTI 只排队，EXEC 才顺序执行，执行期间不被打断</text>
+
+  <!-- MULTI -->
+  <rect x="40" y="160" width="150" height="70" rx="14" fill="url(#blue)" filter="url(#sh)"/>
+  <text x="115" y="190" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">MULTI</text>
+  <text x="115" y="214" text-anchor="middle" font-size="11.5" fill="#d7e8fa">开启事务</text>
+
+  <!-- 入队 -->
+  <rect x="250" y="160" width="210" height="70" rx="14" fill="#ffffff" stroke="#c8dcf2" filter="url(#sh)"/>
+  <text x="355" y="188" text-anchor="middle" font-size="13.5" font-weight="700" fill="#33475c">命令入队</text>
+  <text x="355" y="210" text-anchor="middle" font-size="12" fill="#45688c">SET k v / INCR n 排队</text>
+
+  <!-- EXEC -->
+  <rect x="520" y="160" width="150" height="70" rx="14" fill="url(#green)" filter="url(#sh)"/>
+  <text x="595" y="190" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">EXEC</text>
+  <text x="595" y="214" text-anchor="middle" font-size="11.5" fill="#dff3e7">顺序执行</text>
+
+  <!-- 结果 -->
+  <rect x="730" y="160" width="190" height="70" rx="14" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="825" y="188" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">返回结果</text>
+  <text x="825" y="210" text-anchor="middle" font-size="12" fill="#e6ebf1">1) OK  2) 1</text>
+
+  <line x1="190" y1="195" x2="248" y2="195" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="460" y1="195" x2="518" y2="195" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="670" y1="195" x2="728" y2="195" stroke="#4a7ba8" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- DISCARD 分支 -->
+  <line x1="355" y1="230" x2="355" y2="285" stroke="#5a6a82" stroke-width="2.5" marker-end="url(#ard)"/>
+  <rect x="280" y="287" width="150" height="56" rx="12" fill="url(#gray)" filter="url(#sh)"/>
+  <text x="355" y="310" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">DISCARD</text>
+  <text x="355" y="330" text-anchor="middle" font-size="11" fill="#e6ebf1">清空队列，放弃执行</text>
+
+  <text x="480" y="410" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">注意：EXEC 执行中某条命令报错不回滚，其余命令照常执行（无回滚机制）</text>
+</svg>

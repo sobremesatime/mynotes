@@ -25,7 +25,11 @@ Redis 和 Memcached 都是高性能的内存缓存，核心区别如下：
 
 ### 1）核心区别速览
 
+<<<<<<< HEAD
 ![Redis vs Memcached](Redis面试题.assets/008-redis-vs-memcached.svg)
+=======
+![Redis vs Memcached](assets/008-redis-vs-memcached.svg)
+>>>>>>> b0fdc064716afa4b035d02c7c9c644ea941da5a7
 
 ### 2）几个重点区别展开
 
